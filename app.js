@@ -175,6 +175,7 @@ actionButton.addEventListener("click", () => {
 function showResult() {
   // 選んだものが正解とすべて同じときだけ正解（部分点なし）
   const isCorrect = selected.size === current.answer.length && current.answer.every((a) => selected.has(a));
+  recordAnswer(current.id, isCorrect);
   const verdict = document.querySelector(".verdict");
   verdict.textContent = isCorrect ? "○ 正解" : "× 不正解";
   verdict.className = "verdict " + (isCorrect ? "is-correct" : "is-wrong");
