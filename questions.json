@@ -1,0 +1,35 @@
+[
+  {
+    "id": "q0001",
+    "category": "Javaの基本",
+    "type": "single",
+    "question": "Javaのソースコードを保存するファイルの拡張子として正しいものはどれか。",
+    "code": "",
+    "choices": [".java", ".class", ".jar", ".js"],
+    "answer": [0],
+    "explanation": "ソースコードは.javaファイルに書く。javacでコンパイルすると.classファイルができる。.jarは複数の.classファイルなどをまとめたファイルで、.jsはJavaScriptのファイル。",
+    "verified": false
+  },
+  {
+    "id": "q0002",
+    "category": "データ型と変数",
+    "type": "single",
+    "question": "true または false の値だけを入れられるプリミティブ型（基本データ型）はどれか。",
+    "code": "",
+    "choices": ["bool", "boolean", "Boolean", "bit"],
+    "answer": [1],
+    "explanation": "真偽値のプリミティブ型はboolean。boolとbitはJavaには存在しない。Booleanはbooleanを包むクラス（ラッパークラス）で、プリミティブ型ではない。",
+    "verified": false
+  },
+  {
+    "id": "q0003",
+    "category": "データ型と変数",
+    "type": "single",
+    "question": "int型のデータの大きさとして正しいものはどれか。",
+    "code": "",
+    "choices": ["8ビット", "16ビット", "32ビット", "64ビット"],
+    "answer": [2],
+    "explanation": "intは32ビットの整数型。8ビットはbyte、16ビットはshortとchar、64ビットはlongとdouble。",
+    "verified": false
+  }
+]
