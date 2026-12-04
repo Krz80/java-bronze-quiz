@@ -54,6 +54,54 @@ body {
   min-width: 0;
 }
 
+/* 「全問題」と「解き直し」の切り替え */
+.modes {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.mode {
+  flex: 1;
+  min-height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  touch-action: manipulation;
+}
+
+.mode.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.review-count {
+  font-family: var(--mono);
+}
+
+/* お知らせを出しているときは、問題の部分を隠す */
+.page.is-notice > :not(.modes):not(.notice) {
+  display: none;
+}
+
+.notice {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 14px;
+}
+
+.notice-text {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
 /* 上の行：分野名 */
 header {
   font-family: var(--mono);
@@ -243,8 +291,9 @@ header {
 .is-correct .mark { color: var(--accent); }
 .is-wrong .mark { color: var(--wrong); }
 
-/* 答える／次の問題ボタン */
-.action {
+/* 答える／次の問題ボタン、お知らせの「全問題に戻る」ボタン */
+.action,
+.notice-back {
   width: 100%;
   min-height: 52px;
   margin-top: 10px;

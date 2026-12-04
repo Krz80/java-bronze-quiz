@@ -10,6 +10,10 @@
 </head>
 <body>
 <div class="page">
+  <nav class="modes">
+    <button class="mode" data-mode="all">全問題</button>
+    <button class="mode" data-mode="review">解き直し <span class="review-count">0</span>問</button>
+  </nav>
   <header>
     <span class="category"></span>
   </header>
@@ -26,6 +30,10 @@
     <ul class="choices"></ul>
     <button class="action" disabled>答える</button>
   </div>
+  <section class="notice" hidden>
+    <p class="notice-text"></p>
+    <button class="notice-back">全問題に戻る</button>
+  </section>
 </div>
 </body>
 </html>

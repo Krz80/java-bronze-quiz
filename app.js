@@ -10,29 +10,90 @@ let current = null;      // 表示中の問題
 let selected = new Set(); // 選んでいる選択肢の番号
 let struck = new Set();  // 取り消し線を引いた選択肢の番号
 let answered = false;    // 答えたあとかどうか
+let mode = "all";        // "all"（全問題）か "review"（解き直し）
 
 const actionButton = document.querySelector(".action");
+const page = document.querySelector(".page");
 
 // questions.json を読み込んで、ランダムに1問表示する
 async function start() {
   try {
     const response = await fetch("questions.json");
     questions = await response.json();
-    showQuestion(pickQuestion());
+    updateModes();
+    nextQuestion();
   } catch (error) {
     document.querySelector(".question").textContent = "問題を読み込めませんでした。";
     console.error(error);
   }
 }
 
-// ランダムに1問選ぶ（2問以上あるときは、今の問題と同じものは避ける）
+// 解き直しの対象の問題（一度でも間違えて、連続正解数が2未満）
+function reviewTargets() {
+  const records = loadRecords().questions;
+  return questions.filter((q) => isReviewTarget(records[q.id]));
+}
+
+// 今のモードで出せる問題。解き直しでは、今日もう正解した問題は出さない
+function availableQuestions() {
+  if (mode === "all") return questions;
+  const records = loadRecords().questions;
+  return reviewTargets().filter((q) => !correctToday(records[q.id]));
+}
+
+// ランダムに1問選ぶ（2問以上あるときは、今の問題と同じものは避ける）。出せる問題がなければ null
 function pickQuestion() {
-  const candidates = questions.length > 1 ? questions.filter((q) => q !== current) : questions;
+  const pool = availableQuestions();
+  if (pool.length === 0) return null;
+  const candidates = pool.length > 1 ? pool.filter((q) => q !== current) : pool;
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
+// 次の問題を出す。出せる問題がなければお知らせを出す
+function nextQuestion() {
+  const q = pickQuestion();
+  if (q) showQuestion(q);
+  else showNotice();
+}
+
+// 解き直す問題がないとき・今日の分が終わったときのお知らせ
+function showNotice() {
+  const remaining = reviewTargets().length;
+  document.querySelector(".notice-text").textContent = remaining === 0
+    ? "解き直す問題はありません"
+    : `今日の解き直しは終わりです（残り${remaining}問は明日以降）`;
+  page.classList.add("is-notice");
+  document.querySelector(".notice").hidden = false;
+  window.scrollTo(0, 0);
+}
+
+// モードを切り替えて、そのモードの問題を出す
+function setMode(newMode) {
+  if (newMode === mode) return;
+  mode = newMode;
+  updateModes();
+  nextQuestion();
+}
+
+// 切り替えボタンの見た目と、解き直しの対象の数を更新する
+function updateModes() {
+  document.querySelectorAll(".mode").forEach((button) => {
+    const active = button.dataset.mode === mode;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+  });
+  document.querySelector(".review-count").textContent = reviewTargets().length;
+}
+
+document.querySelectorAll(".mode").forEach((button) => {
+  button.addEventListener("click", () => setMode(button.dataset.mode));
+});
+document.querySelector(".notice-back").addEventListener("click", () => setMode("all"));
+
 // 1問分のデータを画面に書き込み、状態をリセットする
 function showQuestion(q) {
+  page.classList.remove("is-notice");
+  document.querySelector(".notice").hidden = true;
   current = q;
   selected = new Set();
   struck = new Set();
@@ -162,7 +223,7 @@ function toggleStrike(i) {
 // 「答える」→ 正誤と解説を出す、「次の問題」→ 次へ進む
 actionButton.addEventListener("click", () => {
   if (answered) {
-    showQuestion(pickQuestion());
+    nextQuestion();
     return;
   }
   if (selected.size !== requiredCount()) return;
@@ -176,6 +237,7 @@ function showResult() {
   // 選んだものが正解とすべて同じときだけ正解（部分点なし）
   const isCorrect = selected.size === current.answer.length && current.answer.every((a) => selected.has(a));
   recordAnswer(current.id, isCorrect);
+  updateModes();
   const verdict = document.querySelector(".verdict");
   verdict.textContent = isCorrect ? "○ 正解" : "× 不正解";
   verdict.className = "verdict " + (isCorrect ? "is-correct" : "is-wrong");
