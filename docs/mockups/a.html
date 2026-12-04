@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>案A ノート</title>
+<style>
+  /* 案A：生成りの紙と深い緑。ノートに書いたような落ち着いた雰囲気 */
+  :root {
+    --bg: #f5f2ea;
+    --text: #2a2925;
+    --sub: #6b675d;
+    --accent: #2f6b4f;
+    --line: #d9d3c4;
+    --code-bg: #ece7db;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1d1c19;
+      --text: #e8e4da;
+      --sub: #9a958a;
+      --accent: #7fb394;
+      --line: #3a3832;
+      --code-bg: #262521;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+    line-height: 1.7;
+  }
+  .page {
+    min-height: 100dvh;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--sub);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .category { color: var(--accent); }
+  .question { font-size: 17px; margin: 20px 0 14px; }
+  pre {
+    background: var(--code-bg);
+    border-radius: 6px;
+    padding: 14px;
+    overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .choices {
+    margin-top: auto;
+    padding-top: 24px;
+    list-style: none;
+    padding-left: 0;
+  }
+  .choices button {
+    width: 100%;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: none;
+    border: none;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+    padding: 8px 4px;
+  }
+  .choices li:last-child button { border-bottom: 1px solid var(--line); }
+  .choices button:active { background: var(--code-bg); }
+  .label {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="category">演算子</span>
+    <span>問 12</span>
+  </header>
+  <p class="question">次のコードを実行したときの出力として正しいものはどれか。</p>
+  <pre><code>public class Main {
+  public static void main(String[] args) {
+    int a = 10;
+    int b = 4;
+    System.out.println(a / b + a % b);
+  }
+}</code></pre>
+  <ul class="choices">
+    <li><button><span class="label">A</span>4</button></li>
+    <li><button><span class="label">B</span>4.5</button></li>
+    <li><button><span class="label">C</span>2</button></li>
+    <li><button><span class="label">D</span>コンパイルエラー</button></li>
+  </ul>
+</div>
+</body>
+</html>
