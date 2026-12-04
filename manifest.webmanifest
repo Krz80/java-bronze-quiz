@@ -1,0 +1,16 @@
+{
+  "name": "Java Bronze 問題",
+  "short_name": "Bronze問題",
+  "description": "Java Bronzeの対策用に、1問ずつ解ける問題アプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dce7f1",
+  "theme_color": "#dce7f1",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

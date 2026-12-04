@@ -347,3 +347,8 @@ function updateView() {
 }
 
 start();
+
+// 電波がないときでも動くように、Service Worker を登録する（https か localhost のときだけ使える）
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch((error) => console.warn("Service Worker を登録できませんでした", error));
+}

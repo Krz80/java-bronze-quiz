@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- アプリのアイコン：紺の地に、線で描いた「J」と入力待ちのカーソル「_」（配色はデザイン案C3） -->
+  <rect width="512" height="512" fill="#0f3a5f"/>
+  <g transform="translate(256 256) scale(0.8) translate(-262 -262)">
+    <path d="M300 128 V300 A80 80 0 0 1 140 300" fill="none" stroke="#dce7f1" stroke-width="56" stroke-linecap="round"/>
+    <rect x="348" y="352" width="92" height="36" rx="6" fill="#8fbbe0"/>
+  </g>
+</svg>
