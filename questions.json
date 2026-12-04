@@ -53,5 +53,16 @@
     "answer": [2],
     "explanation": "メソッドの中で宣言したローカル変数は、自動では初期化されない。値を入れる前に count++ で使っているため、コンパイルエラーになる。クラスのフィールドなら0で初期化されるので、違いに注意。",
     "verified": true
+  },
+  {
+    "id": "q0006",
+    "category": "ループ文",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int[] scores = {72, 85, 90, 64, 88};\n    int total = 0;\n    int count = 0;\n    for (int score : scores) {\n      if (score < 70) {\n        continue;\n      }\n      total += score;\n      count++;\n      if (total > 200) {\n        break;\n      }\n    }\n    System.out.println(\"count=\" + count + \", total=\" + total);\n  }\n}",
+    "choices": ["count=3, total=247", "count=4, total=335", "count=2, total=157", "count=5, total=399"],
+    "answer": [0],
+    "explanation": "拡張for文で配列の要素を先頭から順に取り出す。continueはその回の残りの処理を飛ばして次の要素へ進み、breakはループそのものを終わらせる。72を足すとtotal=72、85を足すと157、90を足すと247になり、200を超えたのでbreakでループを抜ける。64と88は処理されないため、count=3, total=247と出力される。",
+    "verified": true
   }
 ]

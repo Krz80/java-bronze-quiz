@@ -40,6 +40,7 @@ function showQuestion(q) {
 
   document.querySelector(".category").textContent = q.category;
   document.querySelector(".question").textContent = q.question;
+  showCode(q.code);
   document.querySelector(".result").hidden = true;
   document.querySelector(".hint").hidden = false;
 
@@ -66,6 +67,23 @@ function showQuestion(q) {
   actionButton.textContent = "答える";
   updateView();
   window.scrollTo(0, 0);
+}
+
+// コードがあれば1行ずつ並べて表示する（行番号はCSSで付ける）。なければ枠ごと隠す
+function showCode(code) {
+  const pre = document.querySelector(".code");
+  const box = pre.querySelector("code");
+  box.innerHTML = "";
+  pre.hidden = !code;
+  if (!code) return;
+
+  code.split("\n").forEach((text) => {
+    const line = document.createElement("span");
+    line.className = "line";
+    line.textContent = text;
+    box.append(line);
+  });
+  pre.scrollLeft = 0;
 }
 
 // 選択肢ボタンに、タップと長押しの動きを付ける
@@ -153,8 +171,12 @@ function showResult() {
   const answerText = current.answer.map((a) => `${LABELS[a]} ${current.choices[a]}`).join("、");
   document.querySelector(".correct-answer").textContent = "正解：" + answerText;
   document.querySelector(".explanation").textContent = current.explanation;
-  document.querySelector(".result").hidden = false;
+  const result = document.querySelector(".result");
+  result.hidden = false;
   document.querySelector(".hint").hidden = true;
+
+  // コードが長いと結果が画面の上に隠れるので、見える位置までスクロールする
+  if (result.getBoundingClientRect().top < 0) result.scrollIntoView({ block: "start" });
 }
 
 // 今の状態に合わせて、選択肢とボタンの見た目を整える
