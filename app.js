@@ -7,7 +7,7 @@ const MOVE_TOLERANCE = 10;
 
 let questions = [];
 let current = null;      // 表示中の問題
-let selected = null;     // 選んでいる選択肢の番号（未選択なら null）
+let selected = new Set(); // 選んでいる選択肢の番号
 let struck = new Set();  // 取り消し線を引いた選択肢の番号
 let answered = false;    // 答えたあとかどうか
 
@@ -34,7 +34,7 @@ function pickQuestion() {
 // 1問分のデータを画面に書き込み、状態をリセットする
 function showQuestion(q) {
   current = q;
-  selected = null;
+  selected = new Set();
   struck = new Set();
   answered = false;
 
@@ -130,10 +130,20 @@ function setupPress(button, i) {
   button.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 
+// 選ぶ数（正解の数）と、複数選択の問題かどうか
+const requiredCount = () => current.answer.length;
+const isMulti = () => current.type === "multi";
+
 // タップ：選択する／選択を外す（線の入った選択肢は選べない）
+// 1つ選ぶ問題では、別の選択肢をタップすると選び直しになる
 function toggleSelect(i) {
   if (answered || struck.has(i)) return;
-  selected = selected === i ? null : i;
+  if (selected.has(i)) {
+    selected.delete(i);
+  } else {
+    if (!isMulti()) selected.clear();
+    selected.add(i);
+  }
   updateView();
 }
 
@@ -144,7 +154,7 @@ function toggleStrike(i) {
     struck.delete(i);
   } else {
     struck.add(i);
-    if (selected === i) selected = null;
+    selected.delete(i);
   }
   updateView();
 }
@@ -155,7 +165,7 @@ actionButton.addEventListener("click", () => {
     showQuestion(pickQuestion());
     return;
   }
-  if (selected === null) return;
+  if (selected.size !== requiredCount()) return;
   answered = true;
   showResult();
   updateView();
@@ -163,7 +173,8 @@ actionButton.addEventListener("click", () => {
 
 // 正誤・正解・解説を表示する
 function showResult() {
-  const isCorrect = current.answer.includes(selected);
+  // 選んだものが正解とすべて同じときだけ正解（部分点なし）
+  const isCorrect = selected.size === current.answer.length && current.answer.every((a) => selected.has(a));
   const verdict = document.querySelector(".verdict");
   verdict.textContent = isCorrect ? "○ 正解" : "× 不正解";
   verdict.className = "verdict " + (isCorrect ? "is-correct" : "is-wrong");
@@ -182,9 +193,9 @@ function showResult() {
 // 今の状態に合わせて、選択肢とボタンの見た目を整える
 function updateView() {
   document.querySelectorAll(".choices button").forEach((button, i) => {
-    button.classList.toggle("selected", selected === i);
+    button.classList.toggle("selected", selected.has(i));
     button.classList.toggle("struck", struck.has(i));
-    button.setAttribute("aria-pressed", selected === i);
+    button.setAttribute("aria-pressed", selected.has(i));
     button.disabled = answered;
 
     button.querySelector(".mark")?.remove();
@@ -193,7 +204,7 @@ function updateView() {
 
     // 答えたあと：正解の選択肢と、自分が選んだ選択肢に印を付ける
     const isAnswer = current.answer.includes(i);
-    const isMine = selected === i;
+    const isMine = selected.has(i);
     if (!isAnswer && !isMine) return;
 
     button.classList.add(isAnswer ? "is-correct" : "is-wrong");
@@ -205,8 +216,13 @@ function updateView() {
     button.append(mark);
   });
 
+  // 複数選択の問題では、選ぶ数と今選んでいる数を出す
+  const count = document.querySelector(".select-count");
+  count.hidden = !isMulti();
+  count.textContent = `${requiredCount()}つ選んでください（選択中：${selected.size}）`;
+
   actionButton.textContent = answered ? "次の問題" : "答える";
-  actionButton.disabled = !answered && selected === null;
+  actionButton.disabled = !answered && selected.size !== requiredCount();
 }
 
 start();
