@@ -7,8 +7,8 @@
     "code": "",
     "choices": [".java", ".class", ".jar", ".js"],
     "answer": [0],
-    "explanation": "ソースコードは.javaファイルに書く。javacでコンパイルすると.classファイルができる。.jarは複数の.classファイルなどをまとめたファイルで、.jsはJavaScriptのファイル。",
-    "verified": false
+    "explanation": "ソースコードは.javaファイルに書く。javacでコンパイルすると.classファイルができる。.jarは複数の.classファイルなどを1つにまとめたアーカイブファイルで、.jsはJavaのソースファイルの拡張子ではない。（根拠：javacコマンドのドキュメント、jarコマンドのドキュメント）",
+    "verified": true
   },
   {
     "id": "q0002",
@@ -18,8 +18,8 @@
     "code": "",
     "choices": ["bool", "boolean", "Boolean", "bit"],
     "answer": [1],
-    "explanation": "真偽値のプリミティブ型はboolean。boolとbitはJavaには存在しない。Booleanはbooleanを包むクラス（ラッパークラス）で、プリミティブ型ではない。",
-    "verified": false
+    "explanation": "真偽値のプリミティブ型はboolean。プリミティブ型はbooleanと数値型（byte、short、int、long、char、float、double）だけで、boolやbitという型はない。Booleanはbooleanの値を包むクラス（ラッパークラス）で、プリミティブ型ではない。（根拠：Java言語仕様 4.2、BooleanクラスのAPIドキュメント）",
+    "verified": true
   },
   {
     "id": "q0003",
@@ -29,7 +29,29 @@
     "code": "",
     "choices": ["8ビット", "16ビット", "32ビット", "64ビット"],
     "answer": [2],
-    "explanation": "intは32ビットの整数型。8ビットはbyte、16ビットはshortとchar、64ビットはlongとdouble。",
-    "verified": false
+    "explanation": "intは32ビットの整数型。8ビットはbyte、16ビットはshortとchar、64ビットはlongとdouble。（根拠：Java言語仕様 4.2）",
+    "verified": true
+  },
+  {
+    "id": "q0004",
+    "category": "演算子と分岐文",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 10;\n    int b = 4;\n    System.out.println(a / b + a % b);\n  }\n}",
+    "choices": ["4", "4.5", "2", "コンパイルエラー"],
+    "answer": [0],
+    "explanation": "int同士の割り算は小数点以下が切り捨てられるため、a / b は2になる。a % b は割り算の余りで2。2 + 2 で4が出力される。",
+    "verified": true
+  },
+  {
+    "id": "q0005",
+    "category": "データの宣言と使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int count;\n    count++;\n    System.out.println(count);\n  }\n}",
+    "choices": ["0", "1", "コンパイルエラー", "実行時に例外がスローされる"],
+    "answer": [2],
+    "explanation": "メソッドの中で宣言したローカル変数は、自動では初期化されない。値を入れる前に count++ で使っているため、コンパイルエラーになる。クラスのフィールドなら0で初期化されるので、違いに注意。",
+    "verified": true
   }
 ]
