@@ -1,7 +1,7 @@
 [
   {
     "id": "q0001",
-    "category": "Javaの基本",
+    "category": "Java言語のプログラムの流れ",
     "type": "single",
     "question": "Javaのソースコードを保存するファイルの拡張子として正しいものはどれか。",
     "code": "",
@@ -12,7 +12,7 @@
   },
   {
     "id": "q0002",
-    "category": "データ型と変数",
+    "category": "データの宣言と使用",
     "type": "single",
     "question": "true または false の値だけを入れられるプリミティブ型（基本データ型）はどれか。",
     "code": "",
@@ -23,7 +23,7 @@
   },
   {
     "id": "q0003",
-    "category": "データ型と変数",
+    "category": "データの宣言と使用",
     "type": "single",
     "question": "int型のデータの大きさとして正しいものはどれか。",
     "code": "",

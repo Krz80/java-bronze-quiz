@@ -64,7 +64,7 @@ Java Bronze（2027年2月下旬受験予定）の対策用に、スマホのス�
 ```json
 {
   "id": "q0001",
-  "category": "データ型と変数",
+  "category": "データの宣言と使用",
   "type": "single",
   "question": "次のコードを実行したときの出力として正しいものはどれか。",
   "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 7 / 2;\n    System.out.println(x);\n  }\n}",
