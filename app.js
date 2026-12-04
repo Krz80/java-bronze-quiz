@@ -11,9 +11,56 @@ let selected = new Set(); // 選んでいる選択肢の番号
 let struck = new Set();  // 取り消し線を引いた選択肢の番号
 let answered = false;    // 答えたあとかどうか
 let mode = "all";        // "all"（全問題）か "review"（解き直し）
+let order = [];          // 画面の上から順に、元の選択肢の番号（シャッフルしないときは 0, 1, 2, …）
+// 選択・消去線・正誤判定・記録は、すべて元の番号で扱う。並べ替えるのは画面に出す順番だけ
 
 const actionButton = document.querySelector(".action");
 const page = document.querySelector(".page");
+
+// 設定（選択肢のシャッフルなど）。解いた記録とは別の場所に保存する
+const SETTINGS_KEY = "javaBronzeQuizSettings";
+
+function loadSettings() {
+  try {
+    return { shuffle: false, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
+  } catch (error) {
+    return { shuffle: false };
+  }
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch (error) {
+    console.warn("設定を保存できませんでした", error);
+  }
+}
+
+const settings = loadSettings();
+
+// 配列の中身をランダムに並べ替える（フィッシャー–イェーツのシャッフル）
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+// シャッフルのオン／オフを切り替える。答える前なら今の問題にもすぐ反映する
+const shuffleButton = document.querySelector(".shuffle-toggle");
+function updateShuffleButton() {
+  shuffleButton.textContent = settings.shuffle ? "シャッフル オン" : "シャッフル オフ";
+  shuffleButton.classList.toggle("active", settings.shuffle);
+  shuffleButton.setAttribute("aria-pressed", settings.shuffle);
+}
+shuffleButton.addEventListener("click", () => {
+  settings.shuffle = !settings.shuffle;
+  saveSettings();
+  updateShuffleButton();
+  if (current && !answered && !page.classList.contains("is-notice")) showQuestion(current);
+});
+updateShuffleButton();
 
 // questions.json を読み込んで、ランダムに1問表示する
 async function start() {
@@ -105,18 +152,23 @@ function showQuestion(q) {
   document.querySelector(".result").hidden = true;
   document.querySelector(".hint").hidden = false;
 
+  // 選択肢の並び。シャッフルがオンで、問題に "shuffle": false がなければ並べ替える
+  order = q.choices.map((_, i) => i);
+  if (settings.shuffle && q.shuffle !== false) shuffleArray(order);
+
   const list = document.querySelector(".choices");
   list.innerHTML = "";
-  q.choices.forEach((choice, i) => {
+  order.forEach((i, position) => {
     const label = document.createElement("span");
     label.className = "label";
-    label.textContent = LABELS[i];
+    label.textContent = LABELS[position];
 
     const text = document.createElement("span");
     text.className = "text";
-    text.textContent = choice;
+    text.textContent = q.choices[i];
 
     const button = document.createElement("button");
+    button.dataset.index = i;
     button.append(label, text);
     setupPress(button, i);
 
@@ -242,7 +294,12 @@ function showResult() {
   verdict.textContent = isCorrect ? "○ 正解" : "× 不正解";
   verdict.className = "verdict " + (isCorrect ? "is-correct" : "is-wrong");
 
-  const answerText = current.answer.map((a) => `${LABELS[a]} ${current.choices[a]}`).join("、");
+  // 正解は、画面に表示されている記号と順番で書く
+  const answerText = current.answer
+    .map((a) => order.indexOf(a))
+    .sort((x, y) => x - y)
+    .map((position) => `${LABELS[position]} ${current.choices[order[position]]}`)
+    .join("、");
   document.querySelector(".correct-answer").textContent = "正解：" + answerText;
   document.querySelector(".explanation").textContent = current.explanation;
   const result = document.querySelector(".result");
@@ -255,7 +312,8 @@ function showResult() {
 
 // 今の状態に合わせて、選択肢とボタンの見た目を整える
 function updateView() {
-  document.querySelectorAll(".choices button").forEach((button, i) => {
+  document.querySelectorAll(".choices button").forEach((button) => {
+    const i = Number(button.dataset.index); // 元の選択肢の番号
     button.classList.toggle("selected", selected.has(i));
     button.classList.toggle("struck", struck.has(i));
     button.setAttribute("aria-pressed", selected.has(i));

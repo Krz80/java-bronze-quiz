@@ -109,6 +109,33 @@ header {
   color: var(--sub);
 }
 
+/* 分野名を左に、シャッフルの切り替えを右に並べる */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.shuffle-toggle {
+  flex: none;
+  min-height: 32px;
+  padding: 0 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--sub);
+  font: inherit;
+  font-size: 12px;
+  touch-action: manipulation;
+}
+
+.shuffle-toggle.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .category::before {
   content: "# ";
   color: var(--accent);
