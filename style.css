@@ -6,6 +6,8 @@
   --sub: #4f6478;
   --accent: #0f3a5f;
   --line: #bfd0e0;
+  --selected-bg: #c9d9e8;
+  --wrong: #a3402f;
 }
 
 /* スマホがダークモードのときの色 */
@@ -17,6 +19,8 @@
     --sub: #8aa0b6;
     --accent: #8fbbe0;
     --line: #24384d;
+    --selected-bg: #21405e;
+    --wrong: #e39282;
   }
 }
 
@@ -59,10 +63,48 @@ header {
   margin: 14px 0 12px;
 }
 
-/* 選択肢：画面の下に 2×2 のタイルで並べる */
-.choices {
+/* 答えたあとの結果と解説 */
+.result {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
+.verdict {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.verdict.is-correct { color: var(--accent); }
+.verdict.is-wrong { color: var(--wrong); }
+
+.correct-answer {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.explanation {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* 画面の下にまとめる部分：案内・選択肢・答えるボタン */
+.controls {
   margin-top: auto;
-  padding: 20px 0 0;
+  padding-top: 20px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+
+/* 選択肢：2×2 のタイルで並べる */
+.choices {
+  padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -83,6 +125,12 @@ header {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* 長押ししても文字選択やメニューが出ないようにする */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .choices button:active {
@@ -93,4 +141,70 @@ header {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 12px;
   color: var(--accent);
+}
+
+/* 選んでいる選択肢 */
+.choices button.selected {
+  background: var(--selected-bg);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* 取り消し線を引いた選択肢 */
+.choices button.struck .text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.choices button.struck {
+  opacity: 0.45;
+}
+
+/* 答えたあと：操作できない見た目にしつつ、正解と自分の答えは目立たせる */
+.choices button:disabled {
+  color: var(--text);
+  opacity: 0.45;
+}
+
+.choices button.is-correct,
+.choices button.is-wrong {
+  opacity: 1;
+}
+
+.choices button.is-correct {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.choices button.is-wrong {
+  border-color: var(--wrong);
+  box-shadow: inset 0 0 0 1px var(--wrong);
+}
+
+.mark {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.is-correct .mark { color: var(--accent); }
+.is-wrong .mark { color: var(--wrong); }
+
+/* 答える／次の問題ボタン */
+.action {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+  background: var(--accent);
+  color: var(--surface);
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.action:disabled {
+  opacity: 0.35;
 }
