@@ -17,14 +17,16 @@ let order = [];          // 画面の上から順に、元の選択肢の番号�
 const actionButton = document.querySelector(".action");
 const page = document.querySelector(".page");
 
-// 設定（選択肢のシャッフルなど）。解いた記録とは別の場所に保存する
+// 設定（選択肢のシャッフル、画面の色）。解いた記録とは別の場所に保存する
+// theme は "auto"（スマホの設定に合わせる）/ "light" / "dark"
 const SETTINGS_KEY = "javaBronzeQuizSettings";
+const DEFAULT_SETTINGS = { shuffle: false, theme: "auto" };
 
 function loadSettings() {
   try {
-    return { shuffle: false, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
+    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
   } catch (error) {
-    return { shuffle: false };
+    return { ...DEFAULT_SETTINGS };
   }
 }
 
@@ -50,7 +52,7 @@ function shuffleArray(array) {
 // シャッフルのオン／オフを切り替える。答える前なら今の問題にもすぐ反映する
 const shuffleButton = document.querySelector(".shuffle-toggle");
 function updateShuffleButton() {
-  shuffleButton.textContent = settings.shuffle ? "シャッフル オン" : "シャッフル オフ";
+  shuffleButton.textContent = settings.shuffle ? "選択肢のシャッフル オン" : "選択肢のシャッフル オフ";
   shuffleButton.classList.toggle("active", settings.shuffle);
   shuffleButton.setAttribute("aria-pressed", settings.shuffle);
 }
@@ -61,6 +63,24 @@ shuffleButton.addEventListener("click", () => {
   if (current && !answered && !page.classList.contains("is-notice")) showQuestion(current);
 });
 updateShuffleButton();
+
+// 画面の色を 自動 → ライト → ダーク → 自動… の順に切り替える
+// 色を当てる applyTheme() は、画面を描く前に使うため index.html の中に書いてある
+const THEMES = ["auto", "light", "dark"];
+const THEME_NAMES = { auto: "自動", light: "ライト", dark: "ダーク" };
+const themeButton = document.querySelector(".theme-toggle");
+function updateThemeButton() {
+  themeButton.textContent = "画面 " + THEME_NAMES[settings.theme];
+  themeButton.setAttribute("aria-label", `画面の色：${THEME_NAMES[settings.theme]}（タップで切り替え）`);
+}
+themeButton.addEventListener("click", () => {
+  settings.theme = THEMES[(THEMES.indexOf(settings.theme) + 1) % THEMES.length];
+  saveSettings();
+  applyTheme(settings.theme);
+  updateThemeButton();
+});
+if (!THEMES.includes(settings.theme)) settings.theme = "auto"; // 保存された値が読めないとき
+updateThemeButton();
 
 // questions.json を読み込んで、ランダムに1問表示する
 async function start() {

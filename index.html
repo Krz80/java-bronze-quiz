@@ -11,6 +11,29 @@
 <meta name="apple-mobile-web-app-title" content="Bronze問題">
 <meta name="theme-color" content="#dce7f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1d2c" media="(prefers-color-scheme: dark)">
+<script>
+  // 画面の色（自動／ライト／ダーク）を、画面を描く前に当てる（あとからだと一瞬ちがう色が見えるため）
+  // 選んだ設定は app.js が "javaBronzeQuizSettings" に保存している
+  const THEME_COLORS = { light: "#dce7f1", dark: "#0f1d2c" }; // 上の帯（theme-color）の色
+
+  function applyTheme(theme) {
+    // ライト／ダークを選んだときだけ印を付ける。印がない（自動）ときはスマホの設定に合わせる
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    else delete document.documentElement.dataset.theme;
+
+    // 上の帯の色：自動のときは、それぞれのタグ本来の色（ライト用／ダーク用）に戻す
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      const own = (meta.getAttribute("media") || "").includes("dark") ? "dark" : "light";
+      meta.content = THEME_COLORS[theme] || THEME_COLORS[own];
+    });
+  }
+
+  try {
+    applyTheme(JSON.parse(localStorage.getItem("javaBronzeQuizSettings"))?.theme);
+  } catch (error) {
+    applyTheme("auto");
+  }
+</script>
 <link rel="stylesheet" href="style.css">
 <script src="records.js" defer></script>
 <script src="app.js" defer></script>
@@ -21,9 +44,12 @@
     <button class="mode" data-mode="all">全問題</button>
     <button class="mode" data-mode="review">解き直し <span class="review-count">0</span>問</button>
   </nav>
+  <div class="settings">
+    <button class="shuffle-toggle">選択肢のシャッフル オフ</button>
+    <button class="theme-toggle">画面 自動</button>
+  </div>
   <header>
     <span class="category"></span>
-    <button class="shuffle-toggle">シャッフル オフ</button>
   </header>
   <p class="question">読み込み中…</p>
   <p class="select-count" hidden></p>

@@ -13,9 +13,14 @@
   --wrong: #a3402f;
 }
 
-/* スマホがダークモードのときの色 */
+/* 画面の色の切り替え：data-theme の印は index.html の applyTheme() が付ける */
+:root { color-scheme: light dark; }        /* 自動：スクロールバーなども、スマホの設定に合わせる */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* ダークの色（1）：「自動」で、スマホがダークモードのとき */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0f1d2c;
     --surface: #172a3d;
     --text: #e1eaf3;
@@ -25,6 +30,18 @@
     --selected-bg: #21405e;
     --wrong: #e39282;
   }
+}
+
+/* ダークの色（2）：「ダーク」を選んだとき。（1）と同じ色にする */
+:root[data-theme="dark"] {
+  --bg: #0f1d2c;
+  --surface: #172a3d;
+  --text: #e1eaf3;
+  --sub: #8aa0b6;
+  --accent: #8fbbe0;
+  --line: #24384d;
+  --selected-bg: #21405e;
+  --wrong: #e39282;
 }
 
 * {
@@ -85,7 +102,7 @@ body {
 }
 
 /* お知らせを出しているときは、問題の部分を隠す */
-.page.is-notice > :not(.modes):not(.notice) {
+.page.is-notice > :not(.modes):not(.settings):not(.notice) {
   display: none;
 }
 
@@ -109,16 +126,17 @@ header {
   color: var(--sub);
 }
 
-/* 分野名を左に、シャッフルの切り替えを右に並べる */
-header {
+/* 設定の行：シャッフルと画面の色の切り替えを右に寄せて並べる */
+.settings {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
 }
 
-.shuffle-toggle {
-  flex: none;
+.shuffle-toggle,
+.theme-toggle {
   min-height: 32px;
   padding: 0 10px;
   background: var(--surface);
