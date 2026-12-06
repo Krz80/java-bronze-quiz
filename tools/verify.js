@@ -9,6 +9,10 @@
 //   「コンパイルエラー」を含む         → コンパイルに失敗すればOK
 //   「例外」「実行時エラー」を含む     → 実行中にエラーで止まればOK
 //   それ以外                           → 実行して出た文字が選択肢と同じならOK
+//
+// 最後に、問題文とコードがほかの問題とほぼ同じものがないかも調べる（コードがない問題も含めて全問）：
+//   まったく同じ                       → NG（同じ問題を2回入れている）
+//   似ている度合いが SIMILAR_LIMIT 以上 → 注意（NGにはしない。わざと似せた問題か、自分の目で確かめる）
 
 const fs = require("fs");
 const os = require("os");
@@ -103,5 +107,57 @@ for (const q of targets) {
   if (!pass && q.verified === true) console.log("     ※ verified が true のままになっている。直すまで false にする");
 }
 
+// ---- ほぼ同じ問題がないかのチェック ----
+
+// これ以上似ていたら「注意」として表示する（0〜1。1はまったく同じ）
+const SIMILAR_LIMIT = 0.9;
+
+// 比べる文字：問題文とコードをつなげ、空白と改行をすべて消す（インデントの違いなどで差が出ないように）
+const compareText = (q) => (q.question + (q.code || "")).replace(/\s+/g, "");
+
+// 似ている度合い：2文字ずつの組（「次の」「のコ」「コー」…）が、2つの文でどれだけ共通しているか
+// （ダイス係数という計算。0ならまったく違い、1ならまったく同じ）
+function pairsOf(text) {
+  const pairs = new Map();
+  for (let i = 0; i < text.length - 1; i++) {
+    const pair = text.slice(i, i + 2);
+    pairs.set(pair, (pairs.get(pair) || 0) + 1);
+  }
+  return pairs;
+}
+
+function similarity(a, b) {
+  if (a.text === b.text) return 1;
+  let common = 0;
+  for (const [pair, n] of a.pairs) common += Math.min(n, b.pairs.get(pair) || 0);
+  return (2 * common) / (a.size + b.size);
+}
+
+const items = questions.map((q) => {
+  const text = compareText(q);
+  return { q, text, pairs: pairsOf(text), size: Math.max(text.length - 1, 0) };
+});
+
+let duplicates = 0;
+let similars = 0;
+console.log(`\nほぼ同じ問題のチェック（全${questions.length}問。問題文とコードを比べる）`);
+for (let i = 0; i < items.length; i++) {
+  for (let j = i + 1; j < items.length; j++) {
+    const score = similarity(items[i], items[j]);
+    if (score < SIMILAR_LIMIT) continue;
+    const a = items[i].q;
+    const b = items[j].q;
+    if (score === 1) {
+      duplicates++;
+      console.log(`NG   ${a.id} と ${b.id}  問題文とコードがまったく同じ`);
+    } else {
+      similars++;
+      console.log(`注意 ${a.id} と ${b.id}  ${Math.round(score * 100)}%似ている（わざと似せた問題でなければ、作り直す）`);
+    }
+  }
+}
+if (duplicates === 0 && similars === 0) console.log(`OK   似ている問題はない（${Math.round(SIMILAR_LIMIT * 100)}%以上似ているものがない）`);
+
 console.log(`\n結果：OK ${ok}問 / NG ${ng}問 / 対象外 ${skipped}問`);
-process.exitCode = ng > 0 ? 1 : 0;
+console.log(`      同じ問題 ${duplicates}組（NG） / 似ている問題 ${similars}組（注意）`);
+process.exitCode = ng > 0 || duplicates > 0 ? 1 : 0;

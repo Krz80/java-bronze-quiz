@@ -2,6 +2,7 @@
   {
     "id": "q0001",
     "category": "Java言語のプログラムの流れ",
+    "topic": "Javaプログラムのコンパイルと実行",
     "type": "single",
     "question": "Javaのソースコードを保存するファイルの拡張子として正しいものはどれか。",
     "code": "",
@@ -13,6 +14,7 @@
   {
     "id": "q0002",
     "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
     "type": "single",
     "question": "true または false の値だけを入れられるプリミティブ型（基本データ型）はどれか。",
     "code": "",
@@ -24,6 +26,7 @@
   {
     "id": "q0003",
     "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
     "type": "single",
     "question": "int型のデータの大きさとして正しいものはどれか。",
     "code": "",
@@ -35,6 +38,7 @@
   {
     "id": "q0004",
     "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
     "type": "single",
     "question": "次のコードを実行したときの出力として正しいものはどれか。",
     "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 10;\n    int b = 4;\n    System.out.println(a / b + a % b);\n  }\n}",
@@ -46,6 +50,7 @@
   {
     "id": "q0005",
     "category": "データの宣言と使用",
+    "topic": "変数や定数の宣言と初期化、値の有効範囲",
     "type": "single",
     "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
     "code": "public class Main {\n  public static void main(String[] args) {\n    int count;\n    count++;\n    System.out.println(count);\n  }\n}",
@@ -57,6 +62,7 @@
   {
     "id": "q0006",
     "category": "ループ文",
+    "topic": "for文および拡張for文の使用",
     "type": "single",
     "question": "次のコードを実行したときの出力として正しいものはどれか。",
     "code": "public class Main {\n  public static void main(String[] args) {\n    int[] scores = {72, 85, 90, 64, 88};\n    int total = 0;\n    int count = 0;\n    for (int score : scores) {\n      if (score < 70) {\n        continue;\n      }\n      total += score;\n      count++;\n      if (total > 200) {\n        break;\n      }\n    }\n    System.out.println(\"count=\" + count + \", total=\" + total);\n  }\n}",
@@ -68,6 +74,7 @@
   {
     "id": "q0007",
     "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
     "type": "multi",
     "question": "Javaのプリミティブ型（基本データ型）として正しいものを2つ選べ。",
     "code": "",
@@ -79,6 +86,7 @@
   {
     "id": "q0008",
     "category": "データの宣言と使用",
+    "topic": "変数や定数の宣言と初期化、値の有効範囲",
     "type": "multi",
     "question": "次の変数の宣言のうち、コンパイルエラーにならないものを2つ選べ。",
     "code": "",

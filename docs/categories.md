@@ -1,7 +1,8 @@
 # 分野リスト（category）
 
 Java SE Bronze（1Z0-818-JPN）の公式の出題範囲。
-大見出しをそのまま `questions.json` の `category` に使う。問題を作るときは、小項目のどれに当たるかを考えて分野を決める。
+大見出しをそのまま `questions.json` の `category` に、小項目をそのまま `topic` に使う。問題を作るときは、小項目のどれに当たるかを考えて分野を決める。
+問題数は `node tools/count.js` で、この一覧の順に数えて表示できる。
 
 - 出典：https://www.oracle.com/jp/education/certification/certification-exam-list/java-se-bronze-1z0-818-exam/
 - 確認日：2026-12-04（公式ページの出題範囲を開発者が確認して書き写した）
