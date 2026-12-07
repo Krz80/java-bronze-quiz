@@ -42,8 +42,8 @@
     "type": "single",
     "question": "次のコードを実行したときの出力として正しいものはどれか。",
     "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 10;\n    int b = 4;\n    System.out.println(a / b + a % b);\n  }\n}",
-    "choices": ["4", "4.5", "2", "コンパイルエラー"],
-    "answer": [0],
+    "choices": ["4.5", "2", "コンパイルエラー", "4"],
+    "answer": [3],
     "explanation": "int同士の割り算は小数点以下が切り捨てられるため、a / b は2になる。a % b は割り算の余りで2。2 + 2 で4が出力される。",
     "verified": true
   },
@@ -90,8 +90,8 @@
     "type": "multi",
     "question": "次の変数の宣言のうち、コンパイルエラーにならないものを2つ選べ。",
     "code": "",
-    "choices": ["int x = 10L;", "long y = 10;", "float f = 1.5;", "double d = 1.5f;", "char c = \"A\";"],
-    "answer": [1, 3],
+    "choices": ["int x = 10L;", "float f = 1.5;", "long y = 10;", "char c = \"A\";", "double d = 1.5f;"],
+    "answer": [2, 4],
     "explanation": "代入では、小さい型から大きい型への変換（拡大変換）は自動で行われるが、大きい型から小さい型への変換（縮小変換）は自動では行われない。long y = 10; はintからlongへ、double d = 1.5f; はfloatからdoubleへの拡大変換なのでコンパイルできる。int x = 10L; はlongからint、float f = 1.5; はdoubleからfloatへの縮小変換になるのでコンパイルエラー。char c = \"A\"; は文字列（String）をcharに入れようとしているのでコンパイルエラー。（根拠：Java言語仕様 5.1.2、5.1.3、5.2。各選択肢をjavacでコンパイルして確認）",
     "verified": true
   },
@@ -114,8 +114,8 @@
     "type": "single",
     "question": "Main.java に次のコードを書いた。javac Main.java を実行し、続けて java Main を実行したときの出力として正しいものはどれか。",
     "code": "class Sub {\n  public static void main(String[] args) {\n    System.out.println(\"Sub\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Main\");\n  }\n}",
-    "choices": ["Main", "Sub", "コンパイルエラー", "実行時エラー"],
-    "answer": [0],
+    "choices": ["Sub", "Main", "コンパイルエラー", "実行時エラー"],
+    "answer": [1],
     "explanation": "1つのソースファイルにクラスを複数書いてよい（publicを付けられるのは1つだけ）。コンパイルするとクラスごとにMain.classとSub.classができる。javaコマンドは、指定したクラスのmainメソッドを呼び出すので、java Main ではMainクラスのmainが動き、Mainと出力される。ファイルの先に書いてあるクラスや、ほかのクラスのmainが動くわけではない。java Sub と実行すればSubと出力される。（根拠：Java言語仕様 7.6、javaコマンドのドキュメント）",
     "verified": true
   },
@@ -138,8 +138,8 @@
     "type": "single",
     "question": "Main.java に次のコードを書いた。javac Main.java を実行し、続けて java Main を実行したときの結果として正しいものはどれか。",
     "code": "class Main {\n  static int twice(int n) {\n    return n * 2;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(\"Result: \" + twice(21));\n  }\n}",
-    "choices": ["Result: 42", "コンパイルエラー", "コンパイルは成功するが、実行時エラーになる", "何も出力されずに終了する"],
-    "answer": [0],
+    "choices": ["コンパイルエラー", "コンパイルは成功するが、実行時エラーになる", "何も出力されずに終了する", "Result: 42"],
+    "answer": [3],
     "explanation": "mainメソッドにはpublic、static、voidが必要だが、mainを持つクラス自体にpublicを付ける決まりはない。そのため、publicのないクラスでもコンパイルでき、java Main で実行するとResult: 42と出力される。（根拠：Java言語仕様（Java SE 17）12.1.4）",
     "verified": true
   },
@@ -150,8 +150,8 @@
     "type": "multi",
     "question": "Main.java に次のコードを書き、javac Main.java を実行した。このときにできるファイルとして正しいものを2つ選べ。",
     "code": "class Helper {\n  static String greet() {\n    return \"Hi\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(Helper.greet());\n  }\n}",
-    "choices": ["Main.class", "Helper.class", "Main$Helper.class", "Main.java.class", "Main.exe"],
-    "answer": [0, 1],
+    "choices": ["Main.class", "Main$Helper.class", "Main.java.class", "Helper.class", "Main.exe"],
+    "answer": [0, 3],
     "explanation": "javacはソースファイルに書かれたクラスごとに、クラス名と同じ名前の.classファイルを作る。このファイルにはMainとHelperの2つのクラスがあるので、Main.classとHelper.classができる。HelperはMainの中に書かれたクラスではないので、Main$Helper.classという名前にはならない。.classの前に.javaが付いたファイルや、.exeのような実行ファイルも作られない。javacで実際にコンパイルしてできたファイルを確認。（根拠：javacコマンドのドキュメント）",
     "verified": true
   },
@@ -162,8 +162,8 @@
     "type": "single",
     "question": "Hello.java というファイルに、public class Greeting { ... } という public なクラスを1つ書いた（mainメソッドも正しく書かれている）。javac Hello.java を実行したときの結果として正しいものはどれか。",
     "code": "",
-    "choices": ["コンパイルエラーになる", "Hello.class ができる", "Greeting.class ができる", "Hello.class と Greeting.class の両方ができる"],
-    "answer": [0],
+    "choices": ["Hello.class ができる", "Greeting.class ができる", "Hello.class と Greeting.class の両方ができる", "コンパイルエラーになる"],
+    "answer": [3],
     "explanation": "publicなクラスは、クラス名と同じ名前のファイル（このときは Greeting.java）に書かなければならない。ファイル名が違うので「class Greeting is public, should be declared in a file named Greeting.java」というコンパイルエラーになり、.classファイルは1つもできない。javacで実際にコンパイルして確認。（根拠：Java言語仕様 7.6）",
     "verified": true
   },
@@ -176,12 +176,12 @@
     "code": "",
     "choices": [
       "public static void main(String args[])",
-      "static public void main(String... a)",
       "public static int main(String[] args)",
+      "static public void main(String... a)",
       "private static void main(String[] args)",
       "public static void main(String[][] args)"
     ],
-    "answer": [0, 1],
+    "answer": [0, 2],
     "explanation": "開始点になるmainメソッドは、public、static、voidで、引数がString型の配列でなければならない。String args[] は String[] args と同じ配列の宣言で、String... a（可変長引数）も中身はString型の配列なので、どちらも実行できる。publicとstaticの順番は入れ替えてもよく、引数の名前も自由。戻り値がintのもの、privateのもの、引数が2次元配列（String[][]）のものは、コンパイルはできるが実行時にエラーになる。javacで実際にコンパイル・実行して確認。（根拠：Java言語仕様（Java SE 17）10.2、8.4.1、12.1.4）",
     "verified": true
   },
@@ -192,8 +192,8 @@
     "type": "single",
     "question": "Main.java をコンパイルしてできた Main.class を実行するコマンドとして正しいものはどれか（Main.class があるフォルダで実行する）。",
     "code": "",
-    "choices": ["java Main", "java Main.class", "javac Main", "javac Main.class"],
-    "answer": [0],
+    "choices": ["java Main.class", "java Main", "javac Main", "javac Main.class"],
+    "answer": [1],
     "explanation": "javaコマンドには、ファイル名ではなくクラス名を指定するので、拡張子.classは付けない。java Main.class と書くと「Main.class」という名前のクラスを探してしまい、「Could not find or load main class Main.class」というエラーになる。javacはソースファイル（.java）をコンパイルするコマンドで、クラスの実行には使わない。実際にコマンドを実行して確認。（根拠：javaコマンドのドキュメント、javacコマンドのドキュメント）",
     "verified": true
   },
@@ -204,8 +204,8 @@
     "type": "multi",
     "question": "javacコマンドとjavaコマンドの説明として正しいものを2つ選べ。",
     "code": "",
-    "choices": ["javacは、ソースファイルをコンパイルして、バイトコードの入った.classファイルを作る", "javaは、JVM（Java仮想マシン）を起動し、指定したクラスを読み込んでmainメソッドを呼び出す", "javacは、OSで直接動く実行ファイル（.exeなど）を作る", "javaコマンドで実行するたびに、ソースファイルが自動でコンパイルし直される", "javacでコンパイルするときは、ファイル名に拡張子.javaを付けない"],
-    "answer": [0, 1],
+    "choices": ["javacは、OSで直接動く実行ファイル（.exeなど）を作る", "javacは、ソースファイルをコンパイルして、バイトコードの入った.classファイルを作る", "java Main のようにクラス名を指定して実行するたびに、ソースファイルが自動でコンパイルし直される", "javacでコンパイルするときは、ファイル名に拡張子.javaを付けない", "javaは、JVM（Java仮想マシン）を起動し、指定したクラスを読み込んでmainメソッドを呼び出す"],
+    "answer": [1, 4],
     "explanation": "javacはソースファイルを読み、JVMが実行できるバイトコードの入った.classファイルを作る。javaはJVMを起動し、指定したクラスを読み込んでmainメソッドを呼び出す。javacが作るのはOSで直接動く実行ファイルではなく、.classファイル。java Main のようにクラスを実行するときは、すでにある.classファイルを使うので、ソースファイルを書き換えたらjavacでコンパイルし直す必要がある。javacには javac Main.java のように拡張子.javaまで付けたファイル名を指定する。（根拠：javacコマンドのドキュメント、javaコマンドのドキュメント）",
     "verified": true
   }

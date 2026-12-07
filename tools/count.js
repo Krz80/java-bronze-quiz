@@ -48,6 +48,21 @@ for (const c of categories) {
   console.log("");
 }
 
+// 正解の位置（A, B, C…）ごとの数。シャッフルがオフのときに正解の位置が偏っていないかを見る
+// 複数選択の問題は、正解の選択肢1つずつを数える（「AとC」が正解ならAとCに1ずつ）
+const LETTERS = "ABCDEFGH";
+function printPositions(label, list) {
+  const maxChoices = Math.max(0, ...list.map((q) => q.choices.length));
+  const positions = new Array(maxChoices).fill(0);
+  for (const q of list) for (const i of q.answer) positions[i]++;
+  const text = positions.map((n, i) => `${LETTERS[i]} ${n}`).join(" / ");
+  console.log(`  ${label}（${list.length}問）  ${text || "なし"}`);
+}
+console.log("正解の位置（シャッフルがオフのときの並び）");
+printPositions("1つ選ぶ問題", questions.filter((q) => q.type === "single"));
+printPositions("複数選択の問題", questions.filter((q) => q.type === "multi"));
+console.log("");
+
 // 分野と小項目の組み合わせが一覧にない問題（topic がない・書き間違い・ほかの分野の小項目など）
 const unknown = questions.filter((q) => !known.has(key(q.category, q.topic)));
 if (unknown.length > 0) {
