@@ -748,5 +748,154 @@
     "answer": [0, 2],
     "explanation": "正解は『a[1]』と『a.length - 1』。インデックスは0から始まるので、a[1] は2番目の要素の3。a.length は要素数の4なので、a.length - 1 は3。\n\n・『a[3]』：インデックス3は4番目の要素なので1が出力される。\n・『a[a.length]』：a[4] のことで範囲外。実行時にArrayIndexOutOfBoundsExceptionが発生する。\n・『a.length』：要素数の4が出力される。\n\n（根拠：Java言語仕様 10.4、10.7。各選択肢を ____ に入れて、javacで実際にコンパイル・実行して確認。）",
     "verified": true
+  },
+  {
+    "id": "q0063",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "single",
+    "question": "次のコードを java Main と（引数を付けずに）実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(args.length);\n  }\n}",
+    "args": [],
+    "choices": ["null", "0", "1", "実行時に例外が発生する"],
+    "answer": [1],
+    "explanation": "正解は『0』。引数を付けずに実行しても、args は null にはならず、要素数0の配列が渡される。そのため args.length は0になる。\n\n・『null』：args には要素数0の配列が入っていて、null ではない。また args.length は int 型なので、null は出力されない。\n・『1』：java Main の「Main」は実行するクラスの名前で、引数には数えない。\n・『実行時に例外が発生する』：args は null ではないので、args.length を調べても例外は起きない。\n\n（根拠：Java言語仕様 10.7、12.1.4。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0064",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "single",
+    "question": "次のコードを java Main 10 20 と実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(args[0] + args[1]);\n  }\n}",
+    "args": ["10", "20"],
+    "choices": ["30", "10 20", "コンパイルエラー", "1020"],
+    "answer": [3],
+    "explanation": "正解は『1020』。コマンドライン引数は、数字でもすべて String 型の文字列として渡される。文字列どうしの + は連結になるので、\"10\" と \"20\" がつながって1020になる。\n\n・『30』：数値として足し算するには、Integer.parseInt などで int 型に変換する必要がある。\n・『10 20』：+ で連結するとき、間に空白は入らない。\n・『コンパイルエラー』：String どうしを + でつなぐのは正しい書き方。\n\n（根拠：Java言語仕様 12.1.4、15.18.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0065",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "single",
+    "question": "次のコードを java Main 5 と実行しようとしたときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int n = args[0];\n    System.out.println(n * 2);\n  }\n}",
+    "args": ["5"],
+    "choices": ["コンパイルエラー", "10", "55", "実行時に例外が発生する"],
+    "answer": [0],
+    "explanation": "正解は『コンパイルエラー』。args[0] は String 型なので、int 型の変数にそのまま代入できない。実行する前の、コンパイルの時点でエラーになる。int 型にしたいときは Integer.parseInt(args[0]) と書く。\n\n・『10』：Integer.parseInt で変換していれば10になるが、このコードはコンパイルできない。\n・『55』：Javaでは、文字列に * を使って繰り返すことはできない。\n・『実行時に例外が発生する』：型が合わないことはコンパイルの時点で分かるので、実行まで進まない。\n\n（根拠：Java言語仕様 5.2。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0066",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "single",
+    "question": "引数を付けずに、java Main とだけ入力して実行した。次のコードの実行結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    String name = args[0];\n    System.out.println(\"Hello, \" + name);\n  }\n}",
+    "args": [],
+    "choices": ["Hello, null", "Hello, ", "コンパイルエラー", "実行時に例外が発生する"],
+    "answer": [3],
+    "explanation": "正解は『実行時に例外が発生する』。引数なしで実行すると、args は要素数0の配列になる。要素がないのに args[0] を取り出そうとすると、実行時に ArrayIndexOutOfBoundsException が発生する。\n\n・『Hello, null』：args[0] が null になるのではなく、配列の範囲外なので例外になる。\n・『Hello, 』：args[0] に空の文字列が入っているわけではなく、要素そのものがない。\n・『コンパイルエラー』：引数がいくつ渡されるかは実行するまで分からないので、コンパイルは通る。\n\n（根拠：Java言語仕様 10.4、12.1.4。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0067",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "single",
+    "question": "mainメソッドの中で、渡されたコマンドライン引数の個数を調べる書き方として正しいものはどれか（引数を受け取る変数の名前は args とする）。",
+    "code": "",
+    "choices": ["args.size()", "args.length()", "args.length", "args.count"],
+    "answer": [2],
+    "explanation": "正解は『args.length』。args は String 型の配列で、配列の要素数は length で調べる。length はメソッドではないので ( ) を付けない。\n\n・『args.size()』：配列に size() というメソッドはない（size() は ArrayList などで使うメソッド）。\n・『args.length()』：length() は文字列（String）の長さを調べるメソッド。配列の length に ( ) を付けるとコンパイルエラーになる。\n・『args.count』：配列に count というものはない。\n\n（根拠：Java言語仕様 10.7、Java SE APIドキュメント String.length()。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0068",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "single",
+    "question": "次のコードを java Main \"Hello World\" Java と実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(args.length + \":\" + args[0]);\n  }\n}",
+    "args": ["Hello World", "Java"],
+    "choices": ["2:Hello World", "3:Hello", "2:Hello", "1:Hello World Java"],
+    "answer": [0],
+    "explanation": "正解は『2:Hello World』。引数は空白で区切られるが、\" \" で囲んだ部分は空白を含めて1つの引数になる。そのため args は \"Hello World\" と \"Java\" の2つで、args.length は2、args[0] は Hello World になる。\n\n・『3:Hello』：\" \" で囲まずに java Main Hello World Java と実行したときの結果。\n・『2:Hello』：\" \" で囲んだ中の空白では区切られないので、args[0] は Hello World 全体になる。\n・『1:Hello World Java』：\" \" の外の空白では区切られるので、Java は別の引数になる。\n\n（根拠：javacでコンパイルし、コマンドプロンプト・PowerShell・bashで java Main \"Hello World\" Java と実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0069",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "multi",
+    "question": "java Main red green blue と実行したとき、mainメソッドが受け取る配列 args の説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "args.length は3になる",
+      "args[0] は \"Main\" になる",
+      "args[3] は \"blue\" になる",
+      "args.length は4になる",
+      "args[2] は \"blue\" になる"
+    ],
+    "answer": [0, 4],
+    "explanation": "正解は『args.length は3になる』と『args[2] は \"blue\" になる』。クラス名 Main のあとに書いた red、green、blue の3つが引数になり、前から順に args[0]、args[1]、args[2] に入る。\n\n・『args[0] は \"Main\" になる』：クラス名は引数に入らない。args[0] は \"red\"。\n・『args[3] は \"blue\" になる』：インデックスは0から始まるので、3つめの blue は args[2]。args[3] は範囲外。\n・『args.length は4になる』：クラス名は数えないので、引数は3つ。\n\n（根拠：Java言語仕様 10.4、12.1.4。javacでコンパイルし、java Main red green blue と実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0070",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "multi",
+    "question": "コマンドライン引数の説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "引数を付けずに実行したとき、args は null になる",
+      "コマンドライン引数を受け取るには、mainメソッドの引数の名前を必ず args にしなければならない",
+      "数字を渡しても、args の各要素は String 型の文字列として受け取る",
+      "受け取れる引数の数は、mainメソッドの宣言で決めておく必要がある",
+      "空白で区切った引数が、前から順に args[0]、args[1]… に入る"
+    ],
+    "answer": [2, 4],
+    "explanation": "正解は『数字を渡しても、args の各要素は String 型の文字列として受け取る』と『空白で区切った引数が、前から順に args[0]、args[1]… に入る』。mainメソッドの引数は String 型の配列なので、123 のような数字も文字列 \"123\" として入る。\n\n・『引数を付けずに実行したとき、args は null になる』：null ではなく、要素数0の配列が渡される。\n・『コマンドライン引数を受け取るには、mainメソッドの引数の名前を必ず args にしなければならない』：引数の名前は自由で、String[] a のように書いてもよい。\n・『受け取れる引数の数は、mainメソッドの宣言で決めておく必要がある』：String[] は要素数を決めずに宣言する。要素数は、実行時に渡された引数の数で決まる。\n\n（根拠：Java言語仕様 8.4.1、10.2、12.1.4。javacでコンパイルし、引数なし・数字の引数・引数の名前を変えた場合を実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0071",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "multi",
+    "question": "次のコードを java Main 2 4 と実行する。____ に入れたとき、6と出力されるものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(____);\n  }\n}",
+    "args": ["2", "4"],
+    "choices": [
+      "args[0] + args[1]",
+      "Integer.parseInt(args[0]) + Integer.parseInt(args[1])",
+      "Integer.parseInt(args[0] + args[1])",
+      "args.length + 4",
+      "args[1] + 2"
+    ],
+    "answer": [1, 3],
+    "explanation": "正解は『Integer.parseInt(args[0]) + Integer.parseInt(args[1])』と『args.length + 4』。引数の \"2\" と \"4\" は文字列なので、Integer.parseInt で int 型に変換してから足すと6になる。また、引数は2つなので args.length は2で、2 + 4 で6になる。\n\n・『args[0] + args[1]』：文字列どうしの連結になり、24と出力される。\n・『Integer.parseInt(args[0] + args[1])』：先に \"2\" と \"4\" が連結されて \"24\" になり、それを変換するので24と出力される。\n・『args[1] + 2』：文字列 \"4\" に2が連結されるので、42と出力される。\n\n（根拠：Java言語仕様 10.7、15.18.1、Java SE APIドキュメント Integer.parseInt。各選択肢を ____ に入れて、javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0072",
+    "category": "データの宣言と使用",
+    "topic": "コマンドライン引数の利用",
+    "type": "single",
+    "question": "java Main 25 と実行したとき、引数の 25 を計算に使える int 型の値に変換する書き方として正しいものはどれか。",
+    "code": "",
+    "choices": [
+      "(int) args[0]",
+      "Integer.parseInt(args[0])",
+      "args[0].toInt()",
+      "String.parseInt(args[0])"
+    ],
+    "answer": [1],
+    "explanation": "正解は『Integer.parseInt(args[0])』。Integer.parseInt は、\"25\" のような数字の文字列を int 型の値に変換するメソッド。\n\n・『(int) args[0]』：String 型を (int) でキャストすることはできず、コンパイルエラーになる。\n・『args[0].toInt()』：String に toInt() というメソッドはない。\n・『String.parseInt(args[0])』：parseInt は Integer クラスのメソッドで、String クラスにはない。\n\n（根拠：Java言語仕様 5.5、Java SE APIドキュメント Integer.parseInt、String。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
   }
 ]

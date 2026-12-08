@@ -10,6 +10,9 @@
 //   「例外」「実行時エラー」を含む     → 実行中にエラーで止まればOK
 //   それ以外                           → 実行して出た文字が選択肢と同じならOK
 //
+// 問題に "args"（文字列の配列）があれば、java Main のあとにその引数を付けて実行する
+// （例："args": ["A", "B"] → java Main A B）。
+//
 // 最後に、問題文とコードがほかの問題とほぼ同じものがないかも調べる（コードがない問題も含めて全問）：
 //   まったく同じ                       → NG（同じ問題を2回入れている）
 //   似ている度合いが SIMILAR_LIMIT 以上 → 注意（NGにはしない。わざと似せた問題か、自分の目で確かめる）
@@ -46,7 +49,7 @@ function normalize(text) {
 }
 
 // コードを一時フォルダに保存して、コンパイル・実行する
-function run(code) {
+function run(code, args = []) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bronze-"));
   try {
     const className = (code.match(/public\s+class\s+(\w+)/) || [])[1] || "Main";
@@ -60,7 +63,7 @@ function run(code) {
       return { kind: "compile_error", text: "コンパイルエラー", detail: firstError };
     }
 
-    const exec = spawnSync(JAVA, ["-Duser.language=en", "-Dfile.encoding=UTF-8", "-Dsun.stdout.encoding=UTF-8", "-cp", ".", className],
+    const exec = spawnSync(JAVA, ["-Duser.language=en", "-Dfile.encoding=UTF-8", "-Dsun.stdout.encoding=UTF-8", "-cp", ".", className, ...args],
       { cwd: dir, encoding: "utf8", timeout: TIMEOUT_MS, killSignal: "SIGKILL" });
     if (exec.error) return { kind: "timeout", text: "時間切れ", detail: `${TIMEOUT_MS / 1000}秒以内に終わらなかった` };
     if (exec.status !== 0) {
@@ -96,11 +99,12 @@ for (const q of targets) {
     continue;
   }
   const expected = expectedOf(q);
-  const actual = run(q.code);
+  const actual = run(q.code, q.args);
   const pass = expected.kind === actual.kind && (expected.kind !== "output" || expected.text === actual.text);
   pass ? ok++ : ng++;
 
   console.log(`${pass ? "OK" : "NG"}   ${q.id}  ${q.category}`);
+  if (q.args) console.log(`     実行：java Main ${q.args.map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(" ")}`.trimEnd());
   console.log(`     期待：${oneLine(expected.text)}`);
   console.log(`     実際：${oneLine(actual.text)}${actual.detail ? `（${actual.detail}）` : ""}`);
   if (pass && q.verified !== true) console.log("     ※ verified を true にできる");
