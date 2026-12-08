@@ -897,5 +897,124 @@
     "answer": [1],
     "explanation": "正解は『Integer.parseInt(args[0])』。Integer.parseInt は、\"25\" のような数字の文字列を int 型の値に変換するメソッド。\n\n・『(int) args[0]』：String 型を (int) でキャストすることはできず、コンパイルエラーになる。\n・『args[0].toInt()』：String に toInt() というメソッドはない。\n・『String.parseInt(args[0])』：parseInt は Integer クラスのメソッドで、String クラスにはない。\n\n（根拠：Java言語仕様 5.5、Java SE APIドキュメント Integer.parseInt、String。各選択肢をjavacでコンパイル・実行して確認。）",
     "verified": true
+  },
+  {
+    "id": "q0073",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int count = 5;\n    int total = count++ + ++count;\n    System.out.println(\"count=\" + count + \", total=\" + total);\n  }\n}",
+    "choices": ["count=7, total=12", "count=7, total=11", "count=6, total=11", "count=7, total=13"],
+    "answer": [0],
+    "explanation": "正解は『count=7, total=12』。count++ は「今の値を使ってから1増やす」、++count は「1増やしてから値を使う」。左から順に計算すると、count++ は5を使ってcountが6になり、次の ++count はcountを7にしてから7を使う。total = 5 + 7 = 12 で、countは2回増えて7になる。\n\n・『count=7, total=11』：count++ も ++count も、増やす前の値（5と6）を使ったときの値。++count は増やしたあとの値を使う。\n・『count=6, total=11』：count が1回しか増えないと考えたときの値。count++ と ++count で合わせて2回増える。\n・『count=7, total=13』：count++ も ++count も、増やしたあとの値（6と7）を使ったときの値。count++ は増やす前の値を使う。\n\n（根拠：Java言語仕様 15.14.2、15.15.1、15.7.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0074",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 0;\n    if (x != 0 && 10 / x > 1) {\n      System.out.println(\"A\");\n    } else {\n      System.out.println(\"B\");\n    }\n  }\n}",
+    "choices": ["A", "B", "実行時に例外がスローされる", "コンパイルエラー"],
+    "answer": [1],
+    "explanation": "正解は『B』。&& は、左側が false のときは右側を計算しない（短絡評価）。x != 0 が false なので、10 / x は実行されず、条件全体が false になって else の「B」が出力される。\n\n・『A』：x != 0 が false なので、条件全体は true にならない。\n・『実行時に例外がスローされる』：10 / x が実行されれば0で割る例外になるが、&& の右側は実行されない。& を使った場合は両側とも計算されるので例外になる。\n・『コンパイルエラー』：int の比較と割り算を && でつないだ正しい条件式なので、コンパイルできる。\n\n（根拠：Java言語仕様 15.23。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0075",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    short s = 10;\n    s += 5;\n    s = s + 5;\n    System.out.println(s);\n  }\n}",
+    "choices": ["15", "20", "コンパイルエラー", "実行時に例外がスローされる"],
+    "answer": [2],
+    "explanation": "正解は『コンパイルエラー』。s + 5 の計算では short が int に変換されるため、結果は int 型になる。int の値をキャストなしで short の変数に代入することはできないので、s = s + 5; の行でコンパイルエラーになる。一方 s += 5; は、計算結果を左側の型（short）に自動で変換するので問題ない。\n\n・『15』：s += 5; だけが実行されたときの値。s = s + 5; の行でコンパイルエラーになるので実行できない。\n・『20』：s = s + 5; もコンパイルできると考えたときの値。\n・『実行時に例外がスローされる』：問題はコンパイルの時点で見つかるので、実行までたどり着かない。\n\n（根拠：Java言語仕様 5.6、15.18.2、15.26.2。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0076",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(1 + 2 + \"3\" + 4 + 5);\n  }\n}",
+    "choices": ["12345", "339", "15", "3345"],
+    "answer": [3],
+    "explanation": "正解は『3345』。+ は左から順に計算される。最初の 1 + 2 は数値同士なので足し算で3になる。そのあと \"3\" という文字列が出てくるので、3 + \"3\" は文字列の連結で \"33\" になる。文字列に + でつなぐと連結になるので、続けて4と5がつながり \"3345\" になる。\n\n・『12345』：最初から全部を文字列としてつないだときの値。1 + 2 は文字列が出てくる前なので、足し算になる。\n・『339』：4 + 5 を先に足し算したときの値。左から順に計算するので、4と5は文字列のあとに1つずつつながる。\n・『15』：全部を数値として足したときの値。\"3\" は文字列なので、途中から連結になる。\n\n（根拠：Java言語仕様 15.7.1、15.18、15.18.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0077",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れて実行したとき、true と出力される式を2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    String s1 = \"Java\";\n    String s2 = new String(\"Java\");\n    String s3 = \"java\";\n    System.out.println(/* ここ */);\n  }\n}",
+    "choices": ["s1 == s2", "s1.equals(s2)", "s1.equals(s3)", "s2.length() == 4", "s1 == s3"],
+    "answer": [1, 3],
+    "explanation": "正解は『s1.equals(s2)』と『s2.length() == 4』。equals は文字列の中身が同じかどうかを比べるので、どちらも \"Java\" の s1 と s2 は true になる。s2 の文字数は4なので、s2.length() == 4 も true になる。\n\n・『s1 == s2』：参照型の == は、同じオブジェクトかどうかを比べる。s2 は new で新しく作ったオブジェクトなので、中身が同じでも false になる。\n・『s1.equals(s3)』：equals は大文字と小文字を区別するので、\"Java\" と \"java\" は false になる。\n・『s1 == s3』：中身も違い、別のオブジェクトなので false になる。\n\n（根拠：Java言語仕様 15.21.3、Java SE APIドキュメント String.equals、String.length。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0078",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "single",
+    "question": "int型の整数を int型の0で割る計算（例：10 / 0）を実行したときに起きることとして正しいものはどれか。",
+    "code": "",
+    "choices": [
+      "実行時に ArithmeticException がスローされる",
+      "コンパイルエラーになる",
+      "結果が0になる",
+      "結果が Infinity（無限大）になる"
+    ],
+    "answer": [0],
+    "explanation": "正解は『実行時に ArithmeticException がスローされる』。整数の割り算で割る数が0のとき、実行した時点で ArithmeticException という例外が発生する。\n\n・『コンパイルエラーになる』：10 / 0 のように直接書いても、コンパイルは通る。問題は実行したときに起きる。\n・『結果が0になる』：0で割った結果を0にする決まりはない。\n・『結果が Infinity（無限大）になる』：Infinity になるのは double などの浮動小数点数を0で割ったとき。整数の割り算ではならない。\n\n（根拠：Java言語仕様 15.17.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0079",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "single",
+    "question": "int型の変数xについて、x *= 2 + 3; と同じ意味になる文はどれか。",
+    "code": "",
+    "choices": ["x = x * 2 + 3;", "x = x * (2 + 3);", "x = x * 2;", "x = x + 2 * 3;"],
+    "answer": [1],
+    "explanation": "正解は『x = x * (2 + 3);』。*= のような複合代入演算子は、右側の式を全部計算してから、左側の変数とかけ算する。そのため右側の 2 + 3 がまとまって先に計算され、x * 5 になる。\n\n・『x = x * 2 + 3;』：x * 2 を先に計算してから3を足す式になり、意味が変わる。*= の右側は1つのまとまりとして扱われる。\n・『x = x * 2;』：右側の + 3 がなくなっている。\n・『x = x + 2 * 3;』：かけ算ではなく足し算になっていて、2 * 3 を足す式になる。\n\n（根拠：Java言語仕様 15.26.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0080",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "single",
+    "question": "式 -7 % 3 の値として正しいものはどれか。",
+    "code": "",
+    "choices": ["2", "1", "-1", "-2"],
+    "answer": [2],
+    "explanation": "正解は『-1』。Javaの % の結果は、割られる数（左側）と同じ符号になる。-7 / 3 は小数点以下が切り捨てられて -2 になり、-7 - (3 × -2) = -1 が余りになる。\n\n・『2』：余りを必ず0以上にする数学の考え方での値。Javaの % は左側の符号に合わせる。\n・『1』：-7 の符号を無視して 7 % 3 を計算したときの値。\n・『-2』：-7 / 3 の商（割り算の答え）。% は余りを求める。\n\n（根拠：Java言語仕様 15.17.2、15.17.3。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0081",
+    "category": "演算子と分岐文",
+    "topic": "各種演算子の使用",
+    "type": "multi",
+    "question": "Javaの演算子の説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "% は double などの浮動小数点数にも使える",
+      "> などの大小を比べる演算子は、boolean型の値どうしにも使える",
+      "&& は、左側が false のとき右側を計算しない",
+      "int同士の / は、小数点以下を四捨五入する",
+      "! は int型の値にも使え、0 を true に変える"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『% は double などの浮動小数点数にも使える』と『&& は、左側が false のとき右側を計算しない』。% は整数だけでなく浮動小数点数にも使え、7.5 % 2 は1.5になる。&& は左側が false なら結果が false に決まるので、右側を計算しない。\n\n・『> などの大小を比べる演算子は、boolean型の値どうしにも使える』：<、>、<=、>= は数値どうしにしか使えず、boolean に使うとコンパイルエラーになる。\n・『int同士の / は、小数点以下を四捨五入する』：四捨五入ではなく切り捨てになる（7 / 2 は3）。\n・『! は int型の値にも使え、0 を true に変える』：! は boolean型にしか使えず、int に使うとコンパイルエラーになる。\n\n（根拠：Java言語仕様 15.15.6、15.17.2、15.17.3、15.20.1、15.23。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
   }
 ]
