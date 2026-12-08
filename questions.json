@@ -1322,5 +1322,148 @@
     "answer": [2, 0],
     "explanation": "正解は『if の条件式には、boolean 型（または Boolean 型）の式しか書けない』と『if 文の { } を省略すると、条件式のすぐ後の1文だけが if の対象になる』。条件式が boolean 型でないとコンパイルエラーになる。また、if の対象は1つの文で、複数の文をまとめたいときは { } でブロックにする。\n\n・『if の条件式に int 型の値を書くと、0 は false、それ以外は true として扱われる』：C言語などとは違い、Javaでは int を条件式に使うとコンパイルエラーになる。\n・『else は、インデント（字下げ）の位置がそろっている if と組になる』：else は、いちばん近くにある、まだ else と組になっていない if と組になる。インデントは関係しない。\n・『else if を使うときは、最後に必ず else を書かなければならない』：最後の else は省略できる。省略したときは、どの条件も false なら何も実行されない。\n\n（根拠：Java言語仕様 14.5、14.9）",
     "verified": true
+  },
+  {
+    "id": "q0102",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 2;\n    switch (n) {\n      case 1:\n        System.out.print(\"A\");\n      case 2:\n        System.out.print(\"B\");\n      case 3:\n        System.out.print(\"C\");\n        break;\n      case 4:\n        System.out.print(\"D\");\n    }\n  }\n}",
+    "choices": ["B", "BCD", "ABC", "BC"],
+    "answer": [3],
+    "explanation": "正解は『BC』。n は 2 なので case 2 から実行が始まり B を出力する。case 2 には break がないため、そのまま次の case 3 の処理も実行されて C を出力し、case 3 の break で switch 文を抜ける。\n\n・『B』：break がない case では処理が止まらず、次の case に続けて進む（フォールスルー）。\n・『BCD』：case 3 の break で switch 文を抜けるので、case 4 の処理は実行されない。\n・『ABC』：実行が始まるのは値が一致した case 2 から。それより前の case 1 の処理は実行されない。\n\n（根拠：Java言語仕様 14.11.3。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0103",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    char c = 'x';\n    switch (c) {\n      case 'a':\n        System.out.print(\"A\");\n        break;\n      default:\n        System.out.print(\"D\");\n      case 'b':\n        System.out.print(\"B\");\n      case 'c':\n        System.out.print(\"C\");\n        break;\n      case 'd':\n        System.out.print(\"E\");\n    }\n  }\n}",
+    "choices": ["DBC", "D", "DBCE", "何も出力されない"],
+    "answer": [0],
+    "explanation": "正解は『DBC』。c は 'x' で、どの case にも一致しないので default から実行が始まり D を出力する。default にも case 'b' にも break がないため、下にある処理が続けて実行されて B と C を出力し、case 'c' の break で switch 文を抜ける。\n\n・『D』：default も case と同じで、break がなければ下に続く処理も実行される。\n・『DBCE』：case 'c' の break で switch 文を抜けるので、case 'd' の処理は実行されない。\n・『何も出力されない』：どの case にも一致しないときは、default が書かれていれば、書いた位置に関係なく default から実行される。\n\n（根拠：Java言語仕様 14.11.3。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0104",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    long x = 1L;\n    switch (x) {\n      case 1:\n        System.out.println(\"one\");\n        break;\n      default:\n        System.out.println(\"other\");\n    }\n  }\n}",
+    "choices": ["one", "コンパイルエラー", "実行時に例外がスローされる", "other"],
+    "answer": [1],
+    "explanation": "正解は『コンパイルエラー』。switch 文の ( ) の中に書ける式の型は、char、byte、short、int（とそのラッパークラス）、String、列挙型だけ。long 型の x は使えないので、コンパイルエラーになる。\n\n・『one』：x の値が 1 でも、long 型の式は switch に使えないため、実行まで進まない。\n・『実行時に例外がスローされる』：使えない型はコンパイルの時点でエラーになる。\n・『other』：コンパイルエラーになるので、何も実行されない。\n\n（根拠：Java言語仕様 14.11。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0105",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Java\";\n    switch (s) {\n      case \"java\":\n        System.out.print(\"1\");\n        break;\n      case \"JAVA\":\n        System.out.print(\"2\");\n        break;\n      default:\n        System.out.print(\"3\");\n      case \"Jav\":\n        System.out.print(\"4\");\n    }\n  }\n}",
+    "choices": ["1", "3", "34", "コンパイルエラー"],
+    "answer": [2],
+    "explanation": "正解は『34』。String の switch は、大文字・小文字も含めて文字列がまったく同じ case だけに一致する。\"Java\" はどの case にも一致しないので default から実行が始まり 3 を出力する。default には break がないため、下にある case \"Jav\" の処理も続けて実行されて 4 を出力する。\n\n・『1』：大文字・小文字が違う \"java\" には一致しない。\n・『3』：default には break がないので、次の case \"Jav\" の処理も実行される。\n・『コンパイルエラー』：switch には String 型の式を使える。default を case の間に書いてもよい。\n\n（根拠：Java言語仕様 14.11、14.11.3。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0106",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 2;\n    switch (x) {\n      case 1 + 1:\n        System.out.println(\"X\");\n        break;\n      case 2:\n        System.out.println(\"Y\");\n        break;\n    }\n  }\n}",
+    "choices": ["X", "Y", "XY", "コンパイルエラー"],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。case の値には 1 + 1 のような定数の式も書けるが、その値は 2 になる。case 2 と値が重なるため、コンパイルエラーになる。1つの switch 文の中で、case の値は重複してはいけない。\n\n・『X』：値が重複した case があるので、実行まで進まない。\n・『Y』：上と同じ理由で、実行まで進まない。\n・『XY』：上と同じ理由で、実行まで進まない。\n\n（根拠：Java言語仕様 14.11.1。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0107",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "single",
+    "question": "switch 文について正しく述べているものはどれか。",
+    "code": "",
+    "choices": [
+      "case の値には、コンパイル時に値が決まる定数式を書かなければならない",
+      "case の値には、ふつうの変数を書くことができる",
+      "default は、switch 文の最後に書かなければならない",
+      "どの case にも一致せず default もないときは、実行時に例外がスローされる"
+    ],
+    "answer": [0],
+    "explanation": "正解は『case の値には、コンパイル時に値が決まる定数式を書かなければならない』。case の値は、リテラルや final の定数など、コンパイルの時点で値が決まるもの（列挙型の場合は列挙定数）でなければならない。\n\n・『case の値には、ふつうの変数を書くことができる』：final でない変数は値がコンパイル時に決まらないので、case には書けない。\n・『default は、switch 文の最後に書かなければならない』：default は case の前や間に書いてもよい。\n・『どの case にも一致せず default もないときは、実行時に例外がスローされる』：その場合は何も実行されずに switch 文が終わるだけで、例外にはならない。\n\n（根拠：Java言語仕様 14.11.1、14.11.3）",
+    "verified": true
+  },
+  {
+    "id": "q0108",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    /* ここ */\n    switch (x) {\n      case 1:\n        System.out.println(\"one\");\n        break;\n      default:\n        System.out.println(\"other\");\n    }\n  }\n}",
+    "choices": [
+      "long x = 1;",
+      "char x = 1;",
+      "boolean x = true;",
+      "double x = 1.0;",
+      "byte x = 1;"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『char x = 1;』と『byte x = 1;』。switch の式には char、byte、short、int（とそのラッパークラス）、String、列挙型が使える。case 1 の 1 は char 型や byte 型の範囲に入る値なので、どちらもコンパイルできる。\n\n・『long x = 1;』：long 型は switch の式に使えない。\n・『boolean x = true;』：boolean 型は switch の式に使えない。真偽で分けたいときは if 文を使う。\n・『double x = 1.0;』：double や float などの小数の型は switch の式に使えない。\n\n（根拠：Java言語仕様 14.11、14.11.1。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0109",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "multi",
+    "question": "switch 文について正しく述べているものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "case の処理の最後に break を書かないと、コンパイルエラーになる",
+      "1つの switch 文の中に、default を2つ書くことができる",
+      "break がない case の処理が終わると、その下にある case の処理も続けて実行される",
+      "switch の式に String 型を使うと、コンパイルエラーになる",
+      "default は、case より前や case と case の間に書いてもよい"
+    ],
+    "answer": [2, 4],
+    "explanation": "正解は『break がない case の処理が終わると、その下にある case の処理も続けて実行される』と『default は、case より前や case と case の間に書いてもよい』。break で抜けない限り、一致した case から下の処理が順に実行される。また、default を書く位置に決まりはない。\n\n・『case の処理の最後に break を書かないと、コンパイルエラーになる』：break は省略できる。省略すると次の case に続けて進むだけで、エラーにはならない。\n・『1つの switch 文の中に、default を2つ書くことができる』：default は1つの switch 文に1つまで。2つ書くとコンパイルエラーになる。\n・『switch の式に String 型を使うと、コンパイルエラーになる』：String 型は switch の式に使える。\n\n（根拠：Java言語仕様 14.11、14.11.1、14.11.3）",
+    "verified": true
+  },
+  {
+    "id": "q0110",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れて実行したとき、BC と出力される値を2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int n = /* ここ */;\n    switch (n % 3) {\n      case 0:\n        System.out.print(\"A\");\n        break;\n      case 1:\n        System.out.print(\"B\");\n      case 2:\n        System.out.print(\"C\");\n        break;\n      default:\n        System.out.print(\"D\");\n    }\n  }\n}",
+    "choices": ["4", "5", "-2", "7", "3"],
+    "answer": [0, 3],
+    "explanation": "正解は『4』と『7』。BC と出力されるのは、n % 3 が 1 になって case 1 から始まり、break がないので case 2 の C まで続けて実行されるとき。4 % 3 も 7 % 3 も 1 になる。\n\n・『5』：5 % 3 は 2 なので case 2 から始まり、C だけが出力される。\n・『-2』：% の結果は左側の数と同じ符号になるので、-2 % 3 は -2。どの case にも一致せず、default の D が出力される。\n・『3』：3 % 3 は 0 なので case 0 から始まり、A を出力して break で抜ける。\n\n（根拠：Java言語仕様 14.11.3、15.17.3。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0111",
+    "category": "演算子と分岐文",
+    "topic": "switch文の使用",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 3;\n    final int Y = 5;\n    int z = 7;\n    switch (x) {\n      /* ここ */\n      default:\n        System.out.println(\"other\");\n    }\n  }\n}",
+    "choices": [
+      "case Y: System.out.println(\"Y\"); break;",
+      "case z: System.out.println(\"z\"); break;",
+      "case 1: case 2: System.out.println(\"1 or 2\"); break;",
+      "case \"3\": System.out.println(\"3\"); break;",
+      "case 3.0: System.out.println(\"3.0\"); break;"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『case Y: System.out.println(\"Y\"); break;』と『case 1: case 2: System.out.println(\"1 or 2\"); break;』。Y は final で、定数で初期化されているので、コンパイル時に値が決まる定数として case に書ける。また、case を2つ続けて書くと、どちらの値のときも同じ処理を実行できる。\n\n・『case z: System.out.println(\"z\"); break;』：z は final でないふつうの変数なので、case には書けない。\n・『case \"3\": System.out.println(\"3\"); break;』：switch の式 x は int 型なので、String 型の \"3\" は case に書けない。\n・『case 3.0: System.out.println(\"3.0\"); break;』：3.0 は double 型で、int 型の x の case には書けない。\n\n（根拠：Java言語仕様 4.12.4、14.11.1。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
   }
 ]
