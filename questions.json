@@ -1465,5 +1465,143 @@
     "answer": [0, 2],
     "explanation": "正解は『case Y: System.out.println(\"Y\"); break;』と『case 1: case 2: System.out.println(\"1 or 2\"); break;』。Y は final で、定数で初期化されているので、コンパイル時に値が決まる定数として case に書ける。また、case を2つ続けて書くと、どちらの値のときも同じ処理を実行できる。\n\n・『case z: System.out.println(\"z\"); break;』：z は final でないふつうの変数なので、case には書けない。\n・『case \"3\": System.out.println(\"3\"); break;』：switch の式 x は int 型なので、String 型の \"3\" は case に書けない。\n・『case 3.0: System.out.println(\"3.0\"); break;』：3.0 は double 型で、int 型の x の case には書けない。\n\n（根拠：Java言語仕様 4.12.4、14.11.1。各選択肢をjavacでコンパイルして確認。）",
     "verified": true
+  },
+  {
+    "id": "q0112",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int i = 0;\n    int count = 0;\n    while (i < 10) {\n      i += 3;\n      count++;\n    }\n    System.out.println(count);\n  }\n}",
+    "choices": ["3", "4", "5", "10"],
+    "answer": [1],
+    "explanation": "正解は『4』。i は 0 → 3 → 6 → 9 → 12 と増える。条件 i < 10 が true になるのは i が 0、3、6、9 のときの4回で、i が 12 になったところで false になりループを抜ける。count は繰り返した回数と同じ 4 になる。\n\n・『3』：i が 9 のときも 9 < 10 は true なので、もう1回繰り返す。\n・『5』：i が 12 になると条件が false になり、中の処理は実行されない。\n・『10』：i は1回で 3 ずつ増えるので、10回は繰り返さない。\n\n（根拠：Java言語仕様 14.12。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0113",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 0;\n    while (n++ < 3) {\n      System.out.print(n);\n    }\n    System.out.println(\" \" + n);\n  }\n}",
+    "choices": ["012 3", "123 3", "123 4", "0123 4"],
+    "answer": [2],
+    "explanation": "正解は『123 4』。n++ < 3 は、増やす前の n の値で 3 と比べてから n を 1 増やす。n が 0、1、2 のときは true で、比べたあとに n が 1、2、3 になってから print されるので 123 と出力される。n が 3 のときは 3 < 3 が false でループを抜けるが、比べたあとに n は 1 増えて 4 になる。\n\n・『012 3』：print されるのは n++ で増えたあとの値なので、0 は出力されない。\n・『123 3』：条件が false になった最後の比べでも n++ は実行されるので、ループのあとの n は 4。\n・『0123 4』：0 は出力されず、条件が true になるのは3回だけ。\n\n（根拠：Java言語仕様 14.12、15.14.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0114",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 0;\n    while (false) {\n      x++;\n    }\n    System.out.println(x);\n  }\n}",
+    "choices": ["0", "1", "何も出力されない", "コンパイルエラー"],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。while の条件に定数の false を直接書くと、{ } の中の x++; は絶対に実行されない「到達できない文」になる。Java では到達できない文はコンパイルエラーになる。\n\n・『0』：一度も実行されないので x は 0 のまま…と考えがちだが、その前にコンパイルエラーになる。なお boolean b = false; while (b) のように変数を使えば、コンパイルでき 0 が出力される。\n・『1』：コンパイルエラーになるので、何も実行されない。\n・『何も出力されない』：実行まで進まず、コンパイルの時点でエラーになる。\n\n（根拠：Java言語仕様 14.22。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0115",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 10;\n    while (a < 10) {\n      a += 5;\n    }\n    System.out.println(a);\n  }\n}",
+    "choices": ["10", "15", "何も出力されない", "コンパイルエラー"],
+    "answer": [0],
+    "explanation": "正解は『10』。while 文は、最初に条件を調べてから中の処理を実行する。a は 10 なので a < 10 は最初から false になり、中の a += 5; は一度も実行されない。ループのあとの println で 10 が出力される。\n\n・『15』：中の処理を先に1回実行するのは do-while 文。while 文は条件が false なら一度も実行しない。\n・『何も出力されない』：ループの中が実行されないだけで、ループのあとの println は実行される。\n・『コンパイルエラー』：条件は定数ではなく変数 a を使った式なので、中の文が実行されなくてもコンパイルできる。\n\n（根拠：Java言語仕様 14.12。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0116",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int i = 0;\n    int sum = 0;\n    while (i < 10) {\n      i++;\n      if (i % 2 == 0) {\n        continue;\n      }\n      if (i > 7) {\n        break;\n      }\n      sum += i;\n    }\n    System.out.println(sum + \" \" + i);\n  }\n}",
+    "choices": ["25 9", "16 9", "16 8", "25 10"],
+    "answer": [1],
+    "explanation": "正解は『16 9』。i が偶数のときは continue で残りの処理を飛ばして次の繰り返しへ進むので、sum には奇数だけが足される。1、3、5、7 を足して sum は 16。i が 9 になると i > 7 が true になり、break でループを抜ける。9 は足されず、i は 9 のまま。\n\n・『25 9』：9 まで足した値。break は sum += i; より前にあるので、9 は足されない。\n・『16 8』：i が 8 のときは偶数なので continue で次へ進み、i > 7 は調べられない。break するのは i が 9 のとき。\n・『25 10』：break がないとした場合の値。i が 9 のとき break でループを抜ける。\n\n（根拠：Java言語仕様 14.15、14.16。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0117",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int i = 0;\n    while (i < 3) {\n      int sq = i * i;\n      i++;\n    }\n    System.out.println(sq);\n  }\n}",
+    "choices": ["4", "9", "コンパイルエラー", "実行時に例外がスローされる"],
+    "answer": [2],
+    "explanation": "正解は『コンパイルエラー』。sq は while の { } の中で宣言した変数なので、使えるのはその { } の中だけ。ループのあとの System.out.println(sq); では sq が見つからず、コンパイルエラーになる。\n\n・『4』：最後に代入される sq は 2 * 2 = 4 だが、{ } の外では sq を使えない。\n・『9』：i が 3 のときは条件が false でループを抜けるので、3 * 3 は計算されない。そもそも sq は { } の外で使えない。\n・『実行時に例外がスローされる』：使えない変数はコンパイルの時点でエラーになる。\n\n（根拠：Java言語仕様 6.3。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0118",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "multi",
+    "question": "次のうち、無限ループになる（処理が終わらない）コードを2つ選べ。",
+    "code": "",
+    "choices": [
+      "int i = 0; while (i < 3) { i++; }",
+      "int i = 0; while (i < 3); { i++; }",
+      "int i = 5; while (i > 0) { i -= 2; }",
+      "int i = 0; while (i != 5) { i += 2; }",
+      "int i = 0; while (true) { if (++i > 3) break; }"
+    ],
+    "answer": [1, 3],
+    "explanation": "正解は『int i = 0; while (i < 3); { i++; }』と『int i = 0; while (i != 5) { i += 2; }』。1つ目は while (i < 3) のすぐあとに ; があるため、何もしない文 ; を繰り返す。i が増えないので i < 3 はずっと true のまま。{ i++; } はループの外の別のブロックになる。2つ目は i が 0、2、4、6…と偶数のまま増えるので、ちょうど 5 になることがなく i != 5 がずっと true になる。\n\n・『int i = 0; while (i < 3) { i++; }』：i が 3 になったところで条件が false になって終わる。\n・『int i = 5; while (i > 0) { i -= 2; }』：i は 5、3、1、-1 と減り、-1 で i > 0 が false になって終わる。\n・『int i = 0; while (true) { if (++i > 3) break; }』：条件は true だが、i が 4 になったところで break でループを抜ける。\n\n（根拠：Java言語仕様 14.6、14.12、14.15。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0119",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れて実行したとき、012 と出力されるものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int i = 0;\n    while (/* ここ */) {\n      System.out.print(i);\n      i++;\n    }\n  }\n}",
+    "choices": ["i <= 3", "i++ < 3", "i < 3", "i < 2", "i != 3"],
+    "answer": [2, 4],
+    "explanation": "正解は『i < 3』と『i != 3』。i は 0 から始まり、中で 1 ずつ増える。どちらの条件も i が 0、1、2 のときは true、i が 3 になると false になるので、012 と出力される。\n\n・『i <= 3』：i が 3 のときも true なので、0123 と出力される。\n・『i++ < 3』：比べたあとに i が増えるので、print の時点で i は 1 になっている。中の i++ と合わせて1回に 2 ずつ増え、13 と出力される。\n・『i < 2』：i が 2 のときに false になるので、01 と出力される。\n\n（根拠：Java言語仕様 14.12、15.14.2。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0120",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れたとき、コンパイルエラーになるものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 0;\n    /* ここ */\n    System.out.println(x);\n  }\n}",
+    "choices": [
+      "while (x < 3) x++;",
+      "while (x = 3) { x++; }",
+      "boolean b = false; while (b) { x++; }",
+      "while (x < 5) { if (x == 2) break; x++; }",
+      "while (true) { x++; }"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『while (x = 3) { x++; }』と『while (true) { x++; }』。while の条件は boolean 型でなければならないが、x = 3 は代入で、結果は int 型なのでコンパイルエラーになる。また while (true) の中に break がないと、ループが終わらないことがコンパイル時に分かり、そのあとの System.out.println(x); が「到達できない文」としてコンパイルエラーになる。\n\n・『while (x < 3) x++;』：繰り返す文が1つだけなら { } は省略できる。\n・『boolean b = false; while (b) { x++; }』：条件が false でも、定数ではなく変数 b なのでコンパイルできる（中は一度も実行されない）。\n・『while (x < 5) { if (x == 2) break; x++; }』：break でループを抜けられるので、そのあとの文にも到達できる。\n\n（根拠：Java言語仕様 14.12、14.22。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0121",
+    "category": "ループ文",
+    "topic": "while文の使用",
+    "type": "multi",
+    "question": "次のコードを実行したときの説明として正しいものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 30;\n    int count = 0;\n    while (n > 1) {\n      if (n % 3 == 0) {\n        n--;\n        continue;\n      }\n      n /= 2;\n      count++;\n    }\n    System.out.println(n + \" \" + count);\n  }\n}",
+    "choices": [
+      "ループのあとの n は 0 になる",
+      "count は 6 になる",
+      "条件 n > 1 が true になるのは6回",
+      "ループのあとの n は 1 になる",
+      "continue が実行されるのは1回だけ"
+    ],
+    "answer": [2, 3],
+    "explanation": "正解は『条件 n > 1 が true になるのは6回』と『ループのあとの n は 1 になる』。n は 30 → 29 → 14 → 7 → 3 → 2 → 1 と変わる。30 と 3 は 3 で割り切れるので 1 減らして continue、それ以外は 2 で割って count を増やす。条件が true になるのは n が 30、29、14、7、3、2 のときの6回で、n が 1 になると false になってループを抜ける。出力は「1 4」。\n\n・『ループのあとの n は 0 になる』：n が 1 になった時点で n > 1 が false になり、それ以上は変わらない。\n・『count は 6 になる』：continue した2回は count++ が飛ばされるので、count は 4。\n・『continue が実行されるのは1回だけ』：n が 30 のときと 3 のときの2回実行される。\n\n（根拠：Java言語仕様 14.12、14.16。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
   }
 ]
