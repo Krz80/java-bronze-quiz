@@ -8,7 +8,7 @@
     "code": "",
     "choices": [".java", ".class", ".jar", ".js"],
     "answer": [0],
-    "explanation": "ソースコードは.javaファイルに書く。javacでコンパイルすると.classファイルができる。.jarは複数の.classファイルなどを1つにまとめたアーカイブファイルで、.jsはJavaのソースファイルの拡張子ではない。（根拠：javacコマンドのドキュメント、jarコマンドのドキュメント）",
+    "explanation": "正解は『.java』。ソースコードは.javaファイルに書く。\n\n・『.class』：javacでコンパイルするとできるファイル。\n・『.jar』：複数の.classファイルなどを1つにまとめたアーカイブファイル。\n・『.js』：Javaのソースファイルの拡張子ではない。\n\n（根拠：javacコマンドのドキュメント、jarコマンドのドキュメント）",
     "verified": true
   },
   {
@@ -20,7 +20,7 @@
     "code": "",
     "choices": ["bool", "boolean", "Boolean", "bit"],
     "answer": [1],
-    "explanation": "真偽値のプリミティブ型はboolean。プリミティブ型はbooleanと数値型（byte、short、int、long、char、float、double）だけで、boolやbitという型はない。Booleanはbooleanの値を包むクラス（ラッパークラス）で、プリミティブ型ではない。（根拠：Java言語仕様 4.2、BooleanクラスのAPIドキュメント）",
+    "explanation": "正解は『boolean』。真偽値のプリミティブ型はboolean。プリミティブ型はbooleanと数値型（byte、short、int、long、char、float、double）だけ。\n\n・『bool』：Javaにboolという型はない。\n・『Boolean』：booleanの値を包むクラス（ラッパークラス）で、プリミティブ型ではない。\n・『bit』：Javaにbitという型はない。\n\n（根拠：Java言語仕様 4.2、BooleanクラスのAPIドキュメント）",
     "verified": true
   },
   {
@@ -32,7 +32,7 @@
     "code": "",
     "choices": ["8ビット", "16ビット", "32ビット", "64ビット"],
     "answer": [2],
-    "explanation": "intは32ビットの整数型。8ビットはbyte、16ビットはshortとchar、64ビットはlongとdouble。（根拠：Java言語仕様 4.2）",
+    "explanation": "正解は『32ビット』。intは32ビットの整数型。\n\n・『8ビット』：byteの大きさ。\n・『16ビット』：shortとcharの大きさ。\n・『64ビット』：longとdoubleの大きさ。\n\n（根拠：Java言語仕様 4.2）",
     "verified": true
   },
   {
@@ -44,7 +44,7 @@
     "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 10;\n    int b = 4;\n    System.out.println(a / b + a % b);\n  }\n}",
     "choices": ["4.5", "2", "コンパイルエラー", "4"],
     "answer": [3],
-    "explanation": "int同士の割り算は小数点以下が切り捨てられるため、a / b は2になる。a % b は割り算の余りで2。2 + 2 で4が出力される。",
+    "explanation": "正解は『4』。int同士の割り算は小数点以下が切り捨てられるため、a / b は2になる。a % b は割り算の余りで2。2 + 2 で4が出力される。\n\n・『4.5』：a / b を2.5として計算した値。int同士の割り算は小数点以下が切り捨てられるので、2.5にはならない。\n・『2』：a / b の2だけで、a % b の2を足していない。\n・『コンパイルエラー』：int同士の割り算と余りの計算なので、問題なくコンパイルできる。",
     "verified": true
   },
   {
@@ -56,7 +56,7 @@
     "code": "public class Main {\n  public static void main(String[] args) {\n    int count;\n    count++;\n    System.out.println(count);\n  }\n}",
     "choices": ["0", "1", "コンパイルエラー", "実行時に例外がスローされる"],
     "answer": [2],
-    "explanation": "メソッドの中で宣言したローカル変数は、自動では初期化されない。値を入れる前に count++ で使っているため、コンパイルエラーになる。クラスのフィールドなら0で初期化されるので、違いに注意。",
+    "explanation": "正解は『コンパイルエラー』。メソッドの中で宣言したローカル変数は、自動では初期化されない。値を入れる前に count++ で使っているため、コンパイルエラーになる。\n\n・『0』：ローカル変数は0で初期化されないので、0は出力されない。\n・『1』：クラスのフィールドなら0で初期化されて1になるが、ローカル変数は自動では初期化されない。違いに注意。\n・『実行時に例外がスローされる』：コンパイルの段階でエラーになるので、実行まで進まない。",
     "verified": true
   },
   {
@@ -68,7 +68,7 @@
     "code": "public class Main {\n  public static void main(String[] args) {\n    int[] scores = {72, 85, 90, 64, 88};\n    int total = 0;\n    int count = 0;\n    for (int score : scores) {\n      if (score < 70) {\n        continue;\n      }\n      total += score;\n      count++;\n      if (total > 200) {\n        break;\n      }\n    }\n    System.out.println(\"count=\" + count + \", total=\" + total);\n  }\n}",
     "choices": ["count=3, total=247", "count=4, total=335", "count=2, total=157", "count=5, total=399"],
     "answer": [0],
-    "explanation": "拡張for文で配列の要素を先頭から順に取り出す。continueはその回の残りの処理を飛ばして次の要素へ進み、breakはループそのものを終わらせる。72を足すとtotal=72、85を足すと157、90を足すと247になり、200を超えたのでbreakでループを抜ける。64と88は処理されないため、count=3, total=247と出力される。",
+    "explanation": "正解は『count=3, total=247』。拡張for文で配列の要素を先頭から順に取り出す。continueはその回の残りの処理を飛ばして次の要素へ進み、breakはループそのものを終わらせる。72を足すとtotal=72、85を足すと157、90を足すと247になり、200を超えたのでbreakでループを抜ける。64と88は処理されないため、count=3, total=247と出力される。\n\n・『count=4, total=335』：breakのあとも88まで足した値。breakでループを抜けるので、88は足されない。\n・『count=2, total=157』：90を足す前にループを抜けた値。200を超えるのは90を足したあとなので、90まで足される。\n・『count=5, total=399』：全部の要素を足した値。64はcontinueで飛ばされ、88はbreakのあとなので足されない。",
     "verified": true
   },
   {
@@ -80,7 +80,7 @@
     "code": "",
     "choices": ["String", "char", "Integer", "double", "Object"],
     "answer": [1, 3],
-    "explanation": "プリミティブ型はbooleanと数値型（byte、short、int、long、char、float、double）だけなので、charとdoubleが正しい。String、Integer、Objectはこの一覧に入っていないので、プリミティブ型ではない。Stringは文字の並びを表すクラス。（根拠：Java言語仕様 4.2、4.3.3）",
+    "explanation": "正解は『char』と『double』。プリミティブ型はbooleanと数値型（byte、short、int、long、char、float、double）だけなので、charとdoubleが正しい。\n\n・『String』：文字の並びを表すクラスで、プリミティブ型の一覧に入っていないので、プリミティブ型ではない。\n・『Integer』：プリミティブ型の一覧に入っていないので、プリミティブ型ではない。\n・『Object』：プリミティブ型の一覧に入っていないので、プリミティブ型ではない。\n\n（根拠：Java言語仕様 4.2、4.3.3）",
     "verified": true
   },
   {
@@ -92,7 +92,7 @@
     "code": "",
     "choices": ["int x = 10L;", "float f = 1.5;", "long y = 10;", "char c = \"A\";", "double d = 1.5f;"],
     "answer": [2, 4],
-    "explanation": "代入では、小さい型から大きい型への変換（拡大変換）は自動で行われるが、大きい型から小さい型への変換（縮小変換）は自動では行われない。long y = 10; はintからlongへ、double d = 1.5f; はfloatからdoubleへの拡大変換なのでコンパイルできる。int x = 10L; はlongからint、float f = 1.5; はdoubleからfloatへの縮小変換になるのでコンパイルエラー。char c = \"A\"; は文字列（String）をcharに入れようとしているのでコンパイルエラー。（根拠：Java言語仕様 5.1.2、5.1.3、5.2。各選択肢をjavacでコンパイルして確認）",
+    "explanation": "正解は『long y = 10;』と『double d = 1.5f;』。代入では、小さい型から大きい型への変換（拡大変換）は自動で行われるが、大きい型から小さい型への変換（縮小変換）は自動では行われない。long y = 10; はintからlongへ、double d = 1.5f; はfloatからdoubleへの拡大変換なのでコンパイルできる。\n\n・『int x = 10L;』：longからintへの縮小変換になるので、コンパイルエラー。\n・『float f = 1.5;』：doubleからfloatへの縮小変換になるので、コンパイルエラー。\n・『char c = \"A\";』：文字列（String）をcharに入れようとしているので、コンパイルエラー。\n\n（根拠：Java言語仕様 5.1.2、5.1.3、5.2。各選択肢をjavacでコンパイルして確認）",
     "verified": true
   },
   {
@@ -104,7 +104,7 @@
     "code": "public class Main {\n  public static void main(String args) {\n    System.out.println(\"start\");\n  }\n}",
     "choices": ["start", "コンパイルエラー", "コンパイルは成功するが、実行時エラーになる", "何も出力されずに終了する"],
     "answer": [2],
-    "explanation": "mainという名前のメソッドを書くこと自体は自由なので、コンパイルは成功する。しかし、プログラムの開始点になるmainメソッドの引数はString型の配列でなければならない。このコードの引数は配列ではないStringなので、java Main を実行すると「Main method not found（mainメソッドが見つからない）」というエラーになり、startは出力されない。javacで実際にコンパイル・実行して確認。（根拠：Java言語仕様（Java SE 17）12.1.4）",
+    "explanation": "正解は『コンパイルは成功するが、実行時エラーになる』。プログラムの開始点になるmainメソッドの引数はString型の配列でなければならない。このコードの引数は配列ではないStringなので、java Main を実行すると「Main method not found（mainメソッドが見つからない）」というエラーになる。\n\n・『start』：実行時エラーになるので、startは出力されない。\n・『コンパイルエラー』：mainという名前のメソッドを書くこと自体は自由なので、コンパイルは成功する。\n・『何も出力されずに終了する』：開始点になるmainメソッドが見つからないので、エラーになる。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様（Java SE 17）12.1.4）",
     "verified": true
   },
   {
@@ -116,7 +116,7 @@
     "code": "class Sub {\n  public static void main(String[] args) {\n    System.out.println(\"Sub\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Main\");\n  }\n}",
     "choices": ["Sub", "Main", "コンパイルエラー", "実行時エラー"],
     "answer": [1],
-    "explanation": "1つのソースファイルにクラスを複数書いてよい（publicを付けられるのは1つだけ）。コンパイルするとクラスごとにMain.classとSub.classができる。javaコマンドは、指定したクラスのmainメソッドを呼び出すので、java Main ではMainクラスのmainが動き、Mainと出力される。ファイルの先に書いてあるクラスや、ほかのクラスのmainが動くわけではない。java Sub と実行すればSubと出力される。（根拠：Java言語仕様 7.6、javaコマンドのドキュメント）",
+    "explanation": "正解は『Main』。javaコマンドは、指定したクラスのmainメソッドを呼び出すので、java Main ではMainクラスのmainが動き、Mainと出力される。\n\n・『Sub』：ファイルの先に書いてあるクラスや、ほかのクラスのmainが動くわけではない。java Sub と実行すればSubと出力される。\n・『コンパイルエラー』：1つのソースファイルにクラスを複数書いてよい（publicを付けられるのは1つだけ）。コンパイルするとクラスごとにMain.classとSub.classができる。\n・『実行時エラー』：Mainクラスには正しいmainメソッドがあるので、エラーにならずに実行できる。\n\n（根拠：Java言語仕様 7.6、javaコマンドのドキュメント）",
     "verified": true
   },
   {
@@ -128,7 +128,7 @@
     "code": "public class Main {\n  public static void main(int n) {\n    System.out.print(\"B\" + n);\n  }\n\n  public static void main(String[] args) {\n    System.out.print(\"A\");\n    main(3);\n  }\n}",
     "choices": ["AB3", "B3", "A", "コンパイルエラー"],
     "answer": [0],
-    "explanation": "引数の型が違えば、同じ名前のメソッドを複数定義できる（オーバーロード）。mainも普通のメソッドなので、main(int n) を追加してもコンパイルできる。プログラムの開始点として呼ばれるのは引数がString型の配列のmainだけなので、まずAが出力される。そのあと main(3) で引数がintのmainが呼ばれてB3が出力される。printは改行しないので、AB3と出力される。（根拠：Java言語仕様 8.4.9、12.1.4）",
+    "explanation": "正解は『AB3』。プログラムの開始点として呼ばれるのは引数がString型の配列のmainだけなので、まずAが出力される。そのあと main(3) で引数がintのmainが呼ばれてB3が出力される。printは改行しないので、AB3と出力される。\n\n・『B3』：引数がintのmainが開始点として呼ばれることはない。最初に呼ばれるのは引数がString型の配列のmainなので、Aが先に出力される。\n・『A』：そのあと main(3) で引数がintのmainも呼ばれるので、B3も出力される。\n・『コンパイルエラー』：引数の型が違えば、同じ名前のメソッドを複数定義できる（オーバーロード）。mainも普通のメソッドなので、main(int n) を追加してもコンパイルできる。\n\n（根拠：Java言語仕様 8.4.9、12.1.4）",
     "verified": true
   },
   {
@@ -140,7 +140,7 @@
     "code": "class Main {\n  static int twice(int n) {\n    return n * 2;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(\"Result: \" + twice(21));\n  }\n}",
     "choices": ["コンパイルエラー", "コンパイルは成功するが、実行時エラーになる", "何も出力されずに終了する", "Result: 42"],
     "answer": [3],
-    "explanation": "mainメソッドにはpublic、static、voidが必要だが、mainを持つクラス自体にpublicを付ける決まりはない。そのため、publicのないクラスでもコンパイルでき、java Main で実行するとResult: 42と出力される。（根拠：Java言語仕様（Java SE 17）12.1.4）",
+    "explanation": "正解は『Result: 42』。mainメソッドにはpublic、static、voidが必要だが、mainを持つクラス自体にpublicを付ける決まりはない。そのため、publicのないクラスでもコンパイルでき、java Main で実行するとResult: 42と出力される。\n\n・『コンパイルエラー』：mainを持つクラスにpublicがなくても、コンパイルできる。\n・『コンパイルは成功するが、実行時エラーになる』：mainメソッドにはpublic、static、voidが付いているので、java Main で実行できる。\n・『何も出力されずに終了する』：mainメソッドが実行されるので、Result: 42と出力される。\n\n（根拠：Java言語仕様（Java SE 17）12.1.4）",
     "verified": true
   },
   {
@@ -152,7 +152,7 @@
     "code": "class Helper {\n  static String greet() {\n    return \"Hi\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(Helper.greet());\n  }\n}",
     "choices": ["Main.class", "Main$Helper.class", "Main.java.class", "Helper.class", "Main.exe"],
     "answer": [0, 3],
-    "explanation": "javacはソースファイルに書かれたクラスごとに、クラス名と同じ名前の.classファイルを作る。このファイルにはMainとHelperの2つのクラスがあるので、Main.classとHelper.classができる。HelperはMainの中に書かれたクラスではないので、Main$Helper.classという名前にはならない。.classの前に.javaが付いたファイルや、.exeのような実行ファイルも作られない。javacで実際にコンパイルしてできたファイルを確認。（根拠：javacコマンドのドキュメント）",
+    "explanation": "正解は『Main.class』と『Helper.class』。javacはソースファイルに書かれたクラスごとに、クラス名と同じ名前の.classファイルを作る。このファイルにはMainとHelperの2つのクラスがあるので、Main.classとHelper.classができる。\n\n・『Main$Helper.class』：HelperはMainの中に書かれたクラスではないので、この名前にはならない。\n・『Main.java.class』：.classの前に.javaが付いたファイルは作られない。\n・『Main.exe』：.exeのような実行ファイルは作られない。\n\njavacで実際にコンパイルしてできたファイルを確認。（根拠：javacコマンドのドキュメント）",
     "verified": true
   },
   {
@@ -164,7 +164,7 @@
     "code": "",
     "choices": ["Hello.class ができる", "Greeting.class ができる", "Hello.class と Greeting.class の両方ができる", "コンパイルエラーになる"],
     "answer": [3],
-    "explanation": "publicなクラスは、クラス名と同じ名前のファイル（このときは Greeting.java）に書かなければならない。ファイル名が違うので「class Greeting is public, should be declared in a file named Greeting.java」というコンパイルエラーになり、.classファイルは1つもできない。javacで実際にコンパイルして確認。（根拠：Java言語仕様 7.6）",
+    "explanation": "正解は『コンパイルエラーになる』。publicなクラスは、クラス名と同じ名前のファイル（このときは Greeting.java）に書かなければならない。ファイル名が違うので「class Greeting is public, should be declared in a file named Greeting.java」というコンパイルエラーになる。\n\n・『Hello.class ができる』：コンパイルエラーになるので、.classファイルは1つもできない。\n・『Greeting.class ができる』：コンパイルエラーになるので、.classファイルは1つもできない。\n・『Hello.class と Greeting.class の両方ができる』：コンパイルエラーになるので、.classファイルは1つもできない。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 7.6）",
     "verified": true
   },
   {
@@ -182,7 +182,7 @@
       "public static void main(String[][] args)"
     ],
     "answer": [0, 2],
-    "explanation": "開始点になるmainメソッドは、public、static、voidで、引数がString型の配列でなければならない。String args[] は String[] args と同じ配列の宣言で、String... a（可変長引数）も中身はString型の配列なので、どちらも実行できる。publicとstaticの順番は入れ替えてもよく、引数の名前も自由。戻り値がintのもの、privateのもの、引数が2次元配列（String[][]）のものは、コンパイルはできるが実行時にエラーになる。javacで実際にコンパイル・実行して確認。（根拠：Java言語仕様（Java SE 17）10.2、8.4.1、12.1.4）",
+    "explanation": "正解は『public static void main(String args[])』と『static public void main(String... a)』。開始点になるmainメソッドは、public、static、voidで、引数がString型の配列でなければならない。String args[] は String[] args と同じ配列の宣言で、String... a（可変長引数）も中身はString型の配列なので、どちらも実行できる。publicとstaticの順番は入れ替えてもよく、引数の名前も自由。\n\n・『public static int main(String[] args)』：戻り値がintなので、コンパイルはできるが実行時にエラーになる。\n・『private static void main(String[] args)』：privateなので、コンパイルはできるが実行時にエラーになる。\n・『public static void main(String[][] args)』：引数が2次元配列（String[][]）なので、コンパイルはできるが実行時にエラーになる。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様（Java SE 17）10.2、8.4.1、12.1.4）",
     "verified": true
   },
   {
@@ -194,7 +194,7 @@
     "code": "",
     "choices": ["java Main.class", "java Main", "javac Main", "javac Main.class"],
     "answer": [1],
-    "explanation": "javaコマンドには、ファイル名ではなくクラス名を指定するので、拡張子.classは付けない。java Main.class と書くと「Main.class」という名前のクラスを探してしまい、「Could not find or load main class Main.class」というエラーになる。javacはソースファイル（.java）をコンパイルするコマンドで、クラスの実行には使わない。実際にコマンドを実行して確認。（根拠：javaコマンドのドキュメント、javacコマンドのドキュメント）",
+    "explanation": "正解は『java Main』。javaコマンドには、ファイル名ではなくクラス名を指定するので、拡張子.classは付けない。\n\n・『java Main.class』：「Main.class」という名前のクラスを探してしまい、「Could not find or load main class Main.class」というエラーになる。\n・『javac Main』：javacはソースファイル（.java）をコンパイルするコマンドで、クラスの実行には使わない。\n・『javac Main.class』：javacはソースファイル（.java）をコンパイルするコマンドで、クラスの実行には使わない。\n\n実際にコマンドを実行して確認。（根拠：javaコマンドのドキュメント、javacコマンドのドキュメント）",
     "verified": true
   },
   {
@@ -206,7 +206,7 @@
     "code": "",
     "choices": ["javacは、OSで直接動く実行ファイル（.exeなど）を作る", "javacは、ソースファイルをコンパイルして、バイトコードの入った.classファイルを作る", "java Main のようにクラス名を指定して実行するたびに、ソースファイルが自動でコンパイルし直される", "javacでコンパイルするときは、ファイル名に拡張子.javaを付けない", "javaは、JVM（Java仮想マシン）を起動し、指定したクラスを読み込んでmainメソッドを呼び出す"],
     "answer": [1, 4],
-    "explanation": "javacはソースファイルを読み、JVMが実行できるバイトコードの入った.classファイルを作る。javaはJVMを起動し、指定したクラスを読み込んでmainメソッドを呼び出す。javacが作るのはOSで直接動く実行ファイルではなく、.classファイル。java Main のようにクラスを実行するときは、すでにある.classファイルを使うので、ソースファイルを書き換えたらjavacでコンパイルし直す必要がある。javacには javac Main.java のように拡張子.javaまで付けたファイル名を指定する。（根拠：javacコマンドのドキュメント、javaコマンドのドキュメント）",
+    "explanation": "正解は『javacは、ソースファイルをコンパイルして、バイトコードの入った.classファイルを作る』と『javaは、JVM（Java仮想マシン）を起動し、指定したクラスを読み込んでmainメソッドを呼び出す』。javacはソースファイルを読み、JVMが実行できるバイトコードの入った.classファイルを作る。javaはJVMを起動し、指定したクラスを読み込んでmainメソッドを呼び出す。\n\n・『javacは、OSで直接動く実行ファイル（.exeなど）を作る』：javacが作るのはOSで直接動く実行ファイルではなく、.classファイル。\n・『java Main のようにクラス名を指定して実行するたびに、ソースファイルが自動でコンパイルし直される』：クラスを実行するときは、すでにある.classファイルを使うので、ソースファイルを書き換えたらjavacでコンパイルし直す必要がある。\n・『javacでコンパイルするときは、ファイル名に拡張子.javaを付けない』：javacには javac Main.java のように拡張子.javaまで付けたファイル名を指定する。\n\n（根拠：javacコマンドのドキュメント、javaコマンドのドキュメント）",
     "verified": true
   },
   {
@@ -218,7 +218,7 @@
     "code": "",
     "choices": ["LinuxにJVM（Java仮想マシン）があれば、Main.class をコピーしてそのまま java Main で実行できる", "Linuxで動かすには、Main.java をLinux上でコンパイルし直す必要がある", "Main.class の中身はWindows用の機械語なので、Linuxでは実行できない", "javac にLinux用のオプションを付けて、もう一度コンパイルする必要がある"],
     "answer": [0],
-    "explanation": "javacが作る.classファイルの中身は、特定のOSやCPU向けの機械語ではなく、JVMが読むバイトコード。その形式はOSやハードウェアに依存しないと決められている。そのため、実行するパソコンにJVMがあれば、同じ.classファイルをコンパイルし直さずにそのまま動かせる。OSやハードウェアの違いを吸収するのはJVMの役割。（根拠：Java仮想マシン仕様 1.2、2.1）",
+    "explanation": "正解は『LinuxにJVM（Java仮想マシン）があれば、Main.class をコピーしてそのまま java Main で実行できる』。javacが作る.classファイルの中身は、特定のOSやCPU向けの機械語ではなく、JVMが読むバイトコード。その形式はOSやハードウェアに依存しないと決められている。そのため、実行するパソコンにJVMがあれば、同じ.classファイルをコンパイルし直さずにそのまま動かせる。OSやハードウェアの違いを吸収するのはJVMの役割。\n\n・『Linuxで動かすには、Main.java をLinux上でコンパイルし直す必要がある』：.classファイルはOSに依存しないので、コンパイルし直す必要はない。\n・『Main.class の中身はWindows用の機械語なので、Linuxでは実行できない』：.classファイルの中身は特定のOSやCPU向けの機械語ではなく、JVMが読むバイトコード。\n・『javac にLinux用のオプションを付けて、もう一度コンパイルする必要がある』：同じ.classファイルがそのまま動くので、OSに合わせてコンパイルし直す必要はない。\n\n（根拠：Java仮想マシン仕様 1.2、2.1）",
     "verified": true
   },
   {
@@ -230,7 +230,7 @@
     "code": "",
     "choices": [".classファイルの中身は、CPUが直接実行する機械語である", ".classファイルの形式は、OSやCPUの種類に依存しない", "JVMは1種類だけで、どのOSでも同じJVMのプログラムがそのまま動く", "JVMはOSやCPUに合わせて用意されていて、どのJVMでも同じ.classファイルを実行できる", "Javaのプログラムは、コンパイルしたときと同じOSでなければ実行できない"],
     "answer": [1, 3],
-    "explanation": ".classファイルの中身はJVMが読むバイトコードで、その形式はOSやハードウェアに依存しないと決められている。CPUが直接実行する機械語ではない。一方、JVMそのものはそれぞれのOS・CPUの上で動くプログラムなので、OSごとに別のものが用意されている（JDKもWindows用、Linux用、macOS用と分かれている）。OSの違いをJVMが吸収するので、コンパイルしたOSと違うOSでも同じ.classファイルを実行できる。「JVMは1種類だけ」は、.classファイルがOSに依存しないことと混同しやすいひっかけ。（根拠：Java仮想マシン仕様 1.2、2.1、JDKインストール・ガイド）",
+    "explanation": "正解は『.classファイルの形式は、OSやCPUの種類に依存しない』と『JVMはOSやCPUに合わせて用意されていて、どのJVMでも同じ.classファイルを実行できる』。.classファイルの中身はJVMが読むバイトコードで、その形式はOSやハードウェアに依存しないと決められている。一方、JVMそのものはそれぞれのOS・CPUの上で動くプログラムなので、OSごとに別のものが用意されている（JDKもWindows用、Linux用、macOS用と分かれている）。\n\n・『.classファイルの中身は、CPUが直接実行する機械語である』：中身はJVMが読むバイトコードで、CPUが直接実行する機械語ではない。\n・『JVMは1種類だけで、どのOSでも同じJVMのプログラムがそのまま動く』：JVMはOSごとに別のものが用意されている。.classファイルがOSに依存しないことと混同しやすいひっかけ。\n・『Javaのプログラムは、コンパイルしたときと同じOSでなければ実行できない』：OSの違いをJVMが吸収するので、コンパイルしたOSと違うOSでも同じ.classファイルを実行できる。\n\n（根拠：Java仮想マシン仕様 1.2、2.1、JDKインストール・ガイド）",
     "verified": true
   },
   {
@@ -242,7 +242,7 @@
     "code": "public class Main {\n  public static void main(String[] args) {\n    int max = 2147483647;\n    int next = max + 1;\n    System.out.println(next);\n  }\n}",
     "choices": ["2147483648", "-2147483648", "コンパイルエラー", "実行時に例外がスローされる"],
     "answer": [1],
-    "explanation": "intの値の範囲は-2147483648〜2147483647（32ビット）とJava言語仕様で決まっていて、OSが32ビットか64ビットかでは変わらない。64ビットのOSだからといってintが大きくなることはない。最大値の2147483647に1を足すと範囲をあふれて（オーバーフロー）、最小値の-2147483648になる。Javaの整数の計算では、あふれても例外はスローされない。2147483647はintの範囲内なので、コンパイルもできる。javacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 4.2.1、4.2.2）",
+    "explanation": "正解は『-2147483648』。intの値の範囲は-2147483648〜2147483647（32ビット）とJava言語仕様で決まっていて、OSが32ビットか64ビットかでは変わらない。最大値の2147483647に1を足すと範囲をあふれて（オーバーフロー）、最小値の-2147483648になる。\n\n・『2147483648』：64ビットのOSだからといってintが大きくなることはないので、intの範囲を超えるこの値にはならない。\n・『コンパイルエラー』：2147483647はintの範囲内なので、コンパイルできる。\n・『実行時に例外がスローされる』：Javaの整数の計算では、あふれても例外はスローされない。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 4.2.1、4.2.2）",
     "verified": true
   },
   {
@@ -254,7 +254,7 @@
     "code": "public class Main {\n  public static void main(String[] args) {\n    int[] nums = new int[3];\n    nums[3] = 10;\n    System.out.println(nums[0]);\n  }\n}",
     "choices": ["0", "10", "実行時に例外がスローされる", "コンパイルエラー"],
     "answer": [2],
-    "explanation": "配列の添字（番号）は0から始まるので、要素数3の配列で使えるのはnums[0]〜nums[2]。Javaは配列を使うたびに添字が範囲内かを実行時にチェックし、範囲外ならArrayIndexOutOfBoundsExceptionをスローする。そのため、配列の外のメモリに書き込んでしまうことはなく、0も10も出力されない。添字が3のように見て分かる値でも、このチェックは実行時に行われるので、コンパイルエラーにはならない。javacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 10.4）",
+    "explanation": "正解は『実行時に例外がスローされる』。配列の添字（番号）は0から始まるので、要素数3の配列で使えるのはnums[0]〜nums[2]。Javaは配列を使うたびに添字が範囲内かを実行時にチェックし、範囲外ならArrayIndexOutOfBoundsExceptionをスローする。\n\n・『0』：nums[3] に代入するところで例外がスローされるので、0は出力されない。\n・『10』：配列の外のメモリに書き込んでしまうことはないので、10は出力されない。\n・『コンパイルエラー』：添字が3のように見て分かる値でも、このチェックは実行時に行われるので、コンパイルエラーにはならない。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 10.4）",
     "verified": true
   },
   {
@@ -266,7 +266,7 @@
     "code": "public class Main {\n  public static void main(String[] args) {\n    int flag = 1;\n    if (flag) {\n      System.out.println(\"yes\");\n    } else {\n      System.out.println(\"no\");\n    }\n  }\n}",
     "choices": ["yes", "no", "実行時に例外がスローされる", "コンパイルエラー"],
     "answer": [3],
-    "explanation": "Javaは、変数や式の型をコンパイルのときに厳しくチェックする言語（強い静的型付け）。if文の( )の中はboolean型（trueかfalse）でなければならず、int型の値を書くとコンパイルエラーになる。1をtrueとみなして動くことはない。正しくは if (flag == 1) のように、boolean型になる式を書く。javacで実際にコンパイルして確認。（根拠：Java言語仕様 第1章、14.9）",
+    "explanation": "正解は『コンパイルエラー』。Javaは、変数や式の型をコンパイルのときに厳しくチェックする言語（強い静的型付け）。if文の( )の中はboolean型（trueかfalse）でなければならず、int型の値を書くとコンパイルエラーになる。正しくは if (flag == 1) のように、boolean型になる式を書く。\n\n・『yes』：1をtrueとみなして動くことはない。\n・『no』：コンパイルエラーになるので、実行まで進まない。\n・『実行時に例外がスローされる』：型はコンパイルのときにチェックされるので、実行まで進まない。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 第1章、14.9）",
     "verified": true
   },
   {
@@ -278,7 +278,7 @@
     "code": "",
     "choices": ["どこからも参照されなくなったオブジェクトのメモリは、ガベージコレクタが自動で解放する", "使い終わったオブジェクトは、delete文で自分で解放しなければならない", "ガベージコレクションは、プログラムが終了するときにだけ行われる", "変数から参照されているオブジェクトも、メモリが足りなくなると解放されることがある", "System.gc() を呼び出しても、すぐにガベージコレクションが行われるとは限らない"],
     "answer": [0, 4],
-    "explanation": "Javaは、メモリを自動で管理する仕組み（ガベージコレクション）を持っていて、C言語のfreeやC++のdeleteのように、プログラマが自分でメモリを解放する必要はない。Javaにはdelete文はない。プログラムの実行中に、どこからも参照されなくなった（たどりつけなくなった）オブジェクトのメモリが解放される。まだ参照されているオブジェクトは解放されない。System.gc() はガベージコレクションをJVMに促すだけで、いつ行われるか、どれだけ解放されるかは保証されない。（根拠：Java言語仕様 第1章、12.6、SystemクラスのAPIドキュメント（gcメソッド））",
+    "explanation": "正解は『どこからも参照されなくなったオブジェクトのメモリは、ガベージコレクタが自動で解放する』と『System.gc() を呼び出しても、すぐにガベージコレクションが行われるとは限らない』。Javaは、メモリを自動で管理する仕組み（ガベージコレクション）を持っていて、プログラムの実行中に、どこからも参照されなくなった（たどりつけなくなった）オブジェクトのメモリが解放される。System.gc() はガベージコレクションをJVMに促すだけで、いつ行われるか、どれだけ解放されるかは保証されない。\n\n・『使い終わったオブジェクトは、delete文で自分で解放しなければならない』：C言語のfreeやC++のdeleteのように、プログラマが自分でメモリを解放する必要はない。Javaにはdelete文はない。\n・『ガベージコレクションは、プログラムが終了するときにだけ行われる』：プログラムの実行中に行われる。\n・『変数から参照されているオブジェクトも、メモリが足りなくなると解放されることがある』：まだ参照されているオブジェクトは解放されない。\n\n（根拠：Java言語仕様 第1章、12.6、SystemクラスのAPIドキュメント（gcメソッド））",
     "verified": true
   },
   {
@@ -290,7 +290,7 @@
     "code": "",
     "choices": ["JITコンパイラ", "javacコンパイラ", "ガベージコレクタ", "クラスローダ"],
     "answer": [0],
-    "explanation": "JIT（Just-In-Time）は「その場で」という意味で、JITコンパイラは実行中にバイトコードをそのCPUの機械語に変換する。javacもコンパイラだが、実行の前にソースファイルをバイトコードに変換するもので、機械語は作らない（名前に「コンパイラ」が付くひっかけ）。ガベージコレクタは不要になったオブジェクトのメモリを自動で解放する仕組み、クラスローダはクラスを読み込んでJVMで使えるようにする仕組み。（根拠：Java仮想マシン仕様 2.13、5.3）",
+    "explanation": "正解は『JITコンパイラ』。JIT（Just-In-Time）は「その場で」という意味で、JITコンパイラは実行中にバイトコードをそのCPUの機械語に変換する。\n\n・『javacコンパイラ』：javacもコンパイラだが、実行の前にソースファイルをバイトコードに変換するもので、機械語は作らない（名前に「コンパイラ」が付くひっかけ）。\n・『ガベージコレクタ』：不要になったオブジェクトのメモリを自動で解放する仕組み。\n・『クラスローダ』：クラスを読み込んでJVMで使えるようにする仕組み。\n\n（根拠：Java仮想マシン仕様 2.13、5.3）",
     "verified": true
   },
   {
@@ -302,7 +302,7 @@
     "code": "",
     "choices": ["変数に入っているメモリのアドレスに足し算をして、別の場所のデータを直接読み書きできる", "1つのクラスは、extendsで複数のクラスを同時に継承できる", "クラスを中心にプログラムを組み立てる、オブジェクト指向の言語である", "複数の処理を同時に動かすマルチスレッドを扱える", "変数の型は実行するときに決まるので、1つの変数にあとから別の型の値を入れられる"],
     "answer": [2, 3],
-    "explanation": "Javaは、クラスをもとにしたオブジェクト指向の言語で、複数のスレッドで処理を同時に動かすこと（マルチスレッド）を扱える。変数や式の型はコンパイルのときに決まってチェックされる（強い静的型付け）ので、int型の変数に文字列を入れるようなことはできない。クラスが継承できるのは1つのクラスだけ。また、参照（オブジェクトの場所を表す値）に足し算はできず（+演算子は数値か文字列にしか使えない）、メモリのアドレスを計算して直接読み書きすることはできない。（根拠：Java言語仕様 第1章、第8章、第17章、15.18）",
+    "explanation": "正解は『クラスを中心にプログラムを組み立てる、オブジェクト指向の言語である』と『複数の処理を同時に動かすマルチスレッドを扱える』。Javaは、クラスをもとにしたオブジェクト指向の言語で、複数のスレッドで処理を同時に動かすこと（マルチスレッド）を扱える。\n\n・『変数に入っているメモリのアドレスに足し算をして、別の場所のデータを直接読み書きできる』：参照（オブジェクトの場所を表す値）に足し算はできず（+演算子は数値か文字列にしか使えない）、メモリのアドレスを計算して直接読み書きすることはできない。\n・『1つのクラスは、extendsで複数のクラスを同時に継承できる』：クラスが継承できるのは1つのクラスだけ。\n・『変数の型は実行するときに決まるので、1つの変数にあとから別の型の値を入れられる』：変数や式の型はコンパイルのときに決まってチェックされる（強い静的型付け）ので、int型の変数に文字列を入れるようなことはできない。\n\n（根拠：Java言語仕様 第1章、第8章、第17章、15.18）",
     "verified": true
   },
   {
@@ -314,7 +314,7 @@
     "code": "",
     "choices": ["ソースファイル →（JVMで変換）→ バイトコード →（javacで実行）", "ソースファイル →（javacでコンパイル）→ バイトコード →（JVMで実行）", "ソースファイル →（javacでコンパイル）→ OS用の機械語 →（OSが直接実行）", "バイトコード →（javacで変換）→ ソースファイル →（JVMで実行）"],
     "answer": [1],
-    "explanation": "まずjavacがソースファイル（.java）をコンパイルして、バイトコードの入った.classファイルを作る。実行するときは、javaコマンドで起動したJVMが.classファイルを読み込んで実行する。javacが作るのはOS用の機械語ではなくバイトコードなので、JVMがあればOSに関係なく同じ.classファイルを実行できる。javacとJVMの役割を逆にした説明はひっかけ。（根拠：javacコマンドのドキュメント、javaコマンドのドキュメント、Java仮想マシン仕様 2.1）",
+    "explanation": "正解は『ソースファイル →（javacでコンパイル）→ バイトコード →（JVMで実行）』。まずjavacがソースファイル（.java）をコンパイルして、バイトコードの入った.classファイルを作る。実行するときは、javaコマンドで起動したJVMが.classファイルを読み込んで実行する。\n\n・『ソースファイル →（JVMで変換）→ バイトコード →（javacで実行）』：javacとJVMの役割を逆にしたひっかけ。\n・『ソースファイル →（javacでコンパイル）→ OS用の機械語 →（OSが直接実行）』：javacが作るのはOS用の機械語ではなくバイトコード。だから、JVMがあればOSに関係なく同じ.classファイルを実行できる。\n・『バイトコード →（javacで変換）→ ソースファイル →（JVMで実行）』：順番が逆。javacはソースファイルをバイトコードにするもので、JVMが実行するのは.classファイル。\n\n（根拠：javacコマンドのドキュメント、javaコマンドのドキュメント、Java仮想マシン仕様 2.1）",
     "verified": true
   },
   {
@@ -326,7 +326,7 @@
     "code": "public class Main {\n  public static void main(String[] args) {\n    char c = 'あ';\n    System.out.println(c);\n  }\n}",
     "choices": ["12354", "コンパイルエラー", "あ", "実行時に例外がスローされる"],
     "answer": [2],
-    "explanation": "Javaのプログラムは、世界共通の文字コードであるUnicodeで書かれる。char型は16ビットで、Unicodeの文字を表す（UTF-16という形式）。そのため、日本語の「あ」のような文字も1つのchar型の変数に入れられる。printlnにchar型の値を渡すと、文字コードの数値ではなく文字として出力されるので、あと出力される。javacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 3.1、4.2、PrintStreamクラスのAPIドキュメント）",
+    "explanation": "正解は『あ』。Javaのプログラムは、世界共通の文字コードであるUnicodeで書かれる。char型は16ビットで、Unicodeの文字を表す（UTF-16という形式）。そのため、日本語の「あ」のような文字も1つのchar型の変数に入れられる。printlnにchar型の値を渡すと、文字として出力される。\n\n・『12354』：「あ」の文字コードの数値。printlnにchar型の値を渡すと、文字コードの数値ではなく文字として出力される。\n・『コンパイルエラー』：char型はUnicodeの文字を表すので、日本語の「あ」も1つのchar型の変数に入れられる。\n・『実行時に例外がスローされる』：問題なく実行でき、あと出力される。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 3.1、4.2、PrintStreamクラスのAPIドキュメント）",
     "verified": true
   }
 ]

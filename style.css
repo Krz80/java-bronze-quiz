@@ -234,6 +234,7 @@ header {
 .explanation {
   font-size: 14px;
   margin-top: 8px;
+  white-space: pre-line; /* 解説の中の改行を、画面でもそのまま改行する */
 }
 
 /* 画面の下にまとめる部分：案内・選択肢・答えるボタン */
