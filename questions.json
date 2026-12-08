@@ -394,11 +394,11 @@
     "category": "Java言語のプログラムの流れ",
     "topic": "Javaプラットフォーム各エディションの特徴",
     "type": "single",
-    "question": "Jakarta EE 10 で、HttpServletクラスを使うときに import するパッケージとして正しいものはどれか。",
+    "question": "JDKをインストールすると、ほかのライブラリを追加しなくても使えるようになるのは、どのエディションのAPIか。",
     "code": "",
-    "choices": ["jakarta.servlet.http", "javax.servlet.http", "java.servlet.http", "jakarta.ee.servlet.http"],
+    "choices": ["Java SE", "Jakarta EE（旧Java EE）", "Java ME", "Java SEとJakarta EE（旧Java EE）の両方"],
     "answer": [0],
-    "explanation": "正解は『jakarta.servlet.http』。Jakarta EE 9から、Jakarta EEの仕様のパッケージ名が javax.* から jakarta.* に変わった。Jakarta EE 10 のServlet（Jakarta Servlet 6.0）では、HttpServletは jakarta.servlet.http パッケージにある。\n\n・『javax.servlet.http』：Java EEやJakarta EE 8（Jakarta Servlet 4.0）までの名前。名前が変わる前の古い書き方を選ばせるひっかけ。\n・『java.servlet.http』：このパッケージはない。java で始まるのはJava SEのパッケージで、Java SEにServletは含まれない。\n・『jakarta.ee.servlet.http』：このパッケージはない。\n\n（根拠：Jakarta EE FAQ、Jakarta Servlet 6.0 APIドキュメント、Jakarta Servlet 4.0 APIドキュメント）",
+    "explanation": "正解は『Java SE』。JDK（Java Development Kit）は、Java SEのプログラムを作るための開発キット。JDKのAPIドキュメントにあるのは、Java SEのAPI（java.lang、java.util、java.sqlなど）。\n\n・『Jakarta EE（旧Java EE）』：ServletなどのJakarta EEのAPIはJDKに含まれないので、使うにはライブラリやサーバーを別に用意する。\n・『Java ME』：小さな機器（組み込み機器）向けのエディションで、JDKとは別に用意されている。\n・『Java SEとJakarta EE（旧Java EE）の両方』：JDKに含まれるのはJava SEのAPIだけ。\n\n（根拠：Java SE 17 APIドキュメント（モジュール一覧）、Jakarta Servlet 6.0 仕様ページ、Oracle Java ME SDK 開発者ガイド 第1章）",
     "verified": true
   },
   {
@@ -420,9 +420,9 @@
     "type": "multi",
     "question": "Jakarta EE（旧Java EE）の説明として正しいものを2つ選べ。",
     "code": "",
-    "choices": ["Java SEとは関係のない、別のプログラミング言語である", "Jakarta EEのプラットフォームを動かすには、Java SEの実行環境が必要である", "スマホや家電などの、メモリが少ない小さな機器向けのエディションである", "Jakarta EEになってからも、Servletのパッケージ名は javax.servlet のままである", "Jakarta EE 9から、Jakarta EEの仕様のパッケージ名が javax.* から jakarta.* に変わった"],
+    "choices": ["Java SEとは関係のない、別のプログラミング言語である", "サーバー側で動く企業向けのシステム（Webアプリなど）を作るためのエディションである", "スマホや家電などの、メモリが少ない小さな機器向けのエディションである", "JDKをインストールするだけで、Jakarta EEのAPIがすべて使えるようになる", "Jakarta EEのプラットフォームを動かすには、Java SEの実行環境が必要である"],
     "answer": [1, 4],
-    "explanation": "正解は『Jakarta EEのプラットフォームを動かすには、Java SEの実行環境が必要である』と『Jakarta EE 9から、Jakarta EEの仕様のパッケージ名が javax.* から jakarta.* に変わった』。Jakarta EEの仕様には「Java SEの要件」の章があり、たとえばJakarta Servlet 6.0 はJava SE 11以上が必要と決められている。また、Jakarta EE 9で、仕様のパッケージ名が javax.* から jakarta.* に置き換えられた。\n\n・『Java SEとは関係のない、別のプログラミング言語である』：Jakarta EEはJava SEの上でサーバー向けのAPIを使うためのもので、別の言語ではない。\n・『スマホや家電などの、メモリが少ない小さな機器向けのエディションである』：小さな機器向けはJava ME。\n・『Jakarta EEになってからも、Servletのパッケージ名は javax.servlet のままである』：javax.servlet のままだったのはJakarta EE 8（Jakarta Servlet 4.0）まで。Jakarta EE 9からは jakarta.servlet になった。\n\n（根拠：Jakarta EE FAQ、Jakarta EE 10 プラットフォーム仕様 6.2、Jakarta Servlet 6.0 仕様ページ、Jakarta Servlet 4.0 APIドキュメント）",
+    "explanation": "正解は『サーバー側で動く企業向けのシステム（Webアプリなど）を作るためのエディションである』と『Jakarta EEのプラットフォームを動かすには、Java SEの実行環境が必要である』。Jakarta EE（旧Java EE、EEはEnterprise Edition＝企業向け）は、サーバー側でHTTPリクエストを処理するServletなど、サーバー向けのAPIを含むエディション。Java SEの上で動くもので、仕様には「Java SEの要件」の章がある。\n\n・『Java SEとは関係のない、別のプログラミング言語である』：Java SEの実行環境の上で、Javaで書いたプログラムを動かすためのもの。\n・『スマホや家電などの、メモリが少ない小さな機器向けのエディションである』：小さな機器向けはJava ME。\n・『JDKをインストールするだけで、Jakarta EEのAPIがすべて使えるようになる』：JDKに含まれるのはJava SEのAPIだけで、ServletなどのJakarta EEのAPIは含まれない。\n\n（根拠：Jakarta EE 10 プラットフォーム仕様 6.1.2、6.2、Jakarta Servlet 6.0 仕様ページ、Java SE 17 APIドキュメント（モジュール一覧））",
     "verified": true
   },
   {
@@ -432,9 +432,9 @@
     "type": "multi",
     "question": "Java MEの説明として正しいものを2つ選べ。",
     "code": "",
-    "choices": ["家電や組み込み機器など、メモリなどの資源が限られた小さな機器向けのエディションである", "Java SEのすべてのAPIに、さらに機能を追加した上位のエディションである", "Webサーバーの上でServletを動かすためのエディションである", "CLDCは、メモリやネットワーク接続が限られた機器向けの、Java MEの構成（コンフィグレーション）である", "Java MEのプログラムはJVMを使わず、機器のCPUが直接実行する"],
+    "choices": ["Java MEで作ったプログラムも、JVMの上で動く", "Java SEのすべてのAPIに、さらに機能を追加した上位のエディションである", "Java SEとまったく同じAPIを持っていて、名前だけが違う", "小さな機器で動かすため、APIが必要最低限にしぼられている", "Webサーバーの上でServletを動かすためのエディションである"],
     "answer": [0, 3],
-    "explanation": "正解は『家電や組み込み機器など、メモリなどの資源が限られた小さな機器向けのエディションである』と『CLDCは、メモリやネットワーク接続が限られた機器向けの、Java MEの構成（コンフィグレーション）である』。Java MEは、携帯電話やセットトップボックス、組み込み機器などの小さな機器でJavaを動かすためのエディション。CLDCはJava MEの構成の1つで、メモリの少ない機器向けの小さなJVMと、必要最低限のAPIを使う。\n\n・『Java SEのすべてのAPIに、さらに機能を追加した上位のエディションである』：小さな機器向けなので、APIは必要最低限にしぼられている。「Micro」を見落とすと間違えやすいひっかけ。\n・『Webサーバーの上でServletを動かすためのエディションである』：Servletを含むのはJakarta EE（旧Java EE）。\n・『Java MEのプログラムはJVMを使わず、機器のCPUが直接実行する』：Java MEでも、小さな機器向けのJVMの上でプログラムを動かす。\n\n（根拠：Oracle Java ME Embedded 8.2 開発者ガイド（用語集「Java ME platform」「CLDC」））",
+    "explanation": "正解は『Java MEで作ったプログラムも、JVMの上で動く』と『小さな機器で動かすため、APIが必要最低限にしぼられている』。Java ME（Micro Edition）は、携帯電話や組み込み機器などの小さな機器向けのエディション。メモリの少ない機器でも動くように、小さなJVMと、必要最低限にしぼったAPIを使う。\n\n・『Java SEのすべてのAPIに、さらに機能を追加した上位のエディションである』：小さな機器向けなので、APIはしぼられている。「Micro」を見落とすと間違えやすいひっかけ。\n・『Java SEとまったく同じAPIを持っていて、名前だけが違う』：Java MEのAPIは、小さな機器に合わせてしぼられている。\n・『Webサーバーの上でServletを動かすためのエディションである』：Servletを含むのはJakarta EE（旧Java EE）。\n\n（根拠：Oracle Java ME Embedded 8.2 開発者ガイド（用語集「Java ME platform」「CLDC」））",
     "verified": true
   },
   {
