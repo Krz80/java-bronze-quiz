@@ -448,5 +448,89 @@
     "answer": [1, 2],
     "explanation": "正解は『Java SE ― デスクトップアプリや、Javaの基本的なAPI（java.langなど）』と『Jakarta EE（旧Java EE）― サーバー側で動くWebアプリ（Servletなど）』。Java SEには、java.lang などの基本的なAPIや、デスクトップアプリの画面を作るSwing（java.desktopモジュール）が含まれる。Jakarta EEには、サーバー側でHTTPリクエストを処理するServletなどのAPIが含まれる。\n\n・『Java ME ― 大量のアクセスを処理する企業向けのサーバー』：Java MEは小さな機器（組み込み機器）向け。企業向けのサーバーはJakarta EE。\n・『Java SE ― Servletを使ったWebアプリ（JDKだけで作れる）』：ServletはJava SE（JDK）に含まれないので、JDKだけでは作れない。\n・『Jakarta EE（旧Java EE）― 家電やセンサーなどの組み込み機器』：組み込み機器向けはJava ME。\n\n（根拠：Java SE 17 APIドキュメント（モジュール一覧）、Jakarta Servlet 6.0 仕様ページ、Oracle Java ME Embedded 8.2 開発者ガイド（用語集））",
     "verified": true
+  },
+  {
+    "id": "q0038",
+    "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    char first = 'A';\n    char second = 'B';\n    System.out.println(first + second);\n  }\n}",
+    "choices": ["AB", "131", "6566", "コンパイルエラー"],
+    "answer": [1],
+    "explanation": "正解は『131』。charは文字コード（Unicodeの番号）を持つ整数の型で、'A'は65、'B'は66。char同士を + で計算すると、どちらもint型に変換されてから足し算されるので、結果はint型の131（65 + 66）になる。\n\n・『AB』：+ が文字列の連結になるのは、どちらかがString型のとき。char同士では連結ではなく数値の足し算になる。\"\" + first + second のように先にStringを置けばABになる。\n・『6566』：文字コードの数字を並べた連結ではなく、65と66の足し算になる。\n・『コンパイルエラー』：char同士の足し算はできるので、コンパイルエラーにはならない。\n\n（根拠：Java言語仕様 4.2.1、5.6、15.18.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0039",
+    "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Box {\n  int value;\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    int x = 5;\n    int y = x;\n    y = 10;\n\n    Box a = new Box();\n    a.value = 5;\n    Box b = a;\n    b.value = 10;\n\n    System.out.println(x + \" \" + a.value);\n  }\n}",
+    "choices": ["5 5", "10 10", "5 10", "10 5"],
+    "answer": [2],
+    "explanation": "正解は『5 10』。プリミティブ型の変数には値そのものが入るので、int y = x; は値5のコピーになり、yを変えてもxは5のまま。参照型の変数にはオブジェクトを指す参照が入るので、Box b = a; ではaとbが同じBoxオブジェクトを指す。b.value = 10; でそのオブジェクトの値が変わるため、a.valueも10になる。\n\n・『5 5』：xは5のままだが、aとbは同じオブジェクトを指しているので、a.valueは10に変わっている。\n・『10 10』：yはxの値のコピーなので、yを変えてもxは5のまま。\n・『10 5』：xとa.valueのどちらも逆になっている。プリミティブ型は値のコピー、参照型は同じオブジェクトを指す、という違いに注意。\n\n（根拠：Java言語仕様 4.3.1、4.12。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0040",
+    "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    long n = 3000000000;\n    System.out.println(n);\n  }\n}",
+    "choices": ["3000000000", "-1294967296", "実行時に例外がスローされる", "コンパイルエラー"],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。末尾にLもlも付いていない整数リテラル（コードに直接書いた数値）はint型として扱われる。3000000000はintの最大値（2147483647）を超えているので、代入先がlongでもコンパイルエラーになる。3000000000L と書けばコンパイルできる。\n\n・『3000000000』：末尾にLを付ければこの出力になるが、このコードではコンパイルの段階でエラーになる。\n・『-1294967296』：intの範囲を超えた値が自動で変わることはなく、リテラルが大きすぎる時点でコンパイルエラーになる。\n・『実行時に例外がスローされる』：コンパイルの段階でエラーになるので、実行まで進まない。\n\n（根拠：Java言語仕様 3.10.1、4.2.1。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0041",
+    "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Item {\n  int count;\n  boolean flag;\n  String name;\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Item item = new Item();\n    System.out.println(item.count + \" \" + item.flag + \" \" + item.name);\n  }\n}",
+    "choices": ["0 true null", "0 false null", "null null null", "コンパイルエラー"],
+    "answer": [1],
+    "explanation": "正解は『0 false null』。クラスのフィールド（インスタンス変数）は、値を入れなくても型ごとの初期値が自動で入る。数値型は0、booleanはfalse、Stringなどの参照型はnull。\n\n・『0 true null』：booleanの初期値はtrueではなくfalse。\n・『null null null』：nullが入るのは参照型だけ。intやbooleanなどのプリミティブ型にはnullは入らない。\n・『コンパイルエラー』：自動で初期化されないのはメソッドの中のローカル変数。フィールドは自動で初期化されるので、値を入れずに使ってもコンパイルエラーにならない。\n\n（根拠：Java言語仕様 4.12.5。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0042",
+    "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
+    "type": "multi",
+    "question": "次のコードで、コンパイルエラーになる行を2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    byte b = 128;        // ①\n    char c = 65;         // ②\n    int i = 'A';         // ③\n    long n = 100;        // ④\n    boolean flag = 0;    // ⑤\n  }\n}",
+    "choices": ["①", "②", "③", "④", "⑤"],
+    "answer": [0, 4],
+    "explanation": "正解は『①』と『⑤』。byteに入る値は-128〜127なので、128は入らずコンパイルエラー。booleanに入るのはtrueとfalseだけで、数値の0は入らないのでコンパイルエラー（C言語のように0をfalseとして使うことはできない）。\n\n・『②』：65はcharの範囲（0〜65535）に入る定数なので、charに代入できる。cは'A'になる。\n・『③』：charからintへの拡大変換なので、自動で変換されて代入できる。iは65になる。\n・『④』：intからlongへの拡大変換なので、自動で変換されて代入できる。\n\n（根拠：Java言語仕様 4.2.1、4.2.5、5.2。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0043",
+    "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
+    "type": "multi",
+    "question": "参照型の説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": ["配列はプリミティブ型の一種である", "参照型の変数には、オブジェクトそのものではなく、オブジェクトを指す参照が入る", "参照型の変数には null を代入できる", "int型の変数にも null を代入できる", "Stringはプリミティブ型の一種である"],
+    "answer": [1, 2],
+    "explanation": "正解は『参照型の変数には、オブジェクトそのものではなく、オブジェクトを指す参照が入る』と『参照型の変数には null を代入できる』。参照型の値は、オブジェクトを指す参照か、どこも指していないことを表すnullのどちらか。\n\n・『配列はプリミティブ型の一種である』：配列はオブジェクトで、int[] のような配列の型は参照型。\n・『int型の変数にも null を代入できる』：nullを代入できるのは参照型だけ。intはプリミティブ型なので、nullは代入できない。\n・『Stringはプリミティブ型の一種である』：Stringはクラスなので参照型。プリミティブ型はbooleanと数値型（byte、short、int、long、char、float、double）だけ。\n\n（根拠：Java言語仕様 4.1、4.2、4.3.1、10章）",
+    "verified": true
+  },
+  {
+    "id": "q0044",
+    "category": "データの宣言と使用",
+    "topic": "Java のデータ型（プリミティブ型、参照型）",
+    "type": "single",
+    "question": "コードの中に 1.5 と書いたとき、このリテラル（コードに直接書いた値）の型として正しいものはどれか。",
+    "code": "",
+    "choices": ["float", "int", "double", "Double"],
+    "answer": [2],
+    "explanation": "正解は『double』。小数点を含むリテラルは、末尾にFかfを付けたときだけfloat型になり、それ以外はdouble型になる。\n\n・『float』：float型にするには 1.5f のように末尾にfを付ける必要がある。\n・『int』：intになるのは小数点などを含まない整数のリテラル。\n・『Double』：doubleの値を包むクラス（ラッパークラス）。リテラル1.5の型はプリミティブ型のdouble。\n\n（根拠：Java言語仕様 3.10.2）",
+    "verified": true
   }
 ]
