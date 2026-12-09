@@ -3930,5 +3930,189 @@
     "answer": [0, 1],
     "explanation": "正解は『抽象クラスを継承したクラスが抽象メソッドを1つでも実装しないときは、そのクラスにも abstract を付ける必要がある』と『インタフェースは、extends を使ってほかのインタフェースを継承できる』。抽象メソッドが残ったまま abstract を付けないとコンパイルエラーになる。インタフェースどうしの継承は extends で書き、カンマで区切って複数を継承することもできる。\n\n・『インタフェースのメソッドを実装するとき、アクセス修飾子を書かなければ自動的に public として扱われる』：自動で public になるのはインタフェースの中で宣言したメソッドのほう。実装するクラスで public を省略すると、public より狭いアクセスになってコンパイルエラー。\n・『クラスが継承と実装を両方するときは、implements を先に、extends をあとに書く』：extends を先に、implements をあとに書く。\n・『抽象クラスを継承した抽象クラスは、親の抽象メソッドをすべて実装しなければならない』：抽象クラスは、親の抽象メソッドを実装しないままでもよい。\n\n（根拠：Java言語仕様 8.1、8.1.1.1、8.4.8.3、9.1.3、9.4）",
     "verified": true
+  },
+  {
+    "id": "q0261",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "single",
+    "question": "親クラス型と子クラス型でオーバーロードした show メソッドに、親クラス型の変数を渡している次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Media {\n  String name() {\n    return \"Media\";\n  }\n}\n\nclass Movie extends Media {\n  String name() {\n    return \"Movie\";\n  }\n}\n\npublic class Main {\n  static void show(Media m) {\n    System.out.println(\"A:\" + m.name());\n  }\n\n  static void show(Movie m) {\n    System.out.println(\"B:\" + m.name());\n  }\n\n  public static void main(String[] args) {\n    Media m = new Movie();\n    show(m);\n  }\n}",
+    "choices": [
+      "A:Media",
+      "A:Movie",
+      "B:Movie",
+      "コンパイルエラー"
+    ],
+    "answer": [1],
+    "explanation": "正解は『A:Movie』。オーバーロードのどちらを呼ぶかは、コンパイルのときに引数の変数の型で決まる。変数 m の型は Media なので show(Media m) が選ばれ「A:」が付く。一方、m.name() はオーバーライドされたメソッドなので、実際のオブジェクトである Movie の name() が実行される。\n\n・『A:Media』：name() は実行のときに実際のオブジェクト（Movie）のメソッドが選ばれるので、Media にはならない。\n・『B:Movie』：中身が Movie でも、変数の型が Media なので show(Movie m) は選ばれない。\n・『コンパイルエラー』：引数の型が違うオーバーロードなので、どちらも定義でき、呼び出しも正しい。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 15.12.2、15.12.4.4）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0262",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "single",
+    "question": "親クラスと子クラスに同じ名前のフィールドがある次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Shop {\n  String name = \"shop\";\n\n  String getName() {\n    return name;\n  }\n}\n\nclass Cafe extends Shop {\n  String name = \"cafe\";\n\n  String getName() {\n    return name;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Shop s = new Cafe();\n    System.out.println(s.name + \"/\" + s.getName());\n  }\n}",
+    "choices": [
+      "shop/cafe",
+      "cafe/cafe",
+      "shop/shop",
+      "cafe/shop"
+    ],
+    "answer": [0],
+    "explanation": "正解は『shop/cafe』。フィールドはオーバーライドされず、どのフィールドを使うかは変数の型で決まる。s の型は Shop なので s.name は Shop の \"shop\"。メソッドはオーバーライドされるので、s.getName() は実際のオブジェクトである Cafe の getName() が実行され、Cafe の中の name（\"cafe\"）を返す。\n\n・『cafe/cafe』：フィールドもオブジェクトの型で選ばれると考えたときの答え。s.name は変数の型 Shop のフィールドになる。\n・『shop/shop』：getName() は Cafe でオーバーライドされているので、Shop の getName() は実行されない。\n・『cafe/shop』：フィールドとメソッドの決まり方を逆に考えたときの答え。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 8.3、15.11.1、15.12.4.4）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0263",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "single",
+    "question": "戻り値の型がインタフェースになっている create メソッドを使った次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "interface Greeter {\n  String greet();\n}\n\nclass Morning implements Greeter {\n  public String greet() {\n    return \"Good morning\";\n  }\n}\n\nclass Night implements Greeter {\n  public String greet() {\n    return \"Good night\";\n  }\n}\n\npublic class Main {\n  static Greeter create(int hour) {\n    if (hour < 12) {\n      return new Morning();\n    }\n    return new Night();\n  }\n\n  public static void main(String[] args) {\n    Greeter g = create(12);\n    System.out.print(g.greet() + \"/\");\n    g = create(9);\n    System.out.println(g.greet());\n  }\n}",
+    "choices": [
+      "Good morning/Good night",
+      "コンパイルエラー",
+      "Good night/Good morning",
+      "Good night/Good night"
+    ],
+    "answer": [2],
+    "explanation": "正解は『Good night/Good morning』。create(12) は 12 < 12 が false なので Night のオブジェクトを返し、create(9) は Morning のオブジェクトを返す。戻り値の型は Greeter だが、g.greet() では実際のオブジェクトの greet() が実行される。\n\n・『Good morning/Good night』：呼ぶ順番は create(12)、create(9) の順で、12 は「12より小さい」に入らない。\n・『コンパイルエラー』：Morning と Night は Greeter を実装しているので、戻り値の型が Greeter のメソッドから return できる。\n・『Good night/Good night』：2回目の create(9) では 9 < 12 が true になり、Morning が返る。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 14.17、15.12.4.4）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0264",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "single",
+    "question": "抽象クラス型の配列に、いくつかの子クラスのオブジェクトを入れた次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "abstract class Drink {\n  int price() {\n    return 100;\n  }\n}\n\nclass Coffee extends Drink {\n  int price() {\n    return super.price() + 50;\n  }\n}\n\nclass Tea extends Drink {\n}\n\nclass Latte extends Coffee {\n  int price() {\n    return super.price() + 30;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Drink[] order = { new Coffee(), new Tea(), new Latte() };\n    int total = 0;\n    for (int i = 0; i < order.length; i++) {\n      total += order[i].price();\n    }\n    System.out.println(total);\n  }\n}",
+    "choices": [
+      "330",
+      "400",
+      "コンパイルエラー",
+      "430"
+    ],
+    "answer": [3],
+    "explanation": "正解は『430』。Coffee は 100 + 50 = 150、Tea はオーバーライドしていないので Drink の price() で 100、Latte は super.price() で Coffee の price()（150）を呼ぶので 150 + 30 = 180。合計は 150 + 100 + 180 = 430。\n\n・『330』：Latte の super.price() が Drink の price()（100）を呼ぶと考えたときの答え。super は1つ上の親クラス Coffee を指す。\n・『400』：配列の型が Drink なので、すべて Drink の price()（100）が実行されると考えたときの答え。実際のオブジェクトのメソッドが実行される。\n・『コンパイルエラー』：抽象メソッドがなくても abstract クラスにできる。new しているのは Coffee、Tea、Latte なので問題ない。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 8.1.1.1、15.11.2、15.12.4.4）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0265",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "single",
+    "question": "インタフェース型の引数を受け取る output メソッドに、2つのクラスのオブジェクトを渡している次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "interface Printable {\n  void print();\n}\n\nclass Report implements Printable {\n  public void print() {\n    System.out.println(\"Report\");\n  }\n}\n\nclass Memo {\n  public void print() {\n    System.out.println(\"Memo\");\n  }\n}\n\npublic class Main {\n  static void output(Printable p) {\n    p.print();\n  }\n\n  public static void main(String[] args) {\n    output(new Report());\n    output(new Memo());\n  }\n}",
+    "choices": [
+      "Report と Memo が表示される",
+      "Report が表示されたあと、実行時に例外が発生する",
+      "コンパイルエラー",
+      "Report だけが表示される"
+    ],
+    "answer": [2],
+    "explanation": "正解は『コンパイルエラー』。Memo は print() メソッドを持っているが、Printable を implements していない。そのため Memo のオブジェクトは Printable 型の引数に渡せず、output(new Memo()) でコンパイルエラーになる。\n\n・『Report と Memo が表示される』：同じ名前と引数のメソッドがあっても、implements していなければ Printable 型としては扱えない。\n・『Report が表示されたあと、実行時に例外が発生する』：型が合わないことはコンパイルのときに分かるので、実行までたどり着かない。\n・『Report だけが表示される』：エラーになる呼び出しが無視されて実行されることはない。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 5.3、8.1.5）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0266",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "multi",
+    "question": "次のコードの pick メソッドの戻り値の型「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "interface Sensor {\n  int read();\n}\n\nabstract class Device implements Sensor {\n}\n\nclass Temp extends Device {\n  public int read() {\n    return 25;\n  }\n}\n\nclass Humid extends Device {\n  public int read() {\n    return 60;\n  }\n}\n\npublic class Main {\n  static /* ここ */ pick(boolean t) {\n    if (t) {\n      return new Temp();\n    }\n    return new Humid();\n  }\n\n  public static void main(String[] args) {\n    Sensor s = pick(true);\n    System.out.println(s.read());\n  }\n}",
+    "choices": [
+      "Sensor",
+      "Temp",
+      "Object",
+      "Device",
+      "void"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『Sensor』と『Device』。Temp と Humid はどちらも Device を継承し、Device は Sensor を実装しているので、どちらのオブジェクトも Sensor 型・Device 型として return できる。また、戻り値を Sensor s に代入でき、s.read() も呼べる。\n\n・『Temp』：return new Humid() の Humid は Temp ではないので、Temp 型として返せずコンパイルエラー。\n・『Object』：return はできるが、戻り値の型が Object になるため、Sensor s = pick(true) で Sensor 型の変数に代入できずコンパイルエラー。\n・『void』：戻り値なしのメソッドで値を return しているのでコンパイルエラー。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 5.2、8.4.5、14.17）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0267",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "multi",
+    "question": "抽象クラス型の配列を受け取る total メソッドがある次のコードの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "abstract class Ticket {\n  abstract int price();\n}\n\nclass Adult extends Ticket {\n  int price() {\n    return 1800;\n  }\n}\n\nclass Child extends Ticket {\n  int price() {\n    return 1000;\n  }\n}\n\npublic class Main {\n  static int total(Ticket[] tickets) {\n    int sum = 0;\n    for (Ticket t : tickets) {\n      sum += t.price();\n    }\n    return sum;\n  }\n\n  public static void main(String[] args) {\n    /* ここ */\n  }\n}",
+    "choices": [
+      "System.out.println(total(new Adult()));",
+      "Ticket[] list = { new Adult(), new Child() };\nSystem.out.println(total(list));",
+      "Ticket[] list = { new Adult(), new Ticket() };\nSystem.out.println(total(list));",
+      "Child[] list = { new Child(), new Adult() };\nSystem.out.println(total(list));",
+      "Ticket t = new Child();\nSystem.out.println(total(new Ticket[] { t, new Adult() }));"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『Ticket[] list = { new Adult(), new Child() }; / System.out.println(total(list));』と『Ticket t = new Child(); / System.out.println(total(new Ticket[] { t, new Adult() }));』。Ticket 型の配列には、Ticket を継承した Adult と Child のオブジェクトを混ぜて入れられる。Ticket 型の変数 t も、そのまま Ticket 型の配列の要素にできる。\n\n・『System.out.println(total(new Adult()));』：引数の型は Ticket の配列（Ticket[]）なので、配列ではない Adult のオブジェクトは渡せずコンパイルエラー。\n・『Ticket[] list = { new Adult(), new Ticket() }; / System.out.println(total(list));』：Ticket は抽象クラスなので new Ticket() はできずコンパイルエラー。\n・『Child[] list = { new Child(), new Adult() }; / System.out.println(total(list));』：Adult は Child ではないので、Child 型の配列には入れられずコンパイルエラー。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 5.3、10.6、15.9.1）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0268",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "multi",
+    "question": "子クラスで親クラスと同じ名前のフィールドを宣言している次のコードを実行したとき、表示される行を2つ選べ。",
+    "code": "class Light {\n  String color = \"white\";\n\n  String show() {\n    return \"Light:\" + color;\n  }\n}\n\nclass Lamp extends Light {\n  String color = \"orange\";\n}\n\nclass Led extends Light {\n  String color = \"blue\";\n\n  String show() {\n    return \"Led:\" + color;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Light[] list = { new Lamp(), new Led() };\n    for (Light l : list) {\n      System.out.println(l.show() + \" \" + l.color);\n    }\n  }\n}",
+    "choices": [
+      "Light:white white",
+      "Light:orange orange",
+      "Led:blue white",
+      "Led:blue blue",
+      "Light:orange white"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『Light:white white』と『Led:blue white』。フィールドはオーバーライドされず、変数の型で決まる。l の型は Light なので、l.color はどちらのオブジェクトでも Light の \"white\"。メソッドは実際のオブジェクトのものが実行される。Lamp は show() をオーバーライドしていないので Light の show() が実行され、その中の color は Light の \"white\"。Led は自分の show() が実行され、その中の color は Led の \"blue\"。\n\n・『Light:orange orange』：Lamp の color は、Light の show() の中からも、Light 型の変数 l からも使われない。\n・『Led:blue blue』：l.color は変数の型 Light のフィールドなので \"white\" になる。\n・『Light:orange white』：Light の show() の中の color は Light のフィールドを指すので \"orange\" にはならない。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 8.3、15.11.1、15.12.4.4）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0269",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "multi",
+    "question": "メソッドの引数・戻り値・配列の型に親クラスやインタフェースを使ってポリモフィズムのコードを書くときの説明として、正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "親クラス型の変数からフィールドを使うときは、変数の型ではなく、実際のオブジェクトのクラスのフィールドが使われる",
+      "メソッドの引数の型をインタフェースにすると、そのインタフェースを実装したどのクラスのオブジェクトも渡せる",
+      "戻り値の型を親クラスにしたメソッドでは、子クラスのオブジェクトを return できない",
+      "インタフェース型の配列には、そのインタフェースを実装した別々のクラスのオブジェクトを混ぜて入れられる",
+      "同じ名前と引数のメソッドを持っていれば、インタフェースを実装していないクラスのオブジェクトも、そのインタフェース型の引数に渡せる"
+    ],
+    "answer": [1, 3],
+    "explanation": "正解は『メソッドの引数の型をインタフェースにすると、そのインタフェースを実装したどのクラスのオブジェクトも渡せる』と『インタフェース型の配列には、そのインタフェースを実装した別々のクラスのオブジェクトを混ぜて入れられる』。インタフェースを実装したクラスのオブジェクトは、そのインタフェース型として扱えるので、引数にも配列の要素にもできる。\n\n・『親クラス型の変数からフィールドを使うときは、変数の型ではなく、実際のオブジェクトのクラスのフィールドが使われる』：フィールドはオーバーライドされず、変数の型のフィールドが使われる。\n・『戻り値の型を親クラスにしたメソッドでは、子クラスのオブジェクトを return できない』：子クラスのオブジェクトは親クラス型として扱えるので return できる。\n・『同じ名前と引数のメソッドを持っていれば、インタフェースを実装していないクラスのオブジェクトも、そのインタフェース型の引数に渡せる』：implements していないクラスはそのインタフェース型として扱えず、コンパイルエラーになる。\n\n（根拠：Java言語仕様 5.2、5.3、10.6、14.17、15.11.1）",
+    "verified": true
+  },
+  {
+    "id": "q0270",
+    "category": "継承とポリモフィズム",
+    "topic": "ポリモフィズムを使用するコードの作成",
+    "type": "multi",
+    "question": "インタフェース型の配列の合計を求める次のコードの「/* ここ */」に入れたとき、実行すると 11 と表示されるものを2つ選べ。",
+    "code": "interface Unit {\n  int power();\n}\n\nclass Soldier implements Unit {\n  public int power() {\n    return 3;\n  }\n}\n\nclass Knight implements Unit {\n  public int power() {\n    return 5;\n  }\n}\n\npublic class Main {\n  static int sum(Unit[] units) {\n    int total = 0;\n    for (Unit u : units) {\n      total += u.power();\n    }\n    return total;\n  }\n\n  public static void main(String[] args) {\n    /* ここ */\n    System.out.println(sum(units));\n  }\n}",
+    "choices": [
+      "Unit[] units = { new Knight(), new Knight() };",
+      "Unit[] units = { new Unit(), new Knight(), new Soldier() };",
+      "Unit[] units = { new Soldier(), new Knight(), new Soldier() };",
+      "Soldier[] units = { new Soldier(), new Knight(), new Soldier() };",
+      "Unit[] units = new Unit[3];\nunits[0] = new Knight();\nunits[1] = new Soldier();\nunits[2] = new Soldier();"
+    ],
+    "answer": [2, 4],
+    "explanation": "正解は『Unit[] units = { new Soldier(), new Knight(), new Soldier() };』と『Unit[] units = new Unit[3]; / units[0] = new Knight(); / units[1] = new Soldier(); / units[2] = new Soldier();』。どちらも Soldier（3）が2つと Knight（5）が1つで、3 + 5 + 3 = 11。sum の中の u.power() は、配列に入っている実際のオブジェクトのメソッドが実行される。\n\n・『Unit[] units = { new Knight(), new Knight() };』：コンパイル・実行はできるが、5 + 5 = 10 と表示される。\n・『Unit[] units = { new Unit(), new Knight(), new Soldier() };』：Unit はインタフェースなので new Unit() はできずコンパイルエラー。\n・『Soldier[] units = { new Soldier(), new Knight(), new Soldier() };』：Knight は Soldier ではないので、Soldier 型の配列には入れられずコンパイルエラー。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 9.1.1.1、10.6、15.9.1、15.12.4.4）",
+    "args": [],
+    "verified": true
   }
 ]
