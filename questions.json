@@ -3590,5 +3590,162 @@
     "answer": [1, 3],
     "explanation": "正解は『サブクラスでは、スーパークラスにないフィールドやメソッドを新しく追加できる』と『スーパークラスの型の変数に、サブクラスのオブジェクトを代入できる』。サブクラスは親から受け継いだものに加えて、自分だけのメンバを追加できる。また、サブクラスのオブジェクトは親クラスの一種として扱えるので、Parent p = new Child(); のように親の型の変数に代入できる。\n\n・『サブクラスのオブジェクトからは、スーパークラスで定義された private でないメソッドを呼び出せない』：private でないメソッドはサブクラスに受け継がれるので、サブクラスのオブジェクトから呼び出せる。\n・『extends を書かずに定義したクラスには、スーパークラスがない』：extends を書かないクラスは、自動で Object クラスのサブクラスになる。\n・『スーパークラスから受け継いだメソッドと同じ名前・同じ引数のメソッドを、サブクラスで定義することはできない』：同じ名前・同じ引数のメソッドを定義し直すこと（オーバーライド）ができる。\n\n（根拠：Java言語仕様 5.1.5、5.2、8.1.4、8.2、8.4.8.1）",
     "verified": true
+  },
+  {
+    "id": "q0241",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "single",
+    "question": "子クラスで親クラスの public メソッドを定義し直している次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Device {\n  public void start() {\n    System.out.println(\"Device\");\n  }\n}\n\nclass Phone extends Device {\n  void start() {\n    System.out.println(\"Phone\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Device d = new Phone();\n    d.start();\n  }\n}",
+    "choices": ["コンパイルエラー", "Device", "Phone", "実行時に例外が発生する"],
+    "answer": [0],
+    "explanation": "正解は『コンパイルエラー』。オーバーライドするメソッドのアクセス修飾子は、親クラスのメソッドと同じか、より広くしなければならない。親の start() は public なのに、Phone の start() は修飾子なし（パッケージ内だけ）で狭くなっているため、コンパイルエラーになる。\n\n・『Device』：Phone の start() がコンパイルできないので、実行まで進まない。\n・『Phone』：Phone の start() を public void start() と書けば、この結果になる。\n・『実行時に例外が発生する』：アクセス修飾子の間違いは、コンパイルの時点で見つかる。\n\n（根拠：Java言語仕様 8.4.8.3。javacで実際にコンパイルして確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0242",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "single",
+    "question": "子クラスで、親クラスの add メソッドと引数の型だけが違う add メソッドを定義している。次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Score {\n  void add(int n) {\n    System.out.println(\"Score:\" + n);\n  }\n}\n\nclass BonusScore extends Score {\n  void add(long n) {\n    System.out.println(\"Bonus:\" + n);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Score s = new BonusScore();\n    s.add(5);\n    BonusScore b = new BonusScore();\n    b.add(5);\n  }\n}",
+    "choices": ["Bonus:5\nBonus:5", "Score:5\nScore:5", "Score:5\nBonus:5", "コンパイルエラー"],
+    "answer": [1],
+    "explanation": "正解は『Score:5\nScore:5』。BonusScore の add(long n) は引数の型が親の add(int n) と違うので、オーバーライドではなくオーバーロード（同じ名前で引数が違う別のメソッド）になる。s.add(5) は Score 型の変数から呼ぶので add(int) しか候補がなく、Score:5 と表示される。b.add(5) では、受け継いだ add(int) と add(long) の両方が候補になるが、5 は int なので add(int) がぴったり合い、こちらも Score:5 と表示される。\n\n・『Bonus:5\nBonus:5』：add(long) は add(int) をオーバーライドしていないので、置き換わらない。\n・『Score:5\nBonus:5』：b.add(5) でも、int の引数にぴったり合う add(int) が選ばれる。\n・『コンパイルエラー』：引数の型が違うメソッドは別のメソッドとして定義できるので、コンパイルできる。\n\n（根拠：Java言語仕様 8.4.8.1、8.4.9、15.12.2。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0243",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "single",
+    "question": "親クラスと子クラスに、同じ名前の static メソッドと、同じ名前のインスタンスメソッドがある。次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Animal {\n  static String kind() {\n    return \"A\";\n  }\n\n  String voice() {\n    return \"a\";\n  }\n}\n\nclass Bird extends Animal {\n  static String kind() {\n    return \"B\";\n  }\n\n  String voice() {\n    return \"b\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Animal x = new Bird();\n    System.out.println(x.kind() + x.voice());\n  }\n}",
+    "choices": ["Bb", "Aa", "Ab", "コンパイルエラー"],
+    "answer": [2],
+    "explanation": "正解は『Ab』。static メソッドはオーバーライドされず、変数の型（ここでは Animal）で呼ばれるメソッドが決まるので、x.kind() は Animal の kind() が呼ばれて A になる。一方、voice() はインスタンスメソッドで Bird がオーバーライドしているので、実際のオブジェクト（Bird）の voice() が呼ばれて b になる。\n\n・『Bb』：static メソッドは、実際のオブジェクトの型では選ばれない。\n・『Aa』：voice() はオーバーライドされているので、Bird の voice() が呼ばれる。\n・『コンパイルエラー』：子クラスで同じ名前・同じ引数の static メソッドを定義すること（親の static メソッドを隠す）はできる。\n\n（根拠：Java言語仕様 8.4.8.1、8.4.8.2、15.12.4.1。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0244",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "single",
+    "question": "オーバーライドしたメソッドの中で super を使って親クラスのメソッドを呼んでいる。次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Label {\n  String text() {\n    return \"[L]\";\n  }\n}\n\nclass BoldLabel extends Label {\n  String text() {\n    return super.text() + \"[B]\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Label lb = new BoldLabel();\n    System.out.println(lb.text());\n  }\n}",
+    "choices": ["[L]", "[B]", "[B][L]", "[L][B]"],
+    "answer": [3],
+    "explanation": "正解は『[L][B]』。lb の中身は BoldLabel なので、オーバーライドした BoldLabel の text() が呼ばれる。その中の super.text() は親クラス Label の text() を呼ぶので \"[L]\" が返り、うしろに \"[B]\" がつながって [L][B] になる。\n\n・『[L]』：変数の型は Label でも、実際のオブジェクトの BoldLabel の text() が呼ばれる。\n・『[B]』：super.text() で親の text() の結果 \"[L]\" も使われる。\n・『[B][L]』：super.text() の結果が先で、そのうしろに \"[B]\" がつながる。\n\n（根拠：Java言語仕様 8.4.8.1、15.12.4.4。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0245",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "single",
+    "question": "親クラスの private メソッドと同じ名前・同じ引数のメソッドを、子クラスで定義している。次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Machine {\n  private void check() {\n    System.out.print(\"M\");\n  }\n\n  void start() {\n    check();\n    System.out.println(\"-start\");\n  }\n}\n\nclass Car extends Machine {\n  void check() {\n    System.out.print(\"C\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Machine m = new Car();\n    m.start();\n  }\n}",
+    "choices": ["M-start", "C-start", "MC-start", "コンパイルエラー"],
+    "answer": [0],
+    "explanation": "正解は『M-start』。private メソッドは子クラスに受け継がれないので、オーバーライドされない。Car の check() は、親とは関係のない別のメソッドになる。Machine の start() の中の check() は Machine 自身の private な check() を呼ぶので、M-start と表示される。\n\n・『C-start』：Car の check() は Machine の check() をオーバーライドしていないので、呼ばれない。\n・『MC-start』：check() は1回しか呼ばれていない。\n・『コンパイルエラー』：private メソッドは受け継がれないので、子クラスで同じ名前のメソッドを定義してもエラーにならない。\n\n（根拠：Java言語仕様 8.2、8.4.8、8.4.8.1。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0246",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "single",
+    "question": "オーバーライド（子クラスで、親クラスから受け継いだメソッドを定義し直すこと）の説明として正しいものはどれか。",
+    "code": "",
+    "choices": [
+      "親クラスのメソッドと同じ名前で、引数の型や数を変えたメソッドを子クラスに定義すると、オーバーライドになる",
+      "親クラスのメソッドと同じ名前・同じ引数のメソッドを子クラスに定義すると、オーバーライドになる",
+      "オーバーライドするメソッドには、親クラスのメソッドより狭いアクセス修飾子を付けなければならない",
+      "親クラスの final メソッドも、子クラスで同じ名前・同じ引数のメソッドを定義すればオーバーライドできる"
+    ],
+    "answer": [1],
+    "explanation": "正解は『親クラスのメソッドと同じ名前・同じ引数のメソッドを子クラスに定義すると、オーバーライドになる』。名前と引数（型・数・並び）が同じインスタンスメソッドを子クラスに定義すると、親のメソッドをオーバーライドする。\n\n・『親クラスのメソッドと同じ名前で、引数の型や数を変えたメソッドを子クラスに定義すると、オーバーライドになる』：引数が違うと別のメソッドになり、オーバーロードになる。\n・『オーバーライドするメソッドには、親クラスのメソッドより狭いアクセス修飾子を付けなければならない』：逆で、親と同じか、より広いアクセス修飾子にしなければならない。\n・『親クラスの final メソッドも、子クラスで同じ名前・同じ引数のメソッドを定義すればオーバーライドできる』：final メソッドはオーバーライドできず、コンパイルエラーになる。\n\n（根拠：Java言語仕様 8.4.3.3、8.4.8.1、8.4.8.3、8.4.9）",
+    "verified": true
+  },
+  {
+    "id": "q0247",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "multi",
+    "question": "Fee クラスを継承した LateFee クラスの「/* ここ */」に、次のメソッドを1つ入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "class Fee {\n  public int calc(int days) {\n    return days * 10;\n  }\n}\n\nclass LateFee extends Fee {\n  /* ここ */\n}",
+    "choices": [
+      "public int calc(int days) { return days * 20; }",
+      "int calc(int days) { return days * 20; }",
+      "public int calc(long days) { return 0; }",
+      "public long calc(int days) { return days * 20; }",
+      "private int calc(int days) { return days * 20; }"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『public int calc(int days) { return days * 20; }』と『public int calc(long days) { return 0; }』。1つ目は名前・引数・戻り値の型・アクセス修飾子が親と同じなので、正しいオーバーライドになる。2つ目は引数の型が long で親と違うので、オーバーライドではなく別のメソッド（オーバーロード）として追加され、コンパイルできる。\n\n・『int calc(int days) { return days * 20; }』：親の public より狭いアクセス修飾子（修飾子なし）でオーバーライドしようとしているので、コンパイルエラー。\n・『public long calc(int days) { return days * 20; }』：名前と引数が同じなのに戻り値の型が違う（int → long）ので、コンパイルエラー。\n・『private int calc(int days) { return days * 20; }』：public より狭い private でオーバーライドしようとしているので、コンパイルエラー。\n\n（根拠：Java言語仕様 8.4.8.3、8.4.9。javacで5つの選択肢をそれぞれ入れてコンパイルして確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0248",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "multi",
+    "question": "final・static・private のメソッドを持つ Base クラスを継承した Sub クラスの「/* ここ */」に、次のメソッドを1つ入れたとき、コンパイルエラーになるものを2つ選べ。",
+    "code": "class Base {\n  final void a() { }\n\n  static void b() { }\n\n  private void c() { }\n\n  void d() { }\n}\n\nclass Sub extends Base {\n  /* ここ */\n}",
+    "choices": [
+      "private void c() { }",
+      "void a() { }",
+      "void b() { }",
+      "static void b() { }",
+      "public void d() { }"
+    ],
+    "answer": [1, 2],
+    "explanation": "正解は『void a() { }』と『void b() { }』。a() は final が付いたメソッドなので、子クラスでオーバーライドできずコンパイルエラーになる。b() は static メソッドなので、static の付いていないインスタンスメソッドで定義し直すことはできず、コンパイルエラーになる。\n\n・『private void c() { }』：親の c() は private で受け継がれないので、子クラスの c() は関係のない新しいメソッドになり、コンパイルできる。\n・『static void b() { }』：親の static メソッドと同じ名前・同じ引数の static メソッドは定義できる（オーバーライドではなく、親のメソッドを隠す）。\n・『public void d() { }』：修飾子なしから public へ、アクセスを広げるのはよいので、オーバーライドできる。\n\n（根拠：Java言語仕様 8.4.3.3、8.4.8.1、8.4.8.2、8.4.8.3。javacで5つの選択肢をそれぞれ入れてコンパイルして確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0249",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "multi",
+    "question": "親クラスの show メソッドの中から static メソッドとインスタンスメソッドを呼んでいる次のコードを実行したときの説明として、正しいものを2つ選べ。",
+    "code": "class Shop {\n  static String type() {\n    return \"S\";\n  }\n\n  String name() {\n    return \"Shop\";\n  }\n\n  void show() {\n    System.out.println(type() + \":\" + name());\n  }\n}\n\nclass Cafe extends Shop {\n  static String type() {\n    return \"C\";\n  }\n\n  String name() {\n    return \"Cafe\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Shop s = new Cafe();\n    s.show();\n    Cafe c = new Cafe();\n    c.show();\n    System.out.println(Cafe.type());\n  }\n}",
+    "choices": [
+      "1行目に S:Cafe と表示される",
+      "1行目に C:Cafe と表示される",
+      "2行目に C:Cafe と表示される",
+      "3行目に C と表示される",
+      "Cafe の type() に static が付いているため、コンパイルエラーになる"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『1行目に S:Cafe と表示される』と『3行目に C と表示される』。show() は Shop クラスに書かれているので、その中の type() は Shop の static メソッド type() に決まり、S になる。name() はインスタンスメソッドで Cafe がオーバーライドしているので、実際のオブジェクト（Cafe）の name() が呼ばれて Cafe になる。3行目の Cafe.type() は Cafe クラスの type() を呼ぶので C になる。\n\n・『1行目に C:Cafe と表示される』：static メソッドはオーバーライドされないので、Shop の中の type() は Shop の type() のまま。\n・『2行目に C:Cafe と表示される』：変数の型が Cafe でも、呼ばれる show() は Shop に書かれたものなので、2行目も S:Cafe になる。\n・『Cafe の type() に static が付いているため、コンパイルエラーになる』：親の static メソッドと同じ名前・同じ引数の static メソッドは、子クラスで定義できる。\n\n（根拠：Java言語仕様 8.4.8.1、8.4.8.2、15.12.4.1。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0250",
+    "category": "継承とポリモフィズム",
+    "topic": "メソッドのオーバーライド",
+    "type": "multi",
+    "question": "子クラスで親クラスのメソッドをオーバーライドするときのルールとして、正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "オーバーライドしたメソッドの中から、親クラスの元のメソッドを呼び出す方法はない",
+      "オーバーライドするメソッドのアクセス修飾子は、親クラスのメソッドと同じか、より広いものにする",
+      "親クラスの private メソッドと同じ名前・同じ引数のメソッドを子クラスに定義すると、そのメソッドをオーバーライドできる",
+      "名前と引数が親クラスのメソッドと同じなら、戻り値の型は int から String などに自由に変えてよい",
+      "super.メソッド名() と書くと、オーバーライドする前の親クラスのメソッドを呼び出せる"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『オーバーライドするメソッドのアクセス修飾子は、親クラスのメソッドと同じか、より広いものにする』と『super.メソッド名() と書くと、オーバーライドする前の親クラスのメソッドを呼び出せる』。親より狭いアクセス修飾子にするとコンパイルエラーになる。また、子クラスの中で super.メソッド名() と書くと、子クラスでオーバーライドしていても親クラスのメソッドが呼ばれる。\n\n・『オーバーライドしたメソッドの中から、親クラスの元のメソッドを呼び出す方法はない』：super.メソッド名() で呼び出せる。\n・『親クラスの private メソッドと同じ名前・同じ引数のメソッドを子クラスに定義すると、そのメソッドをオーバーライドできる』：private メソッドは子クラスに受け継がれないので、オーバーライドされない（別のメソッドになる）。\n・『名前と引数が親クラスのメソッドと同じなら、戻り値の型は int から String などに自由に変えてよい』：名前と引数が同じで戻り値の型が合わないと、コンパイルエラーになる。\n\n（根拠：Java言語仕様 8.2、8.4.8.1、8.4.8.3、15.12.4.4）",
+    "verified": true
   }
 ]
