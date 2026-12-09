@@ -229,6 +229,7 @@ header {
 .correct-answer {
   font-size: 14px;
   margin-top: 2px;
+  white-space: pre-line; /* 選択肢の中の改行を、「正解：」の行でもそのまま改行する */
 }
 
 .explanation {
