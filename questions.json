@@ -3613,7 +3613,7 @@
     "code": "class Score {\n  void add(int n) {\n    System.out.println(\"Score:\" + n);\n  }\n}\n\nclass BonusScore extends Score {\n  void add(long n) {\n    System.out.println(\"Bonus:\" + n);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Score s = new BonusScore();\n    s.add(5);\n    BonusScore b = new BonusScore();\n    b.add(5);\n  }\n}",
     "choices": ["Bonus:5\nBonus:5", "Score:5\nScore:5", "Score:5\nBonus:5", "コンパイルエラー"],
     "answer": [1],
-    "explanation": "正解は『Score:5\nScore:5』。BonusScore の add(long n) は引数の型が親の add(int n) と違うので、オーバーライドではなくオーバーロード（同じ名前で引数が違う別のメソッド）になる。s.add(5) は Score 型の変数から呼ぶので add(int) しか候補がなく、Score:5 と表示される。b.add(5) では、受け継いだ add(int) と add(long) の両方が候補になるが、5 は int なので add(int) がぴったり合い、こちらも Score:5 と表示される。\n\n・『Bonus:5\nBonus:5』：add(long) は add(int) をオーバーライドしていないので、置き換わらない。\n・『Score:5\nBonus:5』：b.add(5) でも、int の引数にぴったり合う add(int) が選ばれる。\n・『コンパイルエラー』：引数の型が違うメソッドは別のメソッドとして定義できるので、コンパイルできる。\n\n（根拠：Java言語仕様 8.4.8.1、8.4.9、15.12.2。javacで実際にコンパイル・実行して確認。）",
+    "explanation": "正解は『Score:5 / Score:5』。BonusScore の add(long n) は引数の型が親の add(int n) と違うので、オーバーライドではなくオーバーロード（同じ名前で引数が違う別のメソッド）になる。s.add(5) は Score 型の変数から呼ぶので add(int) しか候補がなく、Score:5 と表示される。b.add(5) では、受け継いだ add(int) と add(long) の両方が候補になるが、5 は int なので add(int) がぴったり合い、こちらも Score:5 と表示される。\n\n・『Bonus:5 / Bonus:5』：add(long) は add(int) をオーバーライドしていないので、置き換わらない。\n・『Score:5 / Bonus:5』：b.add(5) でも、int の引数にぴったり合う add(int) が選ばれる。\n・『コンパイルエラー』：引数の型が違うメソッドは別のメソッドとして定義できるので、コンパイルできる。\n\n（根拠：Java言語仕様 8.4.8.1、8.4.9、15.12.2。javacで実際にコンパイル・実行して確認。）",
     "args": [],
     "verified": true
   },
