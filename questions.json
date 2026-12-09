@@ -2283,5 +2283,179 @@
     "answer": [1, 2],
     "explanation": "正解は『インタフェースで { } を書かずに宣言したメソッドは、abstract を書かなくても抽象メソッドになる』と『インタフェースで宣言したフィールドは、何も付けなくても public static final の定数になる』。インタフェースのメソッドには public abstract が、フィールドには public static final が、書かなくても自動で付く。\n\n・『インタフェースで宣言したフィールドは、何も付けなければ、インスタンスごとに別の値を持てる変数になる』：インタフェースのフィールドは static final の定数になるので、インスタンスごとの値は持てず、値も変えられない。\n・『インタフェースのメソッドは、public を書かなければ同じパッケージの中だけで使えるメソッドになる』：インタフェースのメソッドは、public を書かなくても public になる。\n・『インタフェースのメソッドを実装するクラスでは、そのメソッドに public を付けなくてもよい』：public より狭い公開範囲にはできないので、public を付けないとコンパイルエラーになる。\n\n（根拠：Java言語仕様 8.4.8.3、9.3、9.4）",
     "verified": true
+  },
+  {
+    "id": "q0161",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "single",
+    "question": "private のフィールドを持つ次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Account {\n  private int balance = 100;\n\n  int getBalance() {\n    return balance;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Account a = new Account();\n    a.balance = 500;\n    System.out.println(a.getBalance());\n  }\n}",
+    "choices": [
+      "100",
+      "コンパイルエラー",
+      "500",
+      "実行時に例外がスローされる"
+    ],
+    "answer": [1],
+    "explanation": "正解は『コンパイルエラー』。balance は private なので、Account クラスの外にある Main クラスから a.balance と直接書くと、その行でコンパイルエラーになる。カプセル化されたフィールドは、ほかのクラスからはメソッドを通してしか使えない。\n\n・『100』：getBalance() の結果が表示されるのは、コンパイルできた場合の話。a.balance = 500; の行でコンパイルが止まる。\n・『500』：private のフィールドは外から書き換えられないので、そもそもコンパイルできない。\n・『実行時に例外がスローされる』：private へのアクセスは実行する前、コンパイルの時点でエラーになる。\n\n（根拠：Java言語仕様 6.6.1。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0162",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "single",
+    "question": "setter で値をチェックしている次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Score {\n  private int point;\n\n  void setPoint(int p) {\n    if (p >= 0 && p <= 100) {\n      point = p;\n    }\n  }\n\n  int getPoint() {\n    return point;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Score s = new Score();\n    s.setPoint(80);\n    s.setPoint(-5);\n    s.setPoint(120);\n    System.out.println(s.getPoint());\n  }\n}",
+    "choices": [
+      "-5",
+      "120",
+      "80",
+      "0"
+    ],
+    "answer": [2],
+    "explanation": "正解は『80』。setPoint は 0〜100 の値のときだけ point に代入する。80 は代入されるが、-5 と 120 は範囲の外なので無視され、point は 80 のまま残る。\n\n・『-5』：-5 は 0 未満なので、if の条件に合わず代入されない。\n・『120』：120 は 100 より大きいので、代入されない。\n・『0』：最初の setPoint(80) で 80 が代入されている。0 のままになるのは、1回も代入されなかったとき。\n\n（根拠：Java言語仕様 14.9。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0163",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "single",
+    "question": "摂氏の温度を private で持つ次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Temperature {\n  private double celsius;\n\n  void setCelsius(double c) {\n    celsius = c;\n  }\n\n  double getFahrenheit() {\n    return celsius * 9 / 5 + 32;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Temperature t = new Temperature();\n    t.setCelsius(25);\n    System.out.println(t.getFahrenheit());\n  }\n}",
+    "choices": [
+      "25.0",
+      "77",
+      "コンパイルエラー",
+      "77.0"
+    ],
+    "answer": [3],
+    "explanation": "正解は『77.0』。中では摂氏（celsius）で値を持ち、getFahrenheit() で華氏に計算して返している。25.0 * 9 / 5 + 32 = 77.0 で、double なので小数点付きで表示される。使う側は、中でどんな形で値を持っているかを知らなくてよい（データ隠蔽）。\n\n・『25.0』：表示しているのは celsius そのものではなく、getFahrenheit() で計算した値。\n・『77』：celsius が double なので計算結果も double になり、「77.0」と表示される。\n・『コンパイルエラー』：setCelsius(25) の int の 25 は double の引数に自動で変換されるので、エラーにならない。\n\n（根拠：Java言語仕様 5.3、15.17。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0164",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "single",
+    "question": "所持金をメソッドでしか変えられないようにした次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Wallet {\n  private int money = 1000;\n\n  boolean pay(int price) {\n    if (price > money) {\n      return false;\n    }\n    money -= price;\n    return true;\n  }\n\n  int getMoney() {\n    return money;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Wallet w = new Wallet();\n    w.pay(300);\n    boolean ok = w.pay(800);\n    System.out.println(ok + \" \" + w.getMoney());\n  }\n}",
+    "choices": [
+      "false 700",
+      "true -100",
+      "true 700",
+      "false 1000"
+    ],
+    "answer": [0],
+    "explanation": "正解は『false 700』。1回目の pay(300) で money は 700 になる。2回目の pay(800) は 800 > 700 なので、money を減らさずに false を返す。money を変えられるのは pay メソッドだけなので、所持金がマイナスになることはない。\n\n・『true -100』：残りより高い金額は if で止められ、money は減らない。\n・『true 700』：pay(800) は return false; で終わるので、ok は false。\n・『false 1000』：1回目の pay(300) は成功しているので、money は 700 に減っている。\n\n（根拠：Java言語仕様 14.17、15.26.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0165",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "single",
+    "question": "オブジェクト指向の「カプセル化（データ隠蔽）」の説明として正しいものはどれか。",
+    "code": "",
+    "choices": [
+      "すべてのフィールドとメソッドを private にして、ほかのクラスから一切使えないようにすること",
+      "オブジェクトの中のデータを外から直接触れないように隠し、データの読み書きはそのオブジェクトのメソッドを通して行わせること",
+      "フィールドを public にして、どのクラスからでも自由に値を読み書きできるようにすること",
+      "1つのクラスにプログラムのすべての処理をまとめて、ほかのクラスを作らないようにすること"
+    ],
+    "answer": [1],
+    "explanation": "正解は『オブジェクトの中のデータを外から直接触れないように隠し、データの読み書きはそのオブジェクトのメソッドを通して行わせること』。Javaでは、フィールドを private にして、値の取得や変更のためのメソッド（getter / setter など）を用意する形でよく実現する。\n\n・『すべてのフィールドとメソッドを private にして、ほかのクラスから一切使えないようにすること』：隠すのはデータ（中の状態）で、外から使ってもらうメソッドは公開する。すべて隠すとクラスを使えない。\n・『フィールドを public にして、どのクラスからでも自由に値を読み書きできるようにすること』：カプセル化とは逆で、データを外にさらしている。\n・『1つのクラスにプログラムのすべての処理をまとめて、ほかのクラスを作らないようにすること』：カプセル化は、データとそれを扱うメソッドをオブジェクトごとにまとめて隠す考え方で、クラスを1つにすることではない。\n\n（根拠：The Java Tutorials「What Is an Object?」）",
+    "verified": true
+  },
+  {
+    "id": "q0166",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "single",
+    "question": "フィールドを private にしたクラスで、setter の中で受け取った値をチェックする理由として最も適切なものはどれか。",
+    "code": "",
+    "choices": [
+      "setter の中で値をチェックしないと、コンパイルエラーになるため",
+      "値をチェックすると、プログラムの実行が速くなるため",
+      "フィールドに不正な値が入らないようにして、オブジェクトの状態を正しく保つため",
+      "値をチェックすれば、フィールドを private にしなくても、ほかのクラスから直接代入されなくなるため"
+    ],
+    "answer": [2],
+    "explanation": "正解は『フィールドに不正な値が入らないようにして、オブジェクトの状態を正しく保つため』。フィールドを private にして値の変更を setter だけに限れば、setter の中のチェックで、範囲外の値などを受け付けないようにできる。\n\n・『setter の中で値をチェックしないと、コンパイルエラーになるため』：チェックを書かなくてもコンパイルはできる。チェックは文法のためではなく、正しい値を保つために書く。\n・『値をチェックすると、プログラムの実行が速くなるため』：チェックは処理が増えるだけで、速くするためのものではない。\n・『値をチェックすれば、フィールドを private にしなくても、ほかのクラスから直接代入されなくなるため』：private でないフィールドは、setter があってもほかのクラスから直接代入できてしまう。チェックを素通りされないように、フィールドを private にする必要がある。\n\n（根拠：The Java Tutorials「What Is an Object?」、Java言語仕様 6.6.1）",
+    "verified": true
+  },
+  {
+    "id": "q0167",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "multi",
+    "question": "カプセル化された Item クラスを使う次のコードの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "class Item {\n  private int price;\n\n  int getPrice() {\n    return price;\n  }\n\n  void setPrice(int p) {\n    if (p > 0) {\n      price = p;\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Item item = new Item();\n    /* ここ */\n  }\n}",
+    "choices": [
+      "item.price = 500;",
+      "int p = item.price;",
+      "item.getPrice() = 500;",
+      "item.setPrice(500);",
+      "System.out.println(item.getPrice());"
+    ],
+    "answer": [3, 4],
+    "explanation": "正解は『item.setPrice(500);』と『System.out.println(item.getPrice());』。price は private なので、Main クラスからは setPrice で値を変え、getPrice で値を取り出す。\n\n・『item.price = 500;』：private のフィールドにほかのクラスから代入しようとしているので、コンパイルエラー。\n・『int p = item.price;』：代入だけでなく、値を読むだけでも private のフィールドには直接アクセスできず、コンパイルエラー。\n・『item.getPrice() = 500;』：メソッドの戻り値は変数ではないので、= で代入できず、コンパイルエラー。\n\n（根拠：Java言語仕様 6.6.1、15.26。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0168",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "multi",
+    "question": "private のフィールドを持つ Counter クラスを使った次のコードについて、正しい説明を2つ選べ。",
+    "code": "class Counter {\n  private int count;\n\n  void increment() {\n    count++;\n  }\n\n  int getCount() {\n    return count;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Counter c = new Counter();\n    c.increment();\n    c.increment();\n    System.out.println(c.getCount());\n  }\n}",
+    "choices": [
+      "実行すると 2 と表示される",
+      "count は初期化されていないので、コンパイルエラーになる",
+      "count は private なので、getCount メソッドの中で count を使うとコンパイルエラーになる",
+      "main メソッドに c.count = 10; と書き足すと、コンパイルエラーになる",
+      "実行すると 0 と表示される"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『実行すると 2 と表示される』と『main メソッドに c.count = 10; と書き足すと、コンパイルエラーになる』。count は 0 から始まり、increment() を2回呼ぶので 2 になる。count は private なので、Main クラスから直接代入するとコンパイルエラーになる。\n\n・『count は初期化されていないので、コンパイルエラーになる』：フィールドは代入しなくても自動で初期値（int なら 0）が入るので、エラーにならない。\n・『count は private なので、getCount メソッドの中で count を使うとコンパイルエラーになる』：private は「ほかのクラスから使えない」という意味で、同じ Counter クラスのメソッドの中では自由に使える。\n・『実行すると 0 と表示される』：increment() が2回呼ばれて count は増えている。\n\n（根拠：Java言語仕様 4.12.5、6.6.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0169",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "multi",
+    "question": "カプセル化（データ隠蔽）の利点や、private にしたフィールドの説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "private にしたフィールドは、同じクラスのメソッドからも値を変えられなくなる",
+      "値を変えるメソッドの中でチェックをすれば、フィールドに不正な値が入るのを防げる",
+      "getter と setter を作れば、フィールドを private にしなくても、ほかのクラスから直接アクセスできなくなる",
+      "フィールドを private にすると、final を付けたときと同じように、値を変えられない定数になる",
+      "クラスの中のデータの持ち方を変えても、メソッドの使い方が同じなら、そのクラスを使う側のコードを直さずに済む"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『値を変えるメソッドの中でチェックをすれば、フィールドに不正な値が入るのを防げる』と『クラスの中のデータの持ち方を変えても、メソッドの使い方が同じなら、そのクラスを使う側のコードを直さずに済む』。データを隠してメソッド経由でしか触らせないので、値をチェックできるうえ、中の作りを変えても使う側に影響しにくい。\n\n・『private にしたフィールドは、同じクラスのメソッドからも値を変えられなくなる』：private はほかのクラスからのアクセスを禁止するだけで、同じクラスのメソッドからは読み書きできる。\n・『getter と setter を作れば、フィールドを private にしなくても、ほかのクラスから直接アクセスできなくなる』：getter / setter を作っても、private でないフィールドはほかのクラスから直接アクセスできる。\n・『フィールドを private にすると、final を付けたときと同じように、値を変えられない定数になる』：private は使える範囲を決めるもので、値を変えられなくするのは final。\n\n（根拠：The Java Tutorials「What Is an Object?」「Controlling Access to Members of a Class」、Java言語仕様 6.6.1、8.3.1.2）",
+    "verified": true
+  },
+  {
+    "id": "q0170",
+    "category": "オブジェクト指向の概念",
+    "topic": "データ隠蔽とカプセル化",
+    "type": "multi",
+    "question": "次の Person クラスの「/* ここ */」に setAge メソッドを入れて、age に負の値が入らないようにしたい。setAge(20) のあとに setAge(-3) を呼ぶと getAge() が 20 を返すように正しく働くものを2つ選べ。",
+    "code": "class Person {\n  private int age;\n\n  /* ここ */\n\n  int getAge() {\n    return age;\n  }\n}",
+    "choices": [
+      "void setAge(int age) { if (age >= 0) { age = age; } }",
+      "void setAge(int a) { age = a; if (a < 0) { return; } }",
+      "void setAge(int age) { if (age >= 0) { this.age = age; } }",
+      "void setAge(int a) { if (a < 0) { return; } age = a; }",
+      "void setAge(int a) { if (a >= 0) { return; } age = a; }"
+    ],
+    "answer": [2, 3],
+    "explanation": "正解は『void setAge(int age) { if (age >= 0) { this.age = age; } }』と『void setAge(int a) { if (a < 0) { return; } age = a; }』。どちらも、負の値のときはフィールドに代入せず、0 以上のときだけ代入する。\n\n・『void setAge(int age) { if (age >= 0) { age = age; } }』：引数の名前もフィールドと同じ age なので、age = age; は引数に引数を入れているだけ。フィールドは変わらず、getAge() は 0 を返す。フィールドを指すには this.age と書く。\n・『void setAge(int a) { age = a; if (a < 0) { return; } }』：チェックの前に代入しているので、-3 も age に入ってしまう。\n・『void setAge(int a) { if (a >= 0) { return; } age = a; }』：条件が逆で、20 は代入されず、-3 だけが代入される。\n\n（根拠：Java言語仕様 6.4.1、15.8.3。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
   }
 ]
