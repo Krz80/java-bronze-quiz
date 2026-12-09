@@ -2108,5 +2108,180 @@
     "answer": [0, 1],
     "explanation": "正解は『for (int i = 0; i < 2; i++) { for (int i = 0; i < 2; i++) { } }』と『for (int i = 0; i < 2; i++) { for (int j = 0; j < 2; j++) { } System.out.print(j); }』。外側の for で宣言した i は内側のループの中でも有効なので、内側で同じ名前の i をもう一度宣言するとコンパイルエラーになる。また内側の for で宣言した j は内側の for の中でしか使えないので、その外で j を使うとコンパイルエラーになる。\n\n・『for (int i = 0; i < 2; i++) { for (int j = 0; j < 2; j++) { } } for (int j = 0; j < 2; j++) { }』：1つ目の j は、その for が終わると使えなくなるので、あとの for で同じ名前の j を宣言できる。\n・『a: for (int i = 0; i < 2; i++) { b: for (int j = 0; j < 2; j++) { continue a; } }』：continue a; は、自分を囲んでいる外側のループのラベル a を指しているのでコンパイルできる。使っていないラベル b があってもエラーにはならない。\n・『for (int i = 0; i < 2; i++) { int j = 0; while (j < 2) { j++; } }』：外側の for の中で宣言した j を、内側の while で使える。\n\n（根拠：Java言語仕様 6.3、6.4、14.16。各選択肢をjavacでコンパイルして確認。）",
     "verified": true
+  },
+  {
+    "id": "q0151",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "single",
+    "question": "抽象クラスを使った次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "abstract class Animal {\n  abstract void speak();\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Animal a = new Animal();\n    a.speak();\n  }\n}",
+    "choices": [
+      "コンパイルエラー",
+      "何も出力されない",
+      "実行時に例外が発生する",
+      "null"
+    ],
+    "answer": [0],
+    "explanation": "正解は『コンパイルエラー』。abstract を付けたクラス（抽象クラス）は、new でインスタンスを作れない。new Animal() と書いた行でコンパイルエラーになる。\n\n・『何も出力されない』：コンパイルの時点でエラーになるので、実行まで進まない。\n・『実行時に例外が発生する』：抽象クラスを new しようとする間違いは、実行する前にコンパイラが見つける。\n・『null』：コンパイルできないので、何も出力されない。\n\n（根拠：Java言語仕様 8.1.1.1、15.9.1。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0152",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "single",
+    "question": "抽象メソッドを持つ次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "abstract class Shape {\n  abstract double area() { return 0.0; }\n}\n\nclass Square extends Shape {\n  double area() { return 4.0; }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Shape s = new Square();\n    System.out.println(s.area());\n  }\n}",
+    "choices": [
+      "4.0",
+      "コンパイルエラー",
+      "0.0",
+      "実行時に例外が発生する"
+    ],
+    "answer": [1],
+    "explanation": "正解は『コンパイルエラー』。abstract を付けたメソッド（抽象メソッド）は処理の中身を持てないので、{ } を書かずに「abstract double area();」のようにセミコロンで終える。{ return 0.0; } を書いているのでコンパイルエラーになる。\n\n・『4.0』：Shape の area に { } がなければ、Square の area が呼ばれて 4.0 になる。このコードではその前にコンパイルエラーになる。\n・『0.0』：抽象メソッドに処理を書くことはできないので、0.0 を返す処理は使われない。\n・『実行時に例外が発生する』：抽象メソッドに { } を書く間違いは、実行する前にコンパイラが見つける。\n\n（根拠：Java言語仕様 8.4.3.1、8.4.7。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0153",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。なお、Printer クラスは main メソッドの中で使われていない。",
+    "code": "class Printer {\n  abstract void print();\n\n  void hello() {\n    System.out.println(\"Hello\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Start\");\n  }\n}",
+    "choices": [
+      "Start",
+      "Hello",
+      "コンパイルエラー",
+      "何も出力されない"
+    ],
+    "answer": [2],
+    "explanation": "正解は『コンパイルエラー』。抽象メソッドを1つでも持つクラスには、クラスにも abstract を付けなければならない。Printer クラスに abstract が付いていないので、Printer を使っていなくてもファイル全体がコンパイルエラーになる。\n\n・『Start』：Printer を abstract class Printer と書けば Start が出力される。このコードではコンパイルできないので実行されない。\n・『Hello』：hello メソッドは呼ばれていないうえに、コンパイルできないので実行されない。\n・『何も出力されない』：「コンパイルはできて何も出ない」のではなく、コンパイルの時点でエラーになる。\n\n（根拠：Java言語仕様 8.1.1.1。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0154",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "single",
+    "question": "抽象クラスと具象クラスを使った次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "abstract class Vehicle {\n  void start() {\n    System.out.print(\"S\");\n  }\n  abstract void move();\n}\n\nclass Car extends Vehicle {\n  void move() {\n    System.out.print(\"M\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Vehicle v = new Car();\n    v.start();\n    v.move();\n    System.out.println();\n  }\n}",
+    "choices": [
+      "コンパイルエラー",
+      "MS",
+      "実行時に例外が発生する",
+      "SM"
+    ],
+    "answer": [3],
+    "explanation": "正解は『SM』。抽象クラスは new できないが、抽象メソッドのほかに処理を書いた（具象）メソッドも持てる。また、抽象クラスの型の変数に、抽象メソッドを実装した具象クラス Car のインスタンスを入れることはできる。v.start() で S、v.move() で Car の move が呼ばれて M が出力される。\n\n・『コンパイルエラー』：new しているのは抽象クラスの Vehicle ではなく具象クラスの Car なので、コンパイルできる。\n・『MS』：start、move の順に呼んでいるので、S が先に出力される。\n・『実行時に例外が発生する』：Car は抽象メソッド move を実装しているので、問題なく実行できる。\n\n（根拠：Java言語仕様 8.1.1.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0155",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "single",
+    "question": "2つのインタフェースを実装した次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "interface Flyer {\n  void fly();\n}\n\ninterface Swimmer {\n  void swim();\n}\n\nclass Duck implements Flyer, Swimmer {\n  public void fly() {\n    System.out.print(\"F\");\n  }\n  public void swim() {\n    System.out.print(\"S\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Duck d = new Duck();\n    d.swim();\n    d.fly();\n    System.out.println();\n  }\n}",
+    "choices": [
+      "SF",
+      "FS",
+      "コンパイルエラー",
+      "実行時に例外が発生する"
+    ],
+    "answer": [0],
+    "explanation": "正解は『SF』。1つのクラスは、implements のあとにカンマで区切って、複数のインタフェースを実装できる。swim、fly の順に呼んでいるので SF と出力される。\n\n・『FS』：インタフェースを書いた順ではなく、メソッドを呼んだ順に出力される。\n・『コンパイルエラー』：extends で継承できるクラスは1つだけだが、implements で実装するインタフェースは複数でもよい。\n・『実行時に例外が発生する』：Duck は2つのインタフェースのメソッドをどちらも実装しているので、問題なく実行できる。\n\n（根拠：Java言語仕様 8.1.4、8.1.5。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0156",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "interface Greeter {\n  void greet();\n}\n\nclass Hello implements Greeter {\n  /* ここ */\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Greeter g = new Hello();\n    g.greet();\n  }\n}",
+    "choices": [
+      "public void greet() { System.out.println(\"Hi\"); }",
+      "void greet() { System.out.println(\"Hi\"); }",
+      "public void greet();",
+      "public void greet() { }",
+      "public abstract void greet() { }"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『public void greet() { System.out.println(\"Hi\"); }』と『public void greet() { }』。インタフェースのメソッドは、何も書かなくても public abstract が付いている。そのため実装するクラスでは、public を付けて { } のある（中身のある）メソッドとして書く。{ } の中が空でも実装したことになる。\n\n・『void greet() { System.out.println(\"Hi\"); }』：public を付けないと、インタフェースの public より狭い公開範囲になるのでコンパイルエラー。\n・『public void greet();』：abstract の付いていない Hello クラスでは、{ } のないメソッドは書けないのでコンパイルエラー。\n・『public abstract void greet() { }』：抽象メソッドに { } は書けない。また、abstract の付いていないクラスは抽象メソッドを持てないのでコンパイルエラー。\n\n（根拠：Java言語仕様 8.4.7、8.4.8.3、9.4。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0157",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "multi",
+    "question": "抽象クラスとインタフェースの説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "抽象クラスは new でインスタンスを作れる",
+      "抽象クラスは、抽象メソッドのほかに処理を書いた（具象）メソッドも持てる",
+      "クラスがインタフェースを使うときは、extends を書いて継承する",
+      "1つのクラスは、extends のあとにカンマで区切って複数の抽象クラスを継承できる",
+      "1つのクラスは、implements のあとにカンマで区切って複数のインタフェースを実装できる"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『抽象クラスは、抽象メソッドのほかに処理を書いた（具象）メソッドも持てる』と『1つのクラスは、implements のあとにカンマで区切って複数のインタフェースを実装できる』。抽象クラスは処理のあるメソッドと抽象メソッドを混ぜて持てる。クラスが継承できるクラスは1つだけだが、実装できるインタフェースは複数でもよい。\n\n・『抽象クラスは new でインスタンスを作れる』：抽象クラスを new するとコンパイルエラーになる。インスタンスは、抽象メソッドを実装した具象クラスから作る。\n・『クラスがインタフェースを使うときは、extends を書いて継承する』：クラスがインタフェースを使うときは implements を書く。\n・『1つのクラスは、extends のあとにカンマで区切って複数の抽象クラスを継承できる』：extends のあとに書けるクラスは1つだけ。抽象クラスでも同じ。\n\n（根拠：Java言語仕様 8.1.1.1、8.1.4、8.1.5）",
+    "verified": true
+  },
+  {
+    "id": "q0158",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "multi",
+    "question": "次の抽象クラスやインタフェースの宣言のうち、コンパイルエラーになるものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "abstract class A { void m() { } }",
+      "abstract class B { abstract void m(); void n() { } }",
+      "class C { abstract void m(); }",
+      "interface D { void m() { } }",
+      "interface E { int X = 1; void m(); }"
+    ],
+    "answer": [2, 3],
+    "explanation": "正解は『class C { abstract void m(); }』と『interface D { void m() { } }』。抽象メソッドを持つクラスには abstract を付けなければならないので、class C はコンパイルエラー。インタフェースのメソッドは何も書かなければ抽象メソッドになり、抽象メソッドには { } を書けないので、interface D もコンパイルエラーになる。\n\n・『abstract class A { void m() { } }』：抽象クラスは、抽象メソッドを1つも持たなくてもよい。\n・『abstract class B { abstract void m(); void n() { } }』：抽象クラスは、抽象メソッドと処理のあるメソッドを両方持てる。\n・『interface E { int X = 1; void m(); }』：インタフェースには定数（public static final のフィールド）と、{ } のないメソッドを書ける。\n\n（根拠：Java言語仕様 8.1.1.1、9.3、9.4。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0159",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "interface Runner {\n  void run();\n}\n\nabstract class Base {\n  abstract void work();\n}\n\nclass Worker extends Base implements Runner {\n  void work() {\n    System.out.println(\"work\");\n  }\n  public void run() {\n    System.out.println(\"run\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    /* ここ */\n  }\n}",
+    "choices": [
+      "Runner r = new Worker();",
+      "Base b = new Base();",
+      "Runner r = new Runner();",
+      "Worker w = new Base();",
+      "Base b = new Worker();"
+    ],
+    "answer": [0, 4],
+    "explanation": "正解は『Runner r = new Worker();』と『Base b = new Worker();』。new できるのは具象クラスの Worker だけ。Worker は Base を継承して Runner を実装しているので、Worker のインスタンスは Base 型の変数にも Runner 型の変数にも入れられる。\n\n・『Base b = new Base();』：Base は抽象クラスなので new できず、コンパイルエラー。\n・『Runner r = new Runner();』：インタフェースも new できないので、コンパイルエラー。\n・『Worker w = new Base();』：抽象クラスの Base は new できないので、コンパイルエラー。\n\n（根拠：Java言語仕様 8.1.1.1、15.9.1。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0160",
+    "category": "オブジェクト指向の概念",
+    "topic": "具象クラス、抽象クラス、インタフェース",
+    "type": "multi",
+    "question": "インタフェースのメソッドやフィールドに付く修飾子の説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "インタフェースで宣言したフィールドは、何も付けなければ、インスタンスごとに別の値を持てる変数になる",
+      "インタフェースで { } を書かずに宣言したメソッドは、abstract を書かなくても抽象メソッドになる",
+      "インタフェースで宣言したフィールドは、何も付けなくても public static final の定数になる",
+      "インタフェースのメソッドは、public を書かなければ同じパッケージの中だけで使えるメソッドになる",
+      "インタフェースのメソッドを実装するクラスでは、そのメソッドに public を付けなくてもよい"
+    ],
+    "answer": [1, 2],
+    "explanation": "正解は『インタフェースで { } を書かずに宣言したメソッドは、abstract を書かなくても抽象メソッドになる』と『インタフェースで宣言したフィールドは、何も付けなくても public static final の定数になる』。インタフェースのメソッドには public abstract が、フィールドには public static final が、書かなくても自動で付く。\n\n・『インタフェースで宣言したフィールドは、何も付けなければ、インスタンスごとに別の値を持てる変数になる』：インタフェースのフィールドは static final の定数になるので、インスタンスごとの値は持てず、値も変えられない。\n・『インタフェースのメソッドは、public を書かなければ同じパッケージの中だけで使えるメソッドになる』：インタフェースのメソッドは、public を書かなくても public になる。\n・『インタフェースのメソッドを実装するクラスでは、そのメソッドに public を付けなくてもよい』：public より狭い公開範囲にはできないので、public を付けないとコンパイルエラーになる。\n\n（根拠：Java言語仕様 8.4.8.3、9.3、9.4）",
+    "verified": true
   }
 ]
