@@ -13,6 +13,9 @@
 // 問題に "args"（文字列の配列）があれば、java Main のあとにその引数を付けて実行する
 // （例："args": ["A", "B"] → java Main A B）。
 //
+// コードに package 文があれば、パッケージ名を付けて実行する
+// （例：package shop; → javac -d . Main.java でコンパイルして、java shop.Main で実行）。
+//
 // 最後に、問題文とコードがほかの問題とほぼ同じものがないかも調べる（コードがない問題も含めて全問）：
 //   まったく同じ                       → NG（同じ問題を2回入れている）
 //   似ている度合いが SIMILAR_LIMIT 以上 → 注意（NGにはしない。わざと似せた問題か、自分の目で確かめる）
@@ -48,22 +51,34 @@ function normalize(text) {
   return text.replace(/\r\n/g, "\n").split("\n").map((line) => line.trimEnd()).join("\n").trimEnd();
 }
 
+// コードのクラス名（public class のあとの名前。なければ Main）
+const classNameOf = (code) => (code.match(/public\s+class\s+(\w+)/) || [])[1] || "Main";
+
+// 実行するときの名前。package 文があれば、パッケージ名を付ける（例：package shop; → shop.Main）
+function runNameOf(code) {
+  const packageName = (code.match(/^\s*package\s+([\w.]+)\s*;/m) || [])[1];
+  return packageName ? `${packageName}.${classNameOf(code)}` : classNameOf(code);
+}
+
 // コードを一時フォルダに保存して、コンパイル・実行する
 function run(code, args = []) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bronze-"));
   try {
-    const className = (code.match(/public\s+class\s+(\w+)/) || [])[1] || "Main";
+    const className = classNameOf(code);
     fs.writeFileSync(path.join(dir, className + ".java"), code, "utf8");
+    const runName = runNameOf(code);
+
+    // -d . を付けると、package 文があるときに javac がパッケージのフォルダ（shop/）を作って .class をその中に置く
 
     // エラーメッセージは文字化けしないように英語で出す
-    const compile = spawnSync("javac", ["-J-Duser.language=en", "-encoding", "UTF-8", className + ".java"],
+    const compile = spawnSync("javac", ["-J-Duser.language=en", "-encoding", "UTF-8", "-d", ".", className + ".java"],
       { cwd: dir, encoding: "utf8" });
     if (compile.status !== 0) {
       const firstError = (compile.stderr.match(/error: (.+)/) || [])[1] || compile.stderr.trim();
       return { kind: "compile_error", text: "コンパイルエラー", detail: firstError };
     }
 
-    const exec = spawnSync(JAVA, ["-Duser.language=en", "-Dfile.encoding=UTF-8", "-Dsun.stdout.encoding=UTF-8", "-cp", ".", className, ...args],
+    const exec = spawnSync(JAVA, ["-Duser.language=en", "-Dfile.encoding=UTF-8", "-Dsun.stdout.encoding=UTF-8", "-cp", ".", runName, ...args],
       { cwd: dir, encoding: "utf8", timeout: TIMEOUT_MS, killSignal: "SIGKILL" });
     if (exec.error) return { kind: "timeout", text: "時間切れ", detail: `${TIMEOUT_MS / 1000}秒以内に終わらなかった` };
     if (exec.status !== 0) {
@@ -104,7 +119,7 @@ for (const q of targets) {
   pass ? ok++ : ng++;
 
   console.log(`${pass ? "OK" : "NG"}   ${q.id}  ${q.category}`);
-  if (q.args) console.log(`     実行：java Main ${q.args.map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(" ")}`.trimEnd());
+  if (q.args) console.log(`     実行：java ${runNameOf(q.code)} ${q.args.map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(" ")}`.trimEnd());
   console.log(`     期待：${oneLine(expected.text)}`);
   console.log(`     実際：${oneLine(actual.text)}${actual.detail ? `（${actual.detail}）` : ""}`);
   if (pass && q.verified !== true) console.log("     ※ verified を true にできる");

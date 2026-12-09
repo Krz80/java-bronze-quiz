@@ -4291,5 +4291,166 @@
     "answer": [1, 4],
     "explanation": "正解は『x が指す実際のオブジェクトが Dog か、Dog の子クラスのオブジェクトなら true になる』と『x が null のときは false になる』。instanceof は変数の型ではなく、実行時に x が指している実際のオブジェクトの型を調べる。x が null のときは例外にならず false になる。\n\n・『変数 x の型が Dog と宣言されているときだけ true になる』：x の型が Animal でも、実際のオブジェクトが Dog なら true になる。\n・『x が null のときは、例外 NullPointerException が発生する』：null に対する instanceof は例外にならず、false になる。\n・『if (x instanceof Dog) の中では、キャストを書かなくても x を Dog 型の変数に代入できる』：instanceof で確かめても x の型は Animal のままなので、Dog d = (Dog) x; のようにキャストを書く必要がある。\n\n（根拠：Java言語仕様 5.2、15.16、15.20.2）",
     "verified": true
+  },
+  {
+    "id": "q0281",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "single",
+    "question": "パッケージ app に置く次のコード（Main.java）をコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "import java.util.ArrayList;\npackage app;\n\npublic class Main {\n  public static void main(String[] args) {\n    ArrayList<String> list = new ArrayList<>();\n    list.add(\"A\");\n    System.out.println(list);\n  }\n}",
+    "choices": ["[A]", "コンパイルエラー", "A", "実行時に例外が発生する"],
+    "answer": [1],
+    "explanation": "正解は『コンパイルエラー』。package 文は、ソースファイルの中でコメント以外の一番最初に書かなければならない。import 文が package 文より前にあるので、コンパイルエラーになる。正しくは package app; のあとに import java.util.ArrayList; を書く。\n\n・『[A]』：package 文と import 文の順番が正しければ、ArrayList の中身が [A] と表示される。しかし、このコードはコンパイルできない。\n・『A』：ArrayList を println で表示すると、中身が [ ] で囲まれて表示される。またこのコードはコンパイルできない。\n・『実行時に例外が発生する』：順番の間違いはコンパイルのときに見つかるので、実行まで進まない。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 7.3、7.4.1）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0282",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "single",
+    "question": "次のコード（shop/Main.java）をコンパイルして、java shop.Main で実行したときの出力として正しいものはどれか。",
+    "code": "// 売上を計算するクラス\npackage shop;\n\npublic class Main {\n  public static void main(String[] args) {\n    String s = String.valueOf(Math.max(3, 8));\n    System.out.println(s + 1);\n  }\n}",
+    "choices": ["9", "コンパイルエラー", "実行時に例外が発生する", "81"],
+    "answer": [3],
+    "explanation": "正解は『81』。package 文の前にはコメントを書いてよい。String と Math は java.lang パッケージのクラスで、java.lang は import を書かなくても自動で使えるので、コンパイルできる。Math.max(3, 8) は 8、String.valueOf で文字列の \"8\" になり、\"8\" + 1 は文字列の連結になるので 81 と表示される。\n\n・『9』：s は文字列なので、+ 1 は足し算ではなく文字列の連結になる。\n・『コンパイルエラー』：package 文より前に書いてあるのはコメントだけなので問題ない。String と Math も import なしで使える。\n・『実行時に例外が発生する』：このコードで例外が起きる部分はない。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 7.3、7.4.1、15.18.1）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0283",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "single",
+    "question": "Pattern クラスは java.util.regex パッケージのクラスである。import java.util.*; だけを書いた次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    List<String> words = new ArrayList<>();\n    words.add(\"abc\");\n    System.out.println(Pattern.matches(\"[a-z]+\", words.get(0)));\n  }\n}",
+    "choices": ["true", "コンパイルエラー", "false", "実行時に例外が発生する"],
+    "answer": [1],
+    "explanation": "正解は『コンパイルエラー』。import java.util.*; で使えるようになるのは、java.util パッケージそのものにあるクラス（List や ArrayList）だけ。java.util.regex は名前が java.util で始まるサブパッケージだが、別のパッケージとして扱われるので、Pattern は使えずコンパイルエラーになる。import java.util.regex.Pattern; などを追加する必要がある。\n\n・『true』『false』：Pattern が見つからないため、コンパイルの時点でエラーになり、実行まで進まない。\n・『実行時に例外が発生する』：クラスが見つからないことは、コンパイルのときに分かる。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 7.1、7.5.2）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0284",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "single",
+    "question": "java.util パッケージと java.sql パッケージには、どちらも Date という名前のクラスがある。次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "import java.util.Date;\nimport java.sql.Date;\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(\"OK\");\n  }\n}",
+    "choices": ["OK", "何も表示されない", "実行時に例外が発生する", "コンパイルエラー"],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。import java.util.Date; のようにクラス名まで書いた import で、同じ名前（Date）のクラスを2つ import すると、Date がどちらを指すのか決まらないのでコンパイルエラーになる。Date をコードの中で使っていなくてもエラーになる。2つとも使いたいときは、片方を java.sql.Date のようにパッケージ名を付けた名前で書く。\n\n・『OK』：import の時点でコンパイルエラーになるので、実行できない。\n・『何も表示されない』：コンパイルできないので、実行まで進まない。\n・『実行時に例外が発生する』：名前のぶつかりは、コンパイルのときに見つかる。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 7.5.1）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0285",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "single",
+    "question": "import 文を書かずに、java.util パッケージの ArrayList クラスを使う方法として正しいものはどれか。",
+    "code": "",
+    "choices": [
+      "java.util.ArrayList のように、パッケージ名を付けた名前（完全修飾名）で書く",
+      "クラス宣言の前に package java.util; と書く",
+      "ArrayList は java.lang パッケージのクラスなので、何も書かずに ArrayList と書けばよい",
+      "import 文を書かずに、別のパッケージのクラスを使う方法はない"
+    ],
+    "answer": [0],
+    "explanation": "正解は『java.util.ArrayList のように、パッケージ名を付けた名前（完全修飾名）で書く』。import 文は、クラスをクラス名だけ（単純名）で書けるようにするためのもの。import を書かなくても、java.util.ArrayList<String> list = new java.util.ArrayList<>(); のように完全修飾名で書けば使える。\n\n・『クラス宣言の前に package java.util; と書く』：package 文は、自分のクラスがどのパッケージに属するかを宣言するもので、ほかのパッケージのクラスを使うためのものではない。\n・『ArrayList は java.lang パッケージのクラスなので、何も書かずに ArrayList と書けばよい』：ArrayList は java.util パッケージのクラス。import なしでクラス名だけで使えるのは java.lang パッケージのクラス（String や Math など）。\n・『import 文を書かずに、別のパッケージのクラスを使う方法はない』：完全修飾名で書けば、import なしで使える。\n\n（根拠：Java言語仕様 6.7、7.3、7.5）",
+    "verified": true
+  },
+  {
+    "id": "q0286",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "multi",
+    "question": "ソースファイルの中での package 文と import 文の書き方についての説明として、正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "package 文は、1つのソースファイルに1つまでしか書けない",
+      "import 文は、クラス宣言のあとにも書ける",
+      "package 文より前に import 文を書くと、コンパイルエラーになる",
+      "import 文は、1つのソースファイルに1つまでしか書けない",
+      "package 文を書いたソースファイルには、import 文を書けない"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『package 文は、1つのソースファイルに1つまでしか書けない』と『package 文より前に import 文を書くと、コンパイルエラーになる』。ソースファイルは「package 文（0個か1個）→ import 文（0個以上）→ クラス宣言」の順に書く。package 文より前に書けるのはコメントだけ。\n\n・『import 文は、クラス宣言のあとにも書ける』：import 文は package 文のあと、クラス宣言の前に書く。クラス宣言のあとに書くとコンパイルエラーになる。\n・『import 文は、1つのソースファイルに1つまでしか書けない』：import 文はいくつでも書ける。\n・『package 文を書いたソースファイルには、import 文を書けない』：package 文のあとに import 文を書ける。\n\n（根拠：Java言語仕様 7.3、7.4.1、7.5）",
+    "verified": true
+  },
+  {
+    "id": "q0287",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "multi",
+    "question": "パッケージ app にあるクラスのソースファイルの中で、import 文を書かなくてもクラス名だけで使えるクラスを2つ選べ。",
+    "code": "",
+    "choices": [
+      "java.util パッケージの ArrayList",
+      "java.lang パッケージの String",
+      "app.tool パッケージ（app のサブパッケージ）の Tool",
+      "同じ app パッケージにある Item",
+      "java.lang.reflect パッケージ（java.lang のサブパッケージ）の Method"
+    ],
+    "answer": [1, 3],
+    "explanation": "正解は『java.lang パッケージの String』と『同じ app パッケージにある Item』。java.lang パッケージのクラスは、どのソースファイルでも自動で import されている。また、同じパッケージにあるクラスは import なしでクラス名だけで使える。\n\n・『java.util パッケージの ArrayList』：java.util は自動では import されないので、import java.util.ArrayList; などが必要。\n・『app.tool パッケージ（app のサブパッケージ）の Tool』：app.tool は名前が app で始まっていても、app とは別のパッケージなので import が必要。\n・『java.lang.reflect パッケージ（java.lang のサブパッケージ）の Method』：自動で import されるのは java.lang パッケージだけで、そのサブパッケージは含まれない。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 6.3、7.1、7.3）",
+    "verified": true
+  },
+  {
+    "id": "q0288",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "multi",
+    "question": "List と ArrayList（どちらも java.util パッケージのクラス）を使う次のコードで、「// ここに import 文を書く」の行に書いたときにコンパイルできるものを2つ選べ。",
+    "code": "// ここに import 文を書く\n\npublic class Main {\n  public static void main(String[] args) {\n    List<String> list = new ArrayList<>();\n    list.add(\"Java\");\n    System.out.println(list);\n  }\n}",
+    "choices": [
+      "import java.util;",
+      "import java.*;",
+      "import java.util.*;",
+      "import java.util.ArrayList;",
+      "import java.util.List;\nimport java.util.ArrayList;"
+    ],
+    "answer": [2, 4],
+    "explanation": "正解は『import java.util.*;』と『import java.util.List; / import java.util.ArrayList;』。import 文は「パッケージ名.クラス名」でクラスを1つ指定するか、「パッケージ名.*」でパッケージの中のクラスをまとめて指定する。どちらの書き方でも List と ArrayList の両方が使えるようになる。\n\n・『import java.util;』：パッケージ名だけを書くことはできない。java.util という名前のクラスを探すことになり、コンパイルエラーになる。\n・『import java.*;』：* で使えるようになるのは java パッケージそのものにあるクラスだけで、java.util のクラスは含まれない。java パッケージにはクラスがないので、コンパイルエラーになる。\n・『import java.util.ArrayList;』：ArrayList は使えるが、List を import していないので、List が見つからずコンパイルエラーになる。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 7.5.1、7.5.2）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0289",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "multi",
+    "question": "パッケージに合わせたフォルダに置いた次の2つのファイルを、まとめてコンパイルする。Main.java の「// X」の行に書いたときにコンパイルできるものを2つ選べ。",
+    "code": "// ファイル：shop/item/Item.java\npackage shop.item;\n\npublic class Item {\n  public String name() {\n    return \"pen\";\n  }\n}\n\n// ファイル：shop/Main.java\npackage shop;\n\n// X\n\npublic class Main {\n  public static void main(String[] args) {\n    Item item = new Item();\n    System.out.println(item.name());\n  }\n}",
+    "choices": [
+      "import shop.item.Item;",
+      "import shop.*;",
+      "何も書かない",
+      "import shop.item.*;",
+      "import Item;"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『import shop.item.Item;』と『import shop.item.*;』。Main は shop パッケージ、Item は shop.item パッケージにあり、別のパッケージなので import が必要。クラス名まで書く書き方と、* でパッケージの中をまとめて指定する書き方のどちらでもよい。\n\n・『import shop.*;』：* で使えるようになるのは shop パッケージそのものにあるクラスだけで、サブパッケージの shop.item のクラスは含まれない。\n・『何も書かない』：shop と shop.item は名前が似ていても別のパッケージなので、import なしでは Item が見つからない。\n・『import Item;』：import 文にはパッケージ名を付けた名前を書く必要があり、クラス名だけではコンパイルエラーになる。\n\n2つのファイルを shop と shop/item のフォルダに置き、javacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 7.1、7.5.1、7.5.2）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0290",
+    "category": "継承とポリモフィズム",
+    "topic": "パッケージ宣言とインポート",
+    "type": "multi",
+    "question": "パッケージを使う目的や、import 文の働きについての説明として、正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "import 文を書くと、そのクラスのソースコードがファイルの中に取り込まれる",
+      "パッケージが違えば、同じ名前のクラスがあっても区別できる",
+      "存在しないクラスを import しても、そのクラスを使わなければコンパイルできる",
+      "パッケージ名の区切りには / を使う（例：package shop/item;）",
+      "package 文を書かないクラスは、名前のないパッケージ（無名パッケージ）に属する"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『パッケージが違えば、同じ名前のクラスがあっても区別できる』と『package 文を書かないクラスは、名前のないパッケージ（無名パッケージ）に属する』。パッケージはクラスをグループに分けるしくみで、java.util.Date と java.sql.Date のように、パッケージが違えば同じ名前のクラスを区別できる。package 文がないクラスは無名パッケージに入る。\n\n・『import 文を書くと、そのクラスのソースコードがファイルの中に取り込まれる』：import 文は、ほかのパッケージのクラスをクラス名だけで書けるようにするもので、コードを取り込むわけではない。\n・『存在しないクラスを import しても、そのクラスを使わなければコンパイルできる』：存在しないクラスを import すると、使っていなくてもコンパイルエラーになる。\n・『パッケージ名の区切りには / を使う（例：package shop/item;）』：パッケージ名の区切りは .（ドット）で、package shop.item; と書く。\n\n（根拠：Java言語仕様 7章のはじめ、7.4.1、7.4.2、7.5、7.5.1）",
+    "verified": true
   }
 ]
