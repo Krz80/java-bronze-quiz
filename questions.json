@@ -3129,5 +3129,143 @@
     "answer": [3, 4],
     "explanation": "正解は『クラスにコンストラクタを1つも書かなかったときだけ、コンパイラが追加する』と『デフォルトコンストラクタは引数を持たない』。コンストラクタを1つも書いていないクラスには、コンパイラが引数なしのコンストラクタを自動で追加する。これをデフォルトコンストラクタという。\n\n・『デフォルトコンストラクタは、どんなクラスにも必ず追加される』：コンストラクタを1つでも書いたクラスには追加されない。\n・『引数ありのコンストラクタを1つ書いても、引数なしのデフォルトコンストラクタは追加される』：コンストラクタを書いた時点で追加されなくなる。引数なしでも new したいときは、引数なしのコンストラクタを自分で書く。\n・『デフォルトコンストラクタは、クラスのフィールドの数だけ引数を持つ』：フィールドの数に関係なく、引数は持たない。\n\n（根拠：Java言語仕様 8.8.9）",
     "verified": true
+  },
+  {
+    "id": "q0211",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "single",
+    "question": "同じクラスの別のオブジェクトの private フィールドを使う次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Point {\n  private int x;\n\n  Point(int x) {\n    this.x = x;\n  }\n\n  boolean isSame(Point other) {\n    return this.x == other.x;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Point p1 = new Point(3);\n    Point p2 = new Point(3);\n    System.out.println(p1.isSame(p2));\n  }\n}",
+    "choices": ["コンパイルエラー", "false", "true", "実行時に例外がスローされる"],
+    "answer": [2],
+    "explanation": "正解は『true』。private のフィールドは、そのクラスの中からなら使える。isSame は Point クラスの中に書いたメソッドなので、引数で受け取った別のオブジェクトの other.x も読める。p1 と p2 の x はどちらも 3 なので true になる。\n\n・『コンパイルエラー』：private は「オブジェクトごと」ではなく「クラスごと」の制限。同じ Point クラスの中からなら、ほかの Point オブジェクトの private フィールドにもアクセスできる。\n・『false』：x はどちらも 3 なので、== の結果は true。\n・『実行時に例外がスローされる』：p2 は null ではないので、例外は起きない。\n\n（根拠：Java言語仕様 6.6.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0212",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "single",
+    "question": "コンストラクタを private にした次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Ticket {\n  private Ticket() {\n    System.out.print(\"T\");\n  }\n\n  static Ticket create() {\n    return new Ticket();\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Ticket t1 = Ticket.create();\n    Ticket t2 = new Ticket();\n    System.out.println(\"!\");\n  }\n}",
+    "choices": ["T!", "TT!", "!", "コンパイルエラー"],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。Ticket のコンストラクタは private なので、Ticket クラスの外にある Main から new Ticket() と書くとコンパイルエラーになる。\n\n・『T!』：Ticket.create() は Ticket クラスの中で new しているので問題ないが、そのあとの new Ticket() がコンパイルエラーになるため、実行されない。\n・『TT!』：2回ともコンストラクタが呼ばれればこうなるが、private のコンストラクタはクラスの外からは呼べない。\n・『!』：コンパイルできないので、何も実行されない。\n\n（根拠：Java言語仕様 6.6.1。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0213",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "single",
+    "question": "main メソッドと同じクラスに private のフィールドとメソッドがある次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  private int count = 0;\n\n  private void add(int n) {\n    count += n;\n  }\n\n  public static void main(String[] args) {\n    Main m = new Main();\n    m.add(5);\n    m.add(3);\n    System.out.println(m.count);\n  }\n}",
+    "choices": ["8", "コンパイルエラー", "5", "0"],
+    "answer": [0],
+    "explanation": "正解は『8』。add メソッドと count フィールドは private だが、使っている main メソッドも同じ Main クラスの中にあるので、m.add(5) や m.count と書ける。count は 0 に 5 と 3 が足されて 8 になる。\n\n・『コンパイルエラー』：private のメンバは同じクラスの中からなら使える。static の main からでも、m. のようにオブジェクトを通せばアクセスできる。\n・『5』：m.add(3) も実行されるので、5 では終わらない。\n・『0』：add の中で count に足しているので、0 のままにはならない。\n\n（根拠：Java言語仕様 6.6.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0214",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "single",
+    "question": "次のコードを1つのファイル Main.java に書いて、コンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Helper {\n  public String greet() {\n    return \"Hi\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(new Helper().greet());\n  }\n}",
+    "choices": ["Hi", "何も表示されない", "コンパイルエラー", "実行時に例外がスローされる"],
+    "answer": [2],
+    "explanation": "正解は『コンパイルエラー』。public なクラスは、そのクラスと同じ名前のファイルに書く必要がある。1つのファイルに public クラスを2つ書くと、どちらかの名前がファイル名と合わないため、コンパイルエラーになる（このコードでは、public の Helper が Main.java に書かれているのが問題）。\n\n・『Hi』：Helper の public を外せばこうなるが、このままではコンパイルできない。\n・『何も表示されない』：コンパイルできないので、実行もされない。\n・『実行時に例外がスローされる』：エラーはコンパイルの時点で起きる。\n\n（根拠：Java言語仕様 7.6。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0215",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "single",
+    "question": "アクセス修飾子が違うフィールドを持つ次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Box {\n  int size = 10;\n  private int weight = 5;\n\n  public int total() {\n    return size + weight;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Box b = new Box();\n    b.size = 20;\n    System.out.println(b.total());\n  }\n}",
+    "choices": ["コンパイルエラー", "15", "20", "25"],
+    "answer": [3],
+    "explanation": "正解は『25』。アクセス修飾子を何も付けないメンバは、同じパッケージのクラスから使える。Box と Main は同じファイル（同じパッケージ）にあるので b.size = 20; は問題なく、total() は 20 + 5 で 25 を返す。\n\n・『コンパイルエラー』：Main から直接使っているのは修飾子なしの size と public の total() だけ。private の weight は Box の中の total() で使っているだけなので問題ない。\n・『15』：size は main で 20 に変えているので、10 + 5 にはならない。\n・『20』：private の weight も Box の中の total() からは読めるので、size だけの 20 にはならない。\n\n（根拠：Java言語仕様 6.6.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0216",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "single",
+    "question": "メソッドの中の変数に private を付けた次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    private int x = 10;\n    System.out.println(x);\n  }\n}",
+    "choices": ["10", "コンパイルエラー", "0", "実行時に例外がスローされる"],
+    "answer": [1],
+    "explanation": "正解は『コンパイルエラー』。private などのアクセス修飾子は、クラスやフィールド、メソッド、コンストラクタに付けるもので、メソッドの中で宣言するローカル変数には付けられない。ローカル変数は、もともとそのメソッドの中でしか使えないため。\n\n・『10』：private を外せば 10 と表示されるが、このままではコンパイルできない。\n・『0』：ローカル変数に初期値の 0 が自動で入ることはない。そもそもコンパイルできない。\n・『実行時に例外がスローされる』：エラーはコンパイルの時点で起きる。\n\n（根拠：Java言語仕様 14.4。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0217",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "multi",
+    "question": "次の Shop クラスを使うコードの「/* ここ */」に入れたとき、コンパイルエラーになるものを2つ選べ。",
+    "code": "class Shop {\n  public String name = \"A\";\n  private int sales = 100;\n  int staff = 3;\n\n  private void close() {\n  }\n\n  public void open() {\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Shop s = new Shop();\n    /* ここ */\n  }\n}",
+    "choices": ["s.name = \"B\";", "s.sales = 200;", "s.staff = 5;", "s.close();", "s.open();"],
+    "answer": [1, 3],
+    "explanation": "正解は『s.sales = 200;』と『s.close();』。sales フィールドと close メソッドは private なので、Shop クラスの外にある Main からは使えない。\n\n・『s.name = \"B\";』：name は public なので、どこからでも使える。\n・『s.staff = 5;』：staff は修飾子なしなので、同じパッケージの Main から使える。\n・『s.open();』：open は public なので、どこからでも呼べる。\n\n（根拠：Java言語仕様 6.6.1。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0218",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "multi",
+    "question": "1つのソースファイル（.java ファイル）に書く public クラスについて、正しい説明を2つ選べ。",
+    "code": "",
+    "choices": [
+      "1つのソースファイルに書ける public クラスは1つまで",
+      "1つのソースファイルには、クラスを1つしか書けない",
+      "ソースファイルには、public クラスを必ず1つ書かなければならない",
+      "public を付けていないクラスも、ファイル名と同じ名前にしなければならない",
+      "public クラスの名前は、ファイル名から .java を除いたものと同じにする"
+    ],
+    "answer": [0, 4],
+    "explanation": "正解は『1つのソースファイルに書ける public クラスは1つまで』と『public クラスの名前は、ファイル名から .java を除いたものと同じにする』。たとえば public クラス Main は Main.java に書く。public クラスはファイル名と同じ名前にする必要があるので、1つのファイルに2つは書けない。\n\n・『1つのソースファイルには、クラスを1つしか書けない』：public を付けないクラスなら、1つのファイルにいくつでも書ける。\n・『ソースファイルには、public クラスを必ず1つ書かなければならない』：public クラスが1つもないファイルもコンパイルできる。\n・『public を付けていないクラスも、ファイル名と同じ名前にしなければならない』：ファイル名と名前を合わせる必要があるのは public クラスだけ。\n\n（根拠：Java言語仕様 7.6。javacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0219",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "multi",
+    "question": "private のメソッドを持つ次のコードについて、正しい説明を2つ選べ。",
+    "code": "class Calc {\n  private int square(int n) {\n    return n * n;\n  }\n\n  public int sumOfSquares(int a, int b) {\n    return square(a) + square(b);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Calc c = new Calc();\n    System.out.println(c.sumOfSquares(2, 3));\n  }\n}",
+    "choices": [
+      "13 と表示される",
+      "Calc クラスに public が付いていないので、Main から new Calc() できずコンパイルエラーになる",
+      "main メソッドに System.out.println(c.square(2)); を書き足すと、コンパイルエラーになる",
+      "25 と表示される",
+      "private の square は同じクラスの sumOfSquares からも呼べないので、コンパイルエラーになる"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『13 と表示される』と『main メソッドに System.out.println(c.square(2)); を書き足すと、コンパイルエラーになる』。private の square は Calc クラスの中からだけ呼べる。sumOfSquares は Calc の中のメソッドなので square を呼べて、2×2 + 3×3 = 13 になる。一方、Calc の外にある Main からは square を呼べない。\n\n・『Calc クラスに public が付いていないので、Main から new Calc() できずコンパイルエラーになる』：修飾子なしのクラスは同じパッケージから使える。Calc と Main は同じファイル（同じパッケージ）にあるので、new Calc() できる。\n・『25 と表示される』：(2 + 3) × (2 + 3) ではなく、2×2 と 3×3 を足した値になる。\n・『private の square は同じクラスの sumOfSquares からも呼べないので、コンパイルエラーになる』：private のメソッドも、同じクラスの中からなら呼べる。\n\n（根拠：Java言語仕様 6.6.1。javacで実際にコンパイル・実行し、書き足したコードもコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0220",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "アクセス修飾子 (public, private) の適用とカプセル化",
+    "type": "multi",
+    "question": "アクセス修飾子（public、protected、private、修飾子なし）を付けたメンバが使える範囲について、正しい説明を2つ選べ。",
+    "code": "",
+    "choices": [
+      "アクセス修飾子を何も付けないメンバは、どのパッケージのクラスからでも使える",
+      "アクセス修飾子を何も付けないメンバは、同じパッケージのクラスからだけ使える",
+      "protected のメンバは、同じパッケージのクラスと、ほかのパッケージにあるサブクラスから使える",
+      "private のメンバは、同じパッケージのクラスからも使える",
+      "private は、クラスのフィールドにだけ付けられ、メソッドやコンストラクタには付けられない"
+    ],
+    "answer": [1, 2],
+    "explanation": "正解は『アクセス修飾子を何も付けないメンバは、同じパッケージのクラスからだけ使える』と『protected のメンバは、同じパッケージのクラスと、ほかのパッケージにあるサブクラスから使える』。使える範囲は広い順に、public（どこからでも）→ protected → 修飾子なし（同じパッケージだけ）→ private（同じクラスの中だけ）。\n\n・『アクセス修飾子を何も付けないメンバは、どのパッケージのクラスからでも使える』：どこからでも使えるのは public。修飾子なしは同じパッケージの中だけ。\n・『private のメンバは、同じパッケージのクラスからも使える』：private は宣言したクラスの中からだけ使える。\n・『private は、クラスのフィールドにだけ付けられ、メソッドやコンストラクタには付けられない』：メソッドやコンストラクタにも private を付けられる。\n\n（根拠：Java言語仕様 6.6.1、6.6.2）",
+    "verified": true
   }
 ]
