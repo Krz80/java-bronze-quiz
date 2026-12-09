@@ -3747,5 +3747,188 @@
     "answer": [1, 4],
     "explanation": "正解は『オーバーライドするメソッドのアクセス修飾子は、親クラスのメソッドと同じか、より広いものにする』と『super.メソッド名() と書くと、オーバーライドする前の親クラスのメソッドを呼び出せる』。親より狭いアクセス修飾子にするとコンパイルエラーになる。また、子クラスの中で super.メソッド名() と書くと、子クラスでオーバーライドしていても親クラスのメソッドが呼ばれる。\n\n・『オーバーライドしたメソッドの中から、親クラスの元のメソッドを呼び出す方法はない』：super.メソッド名() で呼び出せる。\n・『親クラスの private メソッドと同じ名前・同じ引数のメソッドを子クラスに定義すると、そのメソッドをオーバーライドできる』：private メソッドは子クラスに受け継がれないので、オーバーライドされない（別のメソッドになる）。\n・『名前と引数が親クラスのメソッドと同じなら、戻り値の型は int から String などに自由に変えてよい』：名前と引数が同じで戻り値の型が合わないと、コンパイルエラーになる。\n\n（根拠：Java言語仕様 8.2、8.4.8.1、8.4.8.3、15.12.4.4）",
     "verified": true
+  },
+  {
+    "id": "q0251",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "single",
+    "question": "抽象メソッドを2つ持つ抽象クラスを継承した次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "abstract class Task {\n  abstract void prepare();\n  abstract void execute();\n\n  void run() {\n    prepare();\n    execute();\n  }\n}\n\nclass PrintTask extends Task {\n  void prepare() {\n    System.out.print(\"P\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Task t = new PrintTask();\n    t.run();\n  }\n}",
+    "choices": [
+      "P",
+      "何も表示されない",
+      "コンパイルエラー",
+      "実行時に例外が発生する"
+    ],
+    "answer": [2],
+    "explanation": "正解は『コンパイルエラー』。PrintTask は abstract が付いていない（具象）クラスなのに、親の抽象メソッド execute() を実装していない。具象クラスは、受け継いだ抽象メソッドをすべて実装しないとコンパイルエラーになる。\n\n・『P』：prepare() だけ実装しても、execute() が残っているのでコンパイルできない。\n・『何も表示されない』：コンパイルの時点でエラーになるので、実行されない。\n・『実行時に例外が発生する』：実装し忘れはコンパイルのときに見つかるので、実行まで進まない。\n\n（根拠：Java言語仕様 8.1.1.1。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0252",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "single",
+    "question": "抽象クラスを継承した抽象クラスと、その子クラスがある。次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "abstract class Shape {\n  abstract String name();\n  abstract int sides();\n\n  String info() {\n    return name() + \":\" + sides();\n  }\n}\n\nabstract class Polygon extends Shape {\n  int sides() {\n    return 4;\n  }\n}\n\nclass Square extends Polygon {\n  String name() {\n    return \"Square\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Shape s = new Square();\n    System.out.println(s.info());\n  }\n}",
+    "choices": [
+      "Square:0",
+      "コンパイルエラー（Polygon が name() を実装していないため）",
+      "実行時に例外が発生する",
+      "Square:4"
+    ],
+    "answer": [3],
+    "explanation": "正解は『Square:4』。Polygon は abstract が付いた抽象クラスなので、name() を実装しないままでもよい。Square は、name() を自分で実装し、sides() を Polygon から受け継いでいるので、抽象メソッドが残っておらずコンパイルできる。info() からは Square の name() と Polygon の sides() が呼ばれる。\n\n・『Square:0』：sides() は Polygon で 4 を返すように実装されている。\n・『コンパイルエラー（Polygon が name() を実装していないため）』：抽象クラスは、親の抽象メソッドを実装しなくてもよい。\n・『実行時に例外が発生する』：抽象メソッドはすべて Square までに実装されているので、問題なく実行できる。\n\n（根拠：Java言語仕様 8.1.1.1、8.4.3.1。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0253",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "single",
+    "question": "インタフェースを実装した Clock クラスの変数から ring() を呼んでいる。次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "interface Alarm {\n  void ring();\n}\n\nclass Clock implements Alarm {\n  void ring() {\n    System.out.println(\"Ring\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Clock c = new Clock();\n    c.ring();\n  }\n}",
+    "choices": [
+      "コンパイルエラー",
+      "Ring",
+      "何も表示されない",
+      "実行時に例外が発生する"
+    ],
+    "answer": [0],
+    "explanation": "正解は『コンパイルエラー』。インタフェースのメソッドは、何も書かなくても public になる。Clock の ring() には public が付いていないので、public より狭いアクセスで実装したことになり、コンパイルエラーになる。\n\n・『Ring』：変数の型が Clock でも、Clock クラスの宣言そのものがエラーなので実行できない。\n・『何も表示されない』：コンパイルできないので、実行されない。\n・『実行時に例外が発生する』：アクセス修飾子の間違いはコンパイルのときに見つかる。\n\n（根拠：Java言語仕様 9.4、8.4.8.3。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0254",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "single",
+    "question": "抽象クラスの継承とインタフェースの実装を1つのクラスで行っている。次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "interface Movable {\n  void move();\n}\n\nabstract class Machine {\n  void start() {\n    System.out.print(\"Start \");\n  }\n}\n\nclass Robot implements Movable extends Machine {\n  public void move() {\n    System.out.println(\"Move\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Robot r = new Robot();\n    r.start();\n    r.move();\n  }\n}",
+    "choices": [
+      "Start Move",
+      "コンパイルエラー",
+      "Move",
+      "実行時に例外が発生する"
+    ],
+    "answer": [1],
+    "explanation": "正解は『コンパイルエラー』。継承と実装を両方書くときは、class Robot extends Machine implements Movable のように、extends を先に、implements をあとに書く決まりになっている。順番が逆なのでコンパイルエラーになる。\n\n・『Start Move』：extends と implements の順番を直せば、この表示になる。\n・『Move』：コンパイルできないので、何も実行されない。\n・『実行時に例外が発生する』：書き方の間違いはコンパイルのときに見つかる。\n\n（根拠：Java言語仕様 8.1。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0255",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "single",
+    "question": "インタフェースを継承したインタフェースを実装している。次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "interface Readable {\n  String read();\n}\n\ninterface Editable extends Readable {\n  void write(String s);\n}\n\nclass Memo implements Editable {\n  private String text = \"empty\";\n\n  public String read() {\n    return text;\n  }\n\n  public void write(String s) {\n    text = s;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Memo m = new Memo();\n    Readable r = m;\n    m.write(\"note\");\n    System.out.println(r.read());\n  }\n}",
+    "choices": [
+      "empty",
+      "コンパイルエラー（インタフェースは extends で継承できないため）",
+      "note",
+      "null"
+    ],
+    "answer": [2],
+    "explanation": "正解は『note』。インタフェースは extends でほかのインタフェースを継承できる。Memo は Editable を実装しているので、Editable の write() と、Editable が受け継いだ Readable の read() の両方を実装している。m と r は同じ Memo オブジェクトを指しているので、write(\"note\") のあとに read() すると note が返る。\n\n・『empty』：r と m は同じオブジェクトなので、m.write(\"note\") で text はもう note に変わっている。\n・『コンパイルエラー（インタフェースは extends で継承できないため）』：インタフェースどうしは extends で継承する（implements ではない）。\n・『null』：text は \"empty\" で初期化され、そのあと \"note\" が入っている。\n\n（根拠：Java言語仕様 9.1.3、9.4.1。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0256",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "single",
+    "question": "コンストラクタを持つ抽象クラスを継承した次のコードをコンパイル・実行したときの出力として正しいものはどれか。",
+    "code": "abstract class Account {\n  Account() {\n    System.out.print(\"A\");\n  }\n\n  abstract void open();\n}\n\nclass Saving extends Account {\n  Saving() {\n    System.out.print(\"S\");\n  }\n\n  void open() {\n    System.out.println(\"O\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Account a = new Saving();\n    a.open();\n  }\n}",
+    "choices": [
+      "SO",
+      "コンパイルエラー（抽象クラスにはコンストラクタを書けないため）",
+      "SAO",
+      "ASO"
+    ],
+    "answer": [3],
+    "explanation": "正解は『ASO』。抽象クラスは new できないが、コンストラクタは書ける。new Saving() をすると、Saving のコンストラクタの最初で親の Account のコンストラクタが自動で呼ばれる（super() が省略されている）ので、A → S の順に表示される。そのあと a.open() で Saving の open() が呼ばれて O が表示される。\n\n・『SO』：子クラスのコンストラクタからは、必ず親クラスのコンストラクタが先に呼ばれる。\n・『コンパイルエラー（抽象クラスにはコンストラクタを書けないため）』：抽象クラスにもコンストラクタを書ける。子クラスのオブジェクトを作るときに呼ばれる。\n・『SAO』：親クラスのコンストラクタが先に動き、子クラスのコンストラクタの残りがあとに動く。\n\n（根拠：Java言語仕様 8.8.7、12.5。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0257",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "multi",
+    "question": "抽象クラス Player を継承するクラスとして、「/* ここ */」に次の宣言を1つ入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "abstract class Player {\n  abstract void play();\n  abstract void stop();\n}\n\n/* ここ */",
+    "choices": [
+      "class A extends Player { void play() { } }",
+      "class B extends Player { void play(); void stop(); }",
+      "abstract class C extends Player { void play() { } }",
+      "class D extends Player { void play() { } void stop() { } }",
+      "class E implements Player { void play() { } void stop() { } }"
+    ],
+    "answer": [2, 3],
+    "explanation": "正解は『abstract class C extends Player { void play() { } }』と『class D extends Player { void play() { } void stop() { } }』。C は abstract が付いた抽象クラスなので、stop() を実装しないままでもよい。D は抽象メソッドを2つとも { } を付けて実装しているので、具象クラスとしてコンパイルできる。\n\n・『class A extends Player { void play() { } }』：具象クラスなのに stop() を実装していないので、コンパイルエラー。\n・『class B extends Player { void play(); void stop(); }』：{ } がないメソッドは処理のないメソッドになり、abstract が付いていない具象クラスには書けないのでコンパイルエラー。\n・『class E implements Player { void play() { } void stop() { } }』：Player はクラスなので、implements ではなく extends で継承する。\n\n（根拠：Java言語仕様 8.1.1.1、8.1.4、8.1.5、8.4.7。javacで実際にコンパイルして確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0258",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "multi",
+    "question": "インタフェース Sender と Receiver がある。「/* ここ */」に次の宣言を1つ入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "interface Sender {\n  void send();\n}\n\ninterface Receiver {\n  void receive();\n}\n\n/* ここ */",
+    "choices": [
+      "interface Phone implements Sender, Receiver { }",
+      "class Radio implements Receiver { void receive() { } }",
+      "interface Phone extends Sender, Receiver { }",
+      "class Mail extends Sender { public void send() { } }",
+      "abstract class Device implements Sender, Receiver { public void send() { } }"
+    ],
+    "answer": [2, 4],
+    "explanation": "正解は『interface Phone extends Sender, Receiver { }』と『abstract class Device implements Sender, Receiver { public void send() { } }』。インタフェースは extends のあとにカンマで区切って、複数のインタフェースを継承できる。また、抽象クラスはインタフェースのメソッドを一部だけ実装してもよい（receive() は実装しなくてよい）。\n\n・『interface Phone implements Sender, Receiver { }』：インタフェースどうしは implements ではなく extends で継承する。\n・『class Radio implements Receiver { void receive() { } }』：インタフェースのメソッドは public なので、実装するときも public を付けないとコンパイルエラー。\n・『class Mail extends Sender { public void send() { } }』：クラスがインタフェースを使うときは extends ではなく implements を書く。\n\n（根拠：Java言語仕様 8.1.1.1、8.1.4、8.4.8.3、9.1.3、9.4。javacで実際にコンパイルして確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0259",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "multi",
+    "question": "インタフェースを実装した抽象クラスと、それを継承したクラスがある。次のコードをコンパイル・実行したときの説明として、正しいものを2つ選べ。",
+    "code": "interface Greeting {\n  String hello();\n}\n\nabstract class Person implements Greeting {\n  String name() {\n    return \"P\";\n  }\n}\n\nclass Student extends Person {\n  public String hello() {\n    return \"Hi\";\n  }\n\n  String name() {\n    return \"S\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Greeting g = new Student();\n    Person p = new Student();\n    System.out.println(g.hello());\n    System.out.println(p.hello() + p.name());\n  }\n}",
+    "choices": [
+      "Person が hello() を実装していないため、コンパイルエラーになる",
+      "変数 p の型 Person には hello() の処理が書かれていないため、p.hello() の行がコンパイルエラーになる",
+      "2行目に HiP と表示される",
+      "1行目に Hi と表示される",
+      "2行目に HiS と表示される"
+    ],
+    "answer": [3, 4],
+    "explanation": "正解は『1行目に Hi と表示される』と『2行目に HiS と表示される』。Person は抽象クラスなので、Greeting の hello() を実装しなくてもよい。Student が hello() を実装しているので、g.hello() は Hi を返す。p.hello() も Student の hello() が呼ばれ、p.name() は Student がオーバーライドした name() が呼ばれるので HiS になる。\n\n・『Person が hello() を実装していないため、コンパイルエラーになる』：抽象クラスは、インタフェースのメソッドを実装しなくてもよい。\n・『変数 p の型 Person には hello() の処理が書かれていないため、p.hello() の行がコンパイルエラーになる』：Person は Greeting から hello() を受け継いでいるので、Person 型の変数から呼び出せる。\n・『2行目に HiP と表示される』：name() は Student でオーバーライドされているので、実際のオブジェクト（Student）の name() が呼ばれて S になる。\n\n（根拠：Java言語仕様 8.1.1.1、8.4.8、15.12.4.4。javacで実際にコンパイル・実行して確認。）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0260",
+    "category": "継承とポリモフィズム",
+    "topic": "抽象クラスやインタフェースの定義と実装",
+    "type": "multi",
+    "question": "抽象クラスの継承やインタフェースの実装・継承のルールとして、正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "抽象クラスを継承したクラスが抽象メソッドを1つでも実装しないときは、そのクラスにも abstract を付ける必要がある",
+      "インタフェースは、extends を使ってほかのインタフェースを継承できる",
+      "インタフェースのメソッドを実装するとき、アクセス修飾子を書かなければ自動的に public として扱われる",
+      "クラスが継承と実装を両方するときは、implements を先に、extends をあとに書く",
+      "抽象クラスを継承した抽象クラスは、親の抽象メソッドをすべて実装しなければならない"
+    ],
+    "answer": [0, 1],
+    "explanation": "正解は『抽象クラスを継承したクラスが抽象メソッドを1つでも実装しないときは、そのクラスにも abstract を付ける必要がある』と『インタフェースは、extends を使ってほかのインタフェースを継承できる』。抽象メソッドが残ったまま abstract を付けないとコンパイルエラーになる。インタフェースどうしの継承は extends で書き、カンマで区切って複数を継承することもできる。\n\n・『インタフェースのメソッドを実装するとき、アクセス修飾子を書かなければ自動的に public として扱われる』：自動で public になるのはインタフェースの中で宣言したメソッドのほう。実装するクラスで public を省略すると、public より狭いアクセスになってコンパイルエラー。\n・『クラスが継承と実装を両方するときは、implements を先に、extends をあとに書く』：extends を先に、implements をあとに書く。\n・『抽象クラスを継承した抽象クラスは、親の抽象メソッドをすべて実装しなければならない』：抽象クラスは、親の抽象メソッドを実装しないままでもよい。\n\n（根拠：Java言語仕様 8.1、8.1.1.1、8.4.8.3、9.1.3、9.4）",
+    "verified": true
   }
 ]
