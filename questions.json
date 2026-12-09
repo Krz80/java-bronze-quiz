@@ -1760,5 +1760,179 @@
     "answer": [1, 3],
     "explanation": "正解は『data[0] の値として 4 が出力される』と『sum の値として 21 が出力される』。1つ目のfor文は data[i]++ で配列の要素そのものを増やすので、配列は {4, 6, 8} になる。2つ目の拡張for文の d は、要素の値をコピーした別の変数。d++ をしても配列の中身は変わらない。d は 5、7、9 になって sum に足されるので sum は 21。出力は「4 21」。\n\n・『data[0] の値として 5 が出力される』：拡張for文で d を増やしても、配列の要素は変わらない。data[0] は 4 のまま。\n・『sum の値として 18 が出力される』：4 + 6 + 8 の値。sum に足す前に d++ で1ずつ増やしている。\n・『sum の値として 15 が出力される』：元の 3 + 5 + 7 の値。1つ目のfor文で配列の要素は増えている。\n\n（根拠：Java言語仕様 14.14.2。javacで実際にコンパイル・実行して確認。）",
     "verified": true
+  },
+  {
+    "id": "q0131",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int count = 0;\n    int x = 100;\n    do {\n      count++;\n      x /= 2;\n    } while (x > 100);\n    System.out.println(count + \" \" + x);\n  }\n}",
+    "choices": [
+      "0 100",
+      "1 50",
+      "2 25",
+      "コンパイルエラー"
+    ],
+    "answer": [1],
+    "explanation": "正解は『1 50』。do-while文は、先に{ }の中を実行してから条件を調べる。そのため条件がはじめから false でも、中の処理は1回だけ実行される。count は 1、x は 100 / 2 で 50 になり、50 > 100 は false なのでループを抜ける。\n\n・『0 100』：中の処理が一度も実行されないのは while文の場合。do-while文は少なくとも1回は実行する。\n・『2 25』：1回実行したあとの条件 50 > 100 が false なので、2回目は実行されない。\n・『コンパイルエラー』：do { … } while (条件); の正しい書き方で、コンパイルできる。\n\n（根拠：Java言語仕様 14.13。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0132",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int i = 0;\n    do {\n      System.out.print(i);\n      i++;\n    } while (i < 3)\n    System.out.println();\n  }\n}",
+    "choices": [
+      "012",
+      "0123",
+      "123",
+      "コンパイルエラー"
+    ],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。do-while文は while (条件) のあとに ; が必要。このコードは while (i < 3) のあとに ; がないので、コンパイルエラーになる。\n\n・『012』：while (i < 3); と ; があれば 012 と出力される。; がないのでコンパイルできない。\n・『0123』：; があったとしても、i が 3 になると条件が false になり、3 は出力されない。\n・『123』：; があったとしても、i を増やす前に出力するので、最初に 0 が出力される。\n\n（根拠：Java言語仕様 14.13。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0133",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int total = 0;\n    do {\n      int k = 3;\n      total += k;\n      k--;\n    } while (k > 0);\n    System.out.println(total);\n  }\n}",
+    "choices": [
+      "6",
+      "3",
+      "コンパイルエラー",
+      "無限ループになる"
+    ],
+    "answer": [2],
+    "explanation": "正解は『コンパイルエラー』。k は do の { } の中で宣言した変数なので、使えるのはその { } の中だけ。while (k > 0) の条件は { } の外にあるため k が見つからず、コンパイルエラーになる。\n\n・『6』：3 + 2 + 1 の値。k は毎回 int k = 3; で作り直されるうえ、そもそも条件の中で k を使えない。\n・『3』：1回目の total の値。条件で k を使えないので、実行まで進まない。\n・『無限ループになる』：k が毎回 3 から始まるので、もしコンパイルできれば終わらないが、その前にコンパイルエラーになる。\n\n（根拠：Java言語仕様 6.3、14.13。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0134",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int i = 0;\n    do {\n      System.out.print(i + \" \");\n    } while (i++ < 3);\n  }\n}",
+    "choices": [
+      "0 1 2 3",
+      "0 1 2",
+      "1 2 3",
+      "0 1 2 3 4"
+    ],
+    "answer": [0],
+    "explanation": "正解は『0 1 2 3』。1回目は条件を調べる前に実行されるので 0 が出力される。i++ < 3 は、増やす前の i の値で 3 と比べてから i を1増やす。i が 0、1、2 のときは true で、そのたびに増えた i（1、2、3）が出力される。i が 3 のときは 3 < 3 が false になってループを抜ける。\n\n・『0 1 2』：最後に true になるのは i が 2 のときで、そのあと i が 3 になってから出力されるので、3 まで出力される。\n・『1 2 3』：do-while文は条件を調べる前に1回実行するので、最初に 0 が出力される。\n・『0 1 2 3 4』：i が 3 のとき 3 < 3 は false なので、4 は出力されない。\n\n（根拠：Java言語仕様 14.13、15.14.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0135",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int i = 0;\n    do System.out.print(i++);\n    while (i < 3);\n  }\n}",
+    "choices": [
+      "0123",
+      "12",
+      "012",
+      "コンパイルエラー"
+    ],
+    "answer": [2],
+    "explanation": "正解は『012』。do と while の間に繰り返す文が1つだけなら、{ } は省略できる。print(i++) は増やす前の i を出力してから i を1増やすので、0、1、2 と出力し、i が 3 になったところで i < 3 が false になる。\n\n・『0123』：i が 3 になると条件が false になるので、3 は出力されない。\n・『12』：i++ は増やす前の値を使うので、最初に 0 が出力される。\n・『コンパイルエラー』：do-while文でも、繰り返す文が1つなら { } を省略できる。\n\n（根拠：Java言語仕様 14.13、15.14.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0136",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 5, b = 5;\n    int c1 = 0, c2 = 0;\n    while (a < 5) {\n      a++;\n      c1++;\n    }\n    do {\n      b++;\n      c2++;\n    } while (b < 5);\n    System.out.println(c1 + \" \" + c2);\n  }\n}",
+    "choices": [
+      "0 0",
+      "1 1",
+      "1 0",
+      "0 1"
+    ],
+    "answer": [3],
+    "explanation": "正解は『0 1』。while文は最初に条件を調べるので、a < 5 が false の時点で中は一度も実行されず、c1 は 0。do-while文は先に中を実行してから条件を調べるので、b < 5 がはじめから false でも1回実行され、c2 は 1 になる。\n\n・『0 0』：do-while文は条件がはじめから false でも1回は実行する。\n・『1 1』：while文は条件がはじめから false なら一度も実行しない。\n・『1 0』：while文と do-while文の動きが逆になっている。\n\n（根拠：Java言語仕様 14.12、14.13。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0137",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "multi",
+    "question": "次のdo-while文のうち、コンパイルエラーになるものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "int i = 0; do i++; while (i < 3);",
+      "int i = 0; do { i++; } while (i < 3)",
+      "int i = 0; do { i++; } while (i);",
+      "int i = 0; do { i++; } while (false);",
+      "int i = 0; do { if (i > 2) break; i++; } while (true);"
+    ],
+    "answer": [1, 2],
+    "explanation": "正解は『int i = 0; do { i++; } while (i < 3)』と『int i = 0; do { i++; } while (i);』。do-while文は while (条件) のあとに ; が必要なので、; のないものはコンパイルエラーになる。また条件は boolean 型でなければならず、int 型の i をそのまま書くとコンパイルエラーになる。\n\n・『int i = 0; do i++; while (i < 3);』：繰り返す文が1つなら { } を省略できる。\n・『int i = 0; do { i++; } while (false);』：条件が false でもコンパイルでき、中は1回だけ実行される。\n・『int i = 0; do { if (i > 2) break; i++; } while (true);』：条件が true でも、break でループを抜けられる。\n\n（根拠：Java言語仕様 14.13。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0138",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "multi",
+    "question": "do-while文の説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "条件を調べる前に{ }の中を実行するので、中の処理は少なくとも1回は実行される",
+      "while文と同じように、条件がはじめから false なら中の処理は一度も実行されない",
+      "条件には int 型の式も書け、0 なら false として扱われる",
+      "while (条件) のあとの ; は省略できる",
+      "中で break が実行されると、条件を調べずにループを抜ける"
+    ],
+    "answer": [0, 4],
+    "explanation": "正解は『条件を調べる前に{ }の中を実行するので、中の処理は少なくとも1回は実行される』と『中で break が実行されると、条件を調べずにループを抜ける』。do-while文は、中を実行してから条件を調べ、true ならもう一度実行する。break はその場でループを終わらせるので、そのあとの条件は調べられない。\n\n・『while文と同じように、条件がはじめから false なら中の処理は一度も実行されない』：一度も実行されないのは while文。do-while文は1回は実行する。\n・『条件には int 型の式も書け、0 なら false として扱われる』：条件は boolean 型でなければならない。Java では 0 を false として扱わない。\n・『while (条件) のあとの ; は省略できる』：do-while文では ; は省略できず、ないとコンパイルエラーになる。\n\n（根拠：Java言語仕様 14.13、14.15）",
+    "verified": true
+  },
+  {
+    "id": "q0139",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れて実行したとき、5 3 1 と出力されるものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 5;\n    do {\n      System.out.print(n + \" \");\n      n -= 2;\n    } while (/* ここ */);\n  }\n}",
+    "choices": [
+      "n > 0",
+      "n > 1",
+      "n != -1",
+      "n < 0",
+      "n > -3"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『n > 0』と『n != -1』。n は出力されたあとに 2 ずつ減り、条件を調べるときの n は 3、1、-1 となる。どちらの条件も n が 3 と 1 のときは true、-1 のときは false なので、5 3 1 と出力される。\n\n・『n > 1』：n が 1 のときに false になるので、5 3 と出力される。\n・『n < 0』：1回目のあとの n は 3 で false になる。do-while文なので最初の 5 だけは出力され、5 と出力される。\n・『n > -3』：n が -1 のときも true なので、5 3 1 -1 と出力される。\n\n（根拠：Java言語仕様 14.13。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0140",
+    "category": "ループ文",
+    "topic": "do-while文の作成と使用",
+    "type": "multi",
+    "question": "次のコードを実行したときの説明として正しいものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 1;\n    int count = 0;\n    do {\n      x *= 3;\n      count++;\n    } while (x < 20);\n    System.out.println(x + \" \" + count);\n  }\n}",
+    "choices": [
+      "{ }の中は2回実行される",
+      "条件 x < 20 は4回調べられる",
+      "ループのあとの x は 9 になる",
+      "条件 x < 20 が true になるのは2回",
+      "count は 3 になる"
+    ],
+    "answer": [3, 4],
+    "explanation": "正解は『条件 x < 20 が true になるのは2回』と『count は 3 になる』。x は 1 → 3 → 9 → 27 と変わる。{ }の中を実行するたびに条件を調べ、x が 3 と 9 のときは true、27 のときは false になってループを抜ける。{ }の中は3回実行されるので count は 3。出力は「27 3」。\n\n・『{ }の中は2回実行される』：最初の1回は条件を調べる前に実行されるので、true の2回と合わせて3回実行される。\n・『条件 x < 20 は4回調べられる』：条件を調べるのは{ }の中を実行したあとだけなので、3回。\n・『ループのあとの x は 9 になる』：9 < 20 は true なので、もう1回実行されて 27 になる。\n\n（根拠：Java言語仕様 14.13。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
   }
 ]
