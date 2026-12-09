@@ -2806,5 +2806,154 @@
     "answer": [1, 2],
     "explanation": "正解は『Lamp lamp = new Lamp(); lamp.turnOn();』と『Lamp lamp = new Lamp(); Lamp other = lamp; other.turnOn();』。turnOn を呼ぶと、そのオブジェクトの on が true になる。other = lamp では参照がコピーされるので、other.turnOn() でも lamp と同じオブジェクトの on が true になる。\n\n・『Lamp lamp = new Lamp();』：turnOn を呼んでいないので、on は boolean の初期値 false のまま。false と表示される。\n・『Lamp lamp = null; lamp.turnOn();』：コンパイルはできるが、lamp が null なので turnOn を呼んだときに NullPointerException が発生する。\n・『Lamp lamp = new Lamp(); Lamp other = new Lamp(); other.turnOn();』：other は別に new したオブジェクトなので、lamp の on は false のまま。false と表示される。\n\n（根拠：Java言語仕様 4.12.5、15.12.4.4、15.26.1。各選択肢をjavacでコンパイル・実行して確認。）",
     "verified": true
+  },
+  {
+    "id": "q0191",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "single",
+    "question": "long 型と double 型の引数を受け取る show メソッドがオーバーロードされている。次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  static void show(long x) {\n    System.out.println(\"long\");\n  }\n\n  static void show(double x) {\n    System.out.println(\"double\");\n  }\n\n  public static void main(String[] args) {\n    show(10);\n  }\n}",
+    "choices": ["double", "コンパイルエラー", "long", "実行時に例外が発生する"],
+    "answer": [2],
+    "explanation": "正解は『long』。10 は int 型だが、int を受け取る show はない。int は long にも double にも自動で変換（拡大変換）できるので、どちらも呼び出せる。このとき、より範囲の狭い（より特定的な）型の long を受け取るメソッドが選ばれる。\n\n・『double』：double でも受け取れるが、long は double に変換できるので long のほうが特定的と判断され、long のメソッドが選ばれる。\n・『コンパイルエラー』：int を受け取るメソッドがなくても、拡大変換で受け取れるメソッドがあれば呼び出せる。さらに、どちらがより特定的か決まるので、あいまいにもならない。\n・『実行時に例外が発生する』：どのメソッドを呼ぶかはコンパイルのときに決まり、実行中に問題は起きない。\n\n（根拠：Java言語仕様 5.1.2、15.12.2.5。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0192",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "single",
+    "question": "戻り値の型が異なる2つの add メソッドを持つ Calc クラスがある。次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Calc {\n  int add(int a, int b) {\n    return a + b;\n  }\n\n  double add(int a, int b) {\n    return a + b;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Calc c = new Calc();\n    System.out.println(c.add(1, 2));\n  }\n}",
+    "choices": ["3", "3.0", "実行時に例外が発生する", "コンパイルエラー"],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。2つの add はメソッド名と引数の型・数・順番がすべて同じで、戻り値の型だけが違う。戻り値の型だけが違うメソッドはオーバーロードにならず、同じメソッドを2回定義したことになるのでコンパイルエラーになる。\n\n・『3』：int を返す add が呼ばれると考えた場合の答え。実際には Calc クラスの定義の時点でエラーになる。\n・『3.0』：double を返す add が呼ばれると考えた場合の答え。戻り値の型でメソッドを選び分けることはできない。\n・『実行時に例外が発生する』：コンパイルの段階でエラーになるので、実行まで進まない。\n\n（根拠：Java言語仕様 8.4.2。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0193",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "single",
+    "question": "引数の順番が異なる2つの join メソッドがある。次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  static String join(int n, String s) {\n    return \"IS:\" + n + s;\n  }\n\n  static String join(String s, int n) {\n    return \"SI:\" + s + n;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(join(\"A\", 1) + \" \" + join(2, \"B\"));\n  }\n}",
+    "choices": ["SI:A1 IS:2B", "IS:A1 SI:2B", "IS:1A SI:B2", "コンパイルエラー"],
+    "answer": [0],
+    "explanation": "正解は『SI:A1 IS:2B』。2つの join は引数の型の並び順（int, String と String, int）が違うので、オーバーロードとして正しく定義できる。join(\"A\", 1) は String, int の順なので「SI:」の join が、join(2, \"B\") は int, String の順なので「IS:」の join が呼ばれる。\n\n・『IS:A1 SI:2B』：呼ばれるメソッドが逆。渡した引数の型の順番と、仮引数の型の順番が一致するメソッドが呼ばれる。\n・『IS:1A SI:B2』：呼ばれるメソッドが逆で、さらに文字の並びも違う。\n・『コンパイルエラー』：引数の型と数が同じでも、並び順が違えばオーバーロードできる。\n\n（根拠：Java言語仕様 8.4.2、8.4.9。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0194",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "single",
+    "question": "int 型と String 型の引数を受け取る print メソッドがオーバーロードされている。次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  static void print(int x) {\n    System.out.println(\"int:\" + x);\n  }\n\n  static void print(String x) {\n    System.out.println(\"String:\" + x);\n  }\n\n  public static void main(String[] args) {\n    print('A');\n  }\n}",
+    "choices": ["String:A", "int:65", "int:A", "コンパイルエラー"],
+    "answer": [1],
+    "explanation": "正解は『int:65』。'A' は char 型。char を受け取るメソッドはないが、char は int に自動で変換（拡大変換）できるので、int を受け取る print が呼ばれる。x は int 型なので、文字 A の文字コード 65 が数値として表示される。\n\n・『String:A』：char は String に自動で変換されない。'A'（char）と \"A\"（String）は別の型。\n・『int:A』：int 型の x には数値 65 が入っているので、文字ではなく数値として表示される。\n・『コンパイルエラー』：char を受け取るメソッドがなくても、拡大変換で int のメソッドを呼び出せる。\n\n（根拠：Java言語仕様 3.10.4、5.1.2、15.12.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0195",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "single",
+    "question": "同じクラスの中でメソッドのオーバーロードが成り立つ条件として、正しいものはどれか。",
+    "code": "",
+    "choices": [
+      "メソッド名が同じで、戻り値の型が異なる",
+      "メソッド名が同じで、引数の名前が異なる",
+      "メソッド名が同じで、引数の型・数・並び順のいずれかが異なる",
+      "メソッド名が同じで、アクセス修飾子が異なる"
+    ],
+    "answer": [2],
+    "explanation": "正解は『メソッド名が同じで、引数の型・数・並び順のいずれかが異なる』。メソッドはメソッド名と引数の型の並び（シグネチャ）で区別される。メソッド名が同じでも、引数の型・数・並び順のどれかが違えばシグネチャが違うので、オーバーロードとして定義できる。\n\n・『メソッド名が同じで、戻り値の型が異なる』：戻り値の型はシグネチャに含まれない。戻り値の型だけが違うとコンパイルエラーになる。\n・『メソッド名が同じで、引数の名前が異なる』：引数の名前はシグネチャに含まれない。型が同じなら同じメソッドとみなされ、コンパイルエラーになる。\n・『メソッド名が同じで、アクセス修飾子が異なる』：アクセス修飾子もシグネチャに含まれない。public と private を変えただけではオーバーロードにならない。\n\n（根拠：Java言語仕様 8.4.2、8.4.9）",
+    "verified": true
+  },
+  {
+    "id": "q0196",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "single",
+    "question": "int 型と double 型の引数を受け取る show メソッドがオーバーロードされている。show に long 型の値を渡す次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  static void show(int x) {\n    System.out.println(\"int:\" + x);\n  }\n\n  static void show(double x) {\n    System.out.println(\"double:\" + x);\n  }\n\n  public static void main(String[] args) {\n    show(5L);\n  }\n}",
+    "choices": ["int:5", "double:5", "コンパイルエラー", "double:5.0"],
+    "answer": [3],
+    "explanation": "正解は『double:5.0』。5L は long 型。long から int へは自動で変換できない（範囲が狭くなる縮小変換になる）ので、int の show は呼べない。long から double へは自動で変換（拡大変換）できるので、double の show が呼ばれる。x は double 型なので 5.0 と表示される。\n\n・『int:5』：long を int に渡すには (int) のようなキャストが必要。自動では変換されない。\n・『double:5』：double 型の値を文字列にすると、小数点以下が 0 でも 5.0 のように表示される。\n・『コンパイルエラー』：int の show は呼べないが、double の show は拡大変換で呼べるのでエラーにならない。\n\n（根拠：Java言語仕様 5.1.2、5.1.3、15.12.2。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0197",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "multi",
+    "question": "次の Printer クラスの「/* ここ */」にメソッドを追加したとき、コンパイルエラーになるものを2つ選べ。",
+    "code": "class Printer {\n  void print(int n) {\n    System.out.println(n);\n  }\n\n  /* ここ */\n}",
+    "choices": [
+      "int print(int n) { return n; }",
+      "void print(long n) { }",
+      "void print(int n, int m) { }",
+      "void print(String s) { }",
+      "void print(int value) { }"
+    ],
+    "answer": [0, 4],
+    "explanation": "正解は『int print(int n) { return n; }』と『void print(int value) { }』。どちらも引数が int 1つで、もとの print(int n) と引数の型・数・並び順が同じ。戻り値の型や引数の名前が違うだけではオーバーロードにならず、同じメソッドを2回定義したことになるのでコンパイルエラーになる。\n\n・『void print(long n) { }』：引数の型が違う（int と long）ので、オーバーロードとして定義できる。\n・『void print(int n, int m) { }』：引数の数が違うので、オーバーロードとして定義できる。\n・『void print(String s) { }』：引数の型が違うので、オーバーロードとして定義できる。\n\n（根拠：Java言語仕様 8.4.2、8.4.9。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0198",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "multi",
+    "question": "3つの sum メソッドを持つ次のコードについて、正しい説明を2つ選べ。",
+    "code": "public class Main {\n  static int sum(int a, int b) {\n    return a + b;\n  }\n\n  static int sum(int a, int b, int c) {\n    return a + b + c;\n  }\n\n  static double sum(double a, double b) {\n    return a + b;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(sum(1, 2));\n    System.out.println(sum(1, 2, 3));\n    System.out.println(sum(1, 2.0));\n  }\n}",
+    "choices": [
+      "sum(1, 2.0) に合う引数のメソッドがないので、コンパイルエラーになる",
+      "1行目には 3 と表示される",
+      "3行目には 3.0 と表示される",
+      "1行目には 3.0 と表示される",
+      "戻り値の型が異なる sum メソッドがあるので、コンパイルエラーになる"
+    ],
+    "answer": [1, 2],
+    "explanation": "正解は『1行目には 3 と表示される』と『3行目には 3.0 と表示される』。sum(1, 2) は int が2つなので、int 2つを受け取る sum が選ばれて 3 と表示される。sum(1, 2.0) は 2.0 が double なので int 2つの sum は呼べず、1 を double に変換して double 2つの sum が呼ばれ、3.0 と表示される。\n\n・『sum(1, 2.0) に合う引数のメソッドがないので、コンパイルエラーになる』：int の 1 は double に自動で変換（拡大変換）できるので、double 2つの sum を呼び出せる。\n・『1行目には 3.0 と表示される』：int 2つの sum も double 2つの sum も呼び出せるが、より特定的な int 2つの sum が選ばれる。戻り値は int なので 3。\n・『戻り値の型が異なる sum メソッドがあるので、コンパイルエラーになる』：引数の型や数が違っていれば、戻り値の型が違ってもオーバーロードできる。\n\n（根拠：Java言語仕様 5.1.2、8.4.9、15.12.2.5。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0199",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "multi",
+    "question": "メソッドのオーバーロードについて、正しい説明を2つ選べ。",
+    "code": "",
+    "choices": [
+      "同じクラスの中に、メソッド名が同じで引数の数が異なるメソッドを複数定義できる",
+      "オーバーロードしたメソッドどうしは、戻り値の型を同じにしなければならない",
+      "オーバーロードとは、スーパークラスのメソッドを、サブクラスで同じ引数のまま定義し直すことである",
+      "static の付いたメソッドもオーバーロードできる",
+      "引数の名前を変えれば、引数の型と数が同じメソッドもオーバーロードできる"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『同じクラスの中に、メソッド名が同じで引数の数が異なるメソッドを複数定義できる』と『static の付いたメソッドもオーバーロードできる』。メソッド名が同じでも、引数の型・数・並び順のどれかが違えばオーバーロードとして定義できる。static かどうかに関係なく、メソッドならオーバーロードできる。\n\n・『オーバーロードしたメソッドどうしは、戻り値の型を同じにしなければならない』：引数が違っていれば、戻り値の型は同じでも違ってもよい。\n・『オーバーロードとは、スーパークラスのメソッドを、サブクラスで同じ引数のまま定義し直すことである』：これはオーバーライドの説明。オーバーロードは引数の違う同じ名前のメソッドを定義すること。\n・『引数の名前を変えれば、引数の型と数が同じメソッドもオーバーロードできる』：引数の名前はメソッドの区別に使われない。型・数・並び順が同じならコンパイルエラーになる。\n\n（根拠：Java言語仕様 8.4.2、8.4.8.1、8.4.9）",
+    "verified": true
+  },
+  {
+    "id": "q0200",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "メソッドのオーバーロード",
+    "type": "multi",
+    "question": "3つの call メソッドを持つ次のコードの「/* ここ */」に入れたとき、コンパイルでき、実行すると B と表示されるものを2つ選べ。",
+    "code": "public class Main {\n  static void call(int x) {\n    System.out.println(\"A\");\n  }\n\n  static void call(double x) {\n    System.out.println(\"B\");\n  }\n\n  static void call(int x, int y) {\n    System.out.println(\"C\");\n  }\n\n  public static void main(String[] args) {\n    /* ここ */\n  }\n}",
+    "choices": [
+      "call(10);",
+      "call(10.0);",
+      "call(10, 20);",
+      "call(10.0, 20);",
+      "call(10L);"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『call(10.0);』と『call(10L);』。10.0 は double なので double の call が呼ばれて B と表示される。10L は long で、long は int に自動で変換できないが double には自動で変換（拡大変換）できるので、double の call が呼ばれて B と表示される。\n\n・『call(10);』：10 は int なので、int をそのまま受け取る call が選ばれて A と表示される。\n・『call(10, 20);』：int が2つなので、int 2つを受け取る call が呼ばれて C と表示される。\n・『call(10.0, 20);』：引数2つのメソッドは int 2つだけで、double の 10.0 は int に自動で変換できないので、呼び出せるメソッドがなくコンパイルエラーになる。\n\n（根拠：Java言語仕様 5.1.2、5.1.3、15.12.2。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
   }
 ]
