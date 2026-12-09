@@ -290,6 +290,11 @@ header {
   color: var(--accent);
 }
 
+/* 選択肢の中の改行を、画面でもそのまま改行する */
+.choices .text {
+  white-space: pre-line;
+}
+
 /* 選んでいる選択肢 */
 .choices button.selected {
   background: var(--selected-bg);
