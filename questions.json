@@ -2632,5 +2632,179 @@
     "answer": [3, 4],
     "explanation": "正解は『親クラスやインタフェースの型で処理を書けば、種類の違うオブジェクトを同じ書き方でまとめて扱える』と『新しい子クラスを追加しても、親クラスの型で書いた呼び出し側のコードは変えずに使える』。呼び出す側は親クラスやインタフェースの型だけを知っていればよく、実際の動きはそれぞれのオブジェクトが決める。\n\n・『どのメソッドが実行されるかが、すべてコンパイルのときに変数の型だけで決まる』：オーバーライドされたメソッドのどれが実行されるかは、実行のときに実際のオブジェクトで決まる。\n・『子クラスにしかないメソッドも、親クラス型の変数からそのまま呼べるようになる』：呼べるメソッドは変数の型で決まるので、親クラスにないメソッドは呼べない。\n・『フィールドを private にしなくても、ほかのクラスから値を変えられなくなる』：ポリモフィズムとは関係がない。ほかのクラスからの読み書きを防ぐのは private（カプセル化）。\n\n（根拠：The Java Tutorials「Polymorphism」、Java言語仕様 15.12.1、15.12.4.4）",
     "verified": true
+  },
+  {
+    "id": "q0181",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "single",
+    "question": "Counter クラスのオブジェクトを2つ作る次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Counter {\n  int count;\n\n  void add() {\n    count++;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Counter a = new Counter();\n    Counter b = new Counter();\n    a.add();\n    a.add();\n    b.add();\n    System.out.println(a.count + \" \" + b.count);\n  }\n}",
+    "choices": [
+      "2 1",
+      "3 3",
+      "1 2",
+      "コンパイルエラー"
+    ],
+    "answer": [0],
+    "explanation": "正解は『2 1』。new で作ったオブジェクトは、それぞれ自分専用の count を持つ。a の count は2回、b の count は1回だけ増えるので、2 と 1 になる。\n\n・『3 3』：count はクラスで1つを共有する変数ではない（static が付いていない）ので、a と b で合計されない。\n・『1 2』：a.add() を2回、b.add() を1回呼んでいるので、逆になることはない。\n・『コンパイルエラー』：count に初期値を書いていなくても、フィールドは自動で 0 になるので問題なくコンパイルできる。\n\n（根拠：Java言語仕様 4.12.5、8.3.1.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0182",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "single",
+    "question": "Box 型の変数 b1 を b2 に代入する次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Box {\n  int value;\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Box b1 = new Box();\n    b1.value = 10;\n    Box b2 = b1;\n    b2.value = 20;\n    System.out.println(b1.value);\n  }\n}",
+    "choices": [
+      "10",
+      "20",
+      "0",
+      "コンパイルエラー"
+    ],
+    "answer": [1],
+    "explanation": "正解は『20』。Box b2 = b1; でコピーされるのはオブジェクトではなく「どのオブジェクトを指すか」という参照。b1 と b2 は同じオブジェクトを指すので、b2.value を 20 にすると b1.value も 20 になる。\n\n・『10』：b2 = b1 で新しいオブジェクトが作られるわけではないので、b1 の value だけが 10 のまま残ることはない。\n・『0』：b1.value に 10 を入れたあと 20 に変えているので、初期値の 0 のままではない。\n・『コンパイルエラー』：同じ型の参照型変数どうしは、そのまま代入できる。\n\n（根拠：Java言語仕様 4.3.1、15.26.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0183",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "single",
+    "question": "null を代入した変数 g からメソッドを呼ぶ次のコードを実行したときの結果として正しいものはどれか。",
+    "code": "class Greeter {\n  void hello() {\n    System.out.println(\"Hello\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Greeter g = null;\n    System.out.println(\"Start\");\n    g.hello();\n    System.out.println(\"End\");\n  }\n}",
+    "choices": [
+      "コンパイルエラー",
+      "Start と End が表示される（hello は呼ばれない）",
+      "Start と表示されたあと、実行時に例外が発生する",
+      "何も表示されずに、実行時に例外が発生する"
+    ],
+    "answer": [2],
+    "explanation": "正解は『Start と表示されたあと、実行時に例外が発生する』。g はどのオブジェクトも指していない（null）ので、g.hello() を実行したときに NullPointerException が発生し、そこでプログラムが止まる。その前の Start は表示される。\n\n・『コンパイルエラー』：g は Greeter 型で hello メソッドを持つので、コンパイルは通る。null かどうかは実行するまで分からない。\n・『Start と End が表示される（hello は呼ばれない）』：null の変数からのメソッド呼び出しは、黙って飛ばされることはなく例外になる。\n・『何も表示されずに、実行時に例外が発生する』：例外が起きるのは g.hello() の行なので、その前の Start は表示される。\n\n（根拠：Java言語仕様 15.12.4.4。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0184",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "single",
+    "question": "Point 型の変数を == で比べる次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Point {\n  int x;\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Point p1 = new Point();\n    Point p2 = new Point();\n    Point p3 = p1;\n    p1.x = 5;\n    p2.x = 5;\n    System.out.println((p1 == p2) + \" \" + (p1 == p3));\n  }\n}",
+    "choices": [
+      "true true",
+      "false false",
+      "true false",
+      "false true"
+    ],
+    "answer": [3],
+    "explanation": "正解は『false true』。参照型の変数を == で比べると、フィールドの中身ではなく「同じオブジェクトを指しているか」を比べる。p1 と p2 は別々に new したので false、p3 は p1 をコピーしたので同じオブジェクトを指していて true。\n\n・『true true』：p1 と p2 は x の値が同じでも別のオブジェクトなので、p1 == p2 は true にならない。\n・『false false』：p3 = p1 で同じ参照がコピーされているので、p1 == p3 は true。\n・『true false』：p1 == p2 と p1 == p3 の結果が逆になっている。\n\n（根拠：Java言語仕様 15.21.3。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0185",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "single",
+    "question": "int 型の値と Wallet 型のオブジェクトをメソッドの引数に渡す次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Wallet {\n  int money;\n}\n\nclass Bank {\n  void addInt(int m) {\n    m = m + 100;\n  }\n\n  void addWallet(Wallet w) {\n    w.money = w.money + 100;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Bank bank = new Bank();\n    int m = 0;\n    Wallet w = new Wallet();\n    bank.addInt(m);\n    bank.addWallet(w);\n    System.out.println(m + \" \" + w.money);\n  }\n}",
+    "choices": [
+      "0 100",
+      "100 100",
+      "0 0",
+      "100 0"
+    ],
+    "answer": [0],
+    "explanation": "正解は『0 100』。メソッドの引数には値のコピーが渡される。addInt には m の値 0 のコピーが渡されるので、メソッドの中で変えても呼び出し側の m は 0 のまま。addWallet には参照のコピーが渡されるが、指しているのは同じ Wallet オブジェクトなので、money の変更は呼び出し側の w からも見える。\n\n・『100 100』：addInt の中の m は呼び出し側の m とは別の変数なので、呼び出し側の m は増えない。\n・『0 0』：addWallet の w は main の w と同じオブジェクトを指しているので、money は 100 になる。\n・『100 0』：int と参照型の結果が逆になっている。\n\n（根拠：Java言語仕様 8.4.1、15.12.4.5。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0186",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "single",
+    "question": "戻り値のある twice メソッドを呼ぶ次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Calc {\n  int twice(int n) {\n    return n * 2;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Calc c = new Calc();\n    int x = 3;\n    c.twice(x);\n    x = c.twice(x) + 1;\n    System.out.println(x);\n  }\n}",
+    "choices": [
+      "13",
+      "7",
+      "6",
+      "コンパイルエラー"
+    ],
+    "answer": [1],
+    "explanation": "正解は『7』。1回目の c.twice(x); は戻り値の 6 をどこにも代入していないので、x は 3 のまま。2回目は戻り値 6 に 1 を足した 7 が x に入る。\n\n・『13』：1回目の呼び出しで x が 6 になったと考えた場合の答え。戻り値は代入しないと捨てられ、引数の x も変わらない。\n・『6』：2回目の呼び出しのあとの + 1 を足し忘れた場合の答え。\n・『コンパイルエラー』：戻り値のあるメソッドを、戻り値を使わずに呼ぶ文として書くことはできる。\n\n（根拠：Java言語仕様 14.8、15.12.4。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0187",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "multi",
+    "question": "Product クラスを使う次のコードの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "class Product {\n  String name;\n  int price;\n\n  int getPrice() {\n    return price;\n  }\n\n  void show() {\n    System.out.println(name + \":\" + price);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Product item = new Product();\n    /* ここ */\n  }\n}",
+    "choices": [
+      "int p = item.getPrice();",
+      "int s = item.show();",
+      "item.name = \"Pen\"; item.show();",
+      "Product item2 = Product();",
+      "String n = item.price;"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『int p = item.getPrice();』と『item.name = \"Pen\"; item.show();』。getPrice は int を返すので int の変数に代入できる。フィールドへの代入や、戻り値のない show メソッドを文として呼ぶこともできる。\n\n・『int s = item.show();』：show の戻り値の型は void（何も返さない）なので、変数に代入できずコンパイルエラー。\n・『Product item2 = Product();』：オブジェクトを作るには new が必要。new がないと Product という名前のメソッドを呼ぶ意味になり、そのメソッドはないのでコンパイルエラー。\n・『String n = item.price;』：price は int 型なので、String 型の変数にはそのまま代入できずコンパイルエラー。\n\n（根拠：Java言語仕様 15.9、15.12.3、5.2。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0188",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "multi",
+    "question": "Member クラスのオブジェクトを2つ作る次のコードについて、正しい説明を2つ選べ。",
+    "code": "class Member {\n  String name;\n  int point;\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Member m1 = new Member();\n    Member m2 = new Member();\n    m1.name = \"Sato\";\n    m1.point = 10;\n    System.out.println(m2.name + \" \" + m2.point);\n    m2 = m1;\n    m2.point = 30;\n    System.out.println(m1.point);\n  }\n}",
+    "choices": [
+      "1行目には Sato 10 と表示される",
+      "1行目には null 0 と表示される",
+      "m2 の name に値を入れていないので、コンパイルエラーになる",
+      "2行目には 10 と表示される",
+      "m2 = m1; のあと m1 と m2 は同じオブジェクトを指すので、2行目には 30 と表示される"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『1行目には null 0 と表示される』と『m2 = m1; のあと m1 と m2 は同じオブジェクトを指すので、2行目には 30 と表示される』。m2 は m1 とは別に new したオブジェクトなので、値を入れていないフィールドは初期値（String は null、int は 0）のまま。そのあと m2 = m1; で m2 も m1 のオブジェクトを指すようになるので、m2.point を変えると m1.point も 30 になる。\n\n・『1行目には Sato 10 と表示される』：Sato と 10 を入れたのは m1 のオブジェクトで、m2 のオブジェクトのフィールドは別にある。\n・『m2 の name に値を入れていないので、コンパイルエラーになる』：フィールドは自動で初期値が入るので、代入していなくても使える（初期化が必要なのはローカル変数）。\n・『2行目には 10 と表示される』：m2 と m1 が同じオブジェクトを指したあとに m2.point を 30 にしているので、m1.point も 30。\n\n（根拠：Java言語仕様 4.12.5、15.26.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0189",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "multi",
+    "question": "クラスとオブジェクト（インスタンス）の関係について、正しい説明を2つ選べ。",
+    "code": "",
+    "choices": [
+      "1つのクラスから、new を使って複数のオブジェクトを作ることができる",
+      "クラスを定義すると、そのクラスのオブジェクトが自動的に1つ作られる",
+      "オブジェクトを代入する変数の名前は、クラス名と同じにしなければならない",
+      "static の付かないフィールドは、オブジェクトを作るたびにそのオブジェクト用に別々に用意される",
+      "参照型の変数に null を代入すると、その変数が指していたオブジェクトのフィールドがすべて初期値に戻る"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『1つのクラスから、new を使って複数のオブジェクトを作ることができる』と『static の付かないフィールドは、オブジェクトを作るたびにそのオブジェクト用に別々に用意される』。クラスはオブジェクトの設計図で、new を実行するたびに新しいオブジェクトが作られる。static の付かないフィールド（インスタンス変数）は、オブジェクトごとに1つずつ用意される。\n\n・『クラスを定義すると、そのクラスのオブジェクトが自動的に1つ作られる』：オブジェクトが作られるのは new などでオブジェクトの生成を実行したとき。クラスを書いただけでは作られない。\n・『オブジェクトを代入する変数の名前は、クラス名と同じにしなければならない』：変数名は自由に付けられる。Product item = new Product(); のように、クラス名と違う名前でよい。\n・『参照型の変数に null を代入すると、その変数が指していたオブジェクトのフィールドがすべて初期値に戻る』：変わるのは変数の中身（どのオブジェクトを指すか）だけで、オブジェクトのフィールドは変わらない。\n\n（根拠：Java言語仕様 4.3.1、8.3.1.1、12.5、15.9）",
+    "verified": true
+  },
+  {
+    "id": "q0190",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "クラスの定義とオブジェクトの生成、使用",
+    "type": "multi",
+    "question": "Lamp クラスを使う次のコードの「/* ここ */」に入れたとき、コンパイルでき、実行すると true と表示されるものを2つ選べ。",
+    "code": "class Lamp {\n  boolean on;\n\n  void turnOn() {\n    on = true;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    /* ここ */\n    System.out.println(lamp.on);\n  }\n}",
+    "choices": [
+      "Lamp lamp = new Lamp();",
+      "Lamp lamp = new Lamp(); lamp.turnOn();",
+      "Lamp lamp = new Lamp(); Lamp other = lamp; other.turnOn();",
+      "Lamp lamp = null; lamp.turnOn();",
+      "Lamp lamp = new Lamp(); Lamp other = new Lamp(); other.turnOn();"
+    ],
+    "answer": [1, 2],
+    "explanation": "正解は『Lamp lamp = new Lamp(); lamp.turnOn();』と『Lamp lamp = new Lamp(); Lamp other = lamp; other.turnOn();』。turnOn を呼ぶと、そのオブジェクトの on が true になる。other = lamp では参照がコピーされるので、other.turnOn() でも lamp と同じオブジェクトの on が true になる。\n\n・『Lamp lamp = new Lamp();』：turnOn を呼んでいないので、on は boolean の初期値 false のまま。false と表示される。\n・『Lamp lamp = null; lamp.turnOn();』：コンパイルはできるが、lamp が null なので turnOn を呼んだときに NullPointerException が発生する。\n・『Lamp lamp = new Lamp(); Lamp other = new Lamp(); other.turnOn();』：other は別に new したオブジェクトなので、lamp の on は false のまま。false と表示される。\n\n（根拠：Java言語仕様 4.12.5、15.12.4.4、15.26.1。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
   }
 ]
