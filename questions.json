@@ -2457,5 +2457,180 @@
     "answer": [2, 3],
     "explanation": "正解は『void setAge(int age) { if (age >= 0) { this.age = age; } }』と『void setAge(int a) { if (a < 0) { return; } age = a; }』。どちらも、負の値のときはフィールドに代入せず、0 以上のときだけ代入する。\n\n・『void setAge(int age) { if (age >= 0) { age = age; } }』：引数の名前もフィールドと同じ age なので、age = age; は引数に引数を入れているだけ。フィールドは変わらず、getAge() は 0 を返す。フィールドを指すには this.age と書く。\n・『void setAge(int a) { age = a; if (a < 0) { return; } }』：チェックの前に代入しているので、-3 も age に入ってしまう。\n・『void setAge(int a) { if (a >= 0) { return; } age = a; }』：条件が逆で、20 は代入されず、-3 だけが代入される。\n\n（根拠：Java言語仕様 6.4.1、15.8.3。各選択肢をjavacでコンパイル・実行して確認。）",
     "verified": true
+  },
+  {
+    "id": "q0171",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "single",
+    "question": "親クラス型の配列に子クラスのオブジェクトを入れた次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Animal {\n  String sound() {\n    return \"...\";\n  }\n}\n\nclass Dog extends Animal {\n  String sound() {\n    return \"Wan\";\n  }\n}\n\nclass Cat extends Animal {\n  String sound() {\n    return \"Nya\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Animal[] animals = { new Dog(), new Cat(), new Animal() };\n    String s = \"\";\n    for (Animal a : animals) {\n      s += a.sound() + \" \";\n    }\n    System.out.println(s.trim());\n  }\n}",
+    "choices": [
+      "... ... ...",
+      "コンパイルエラー",
+      "実行時に例外が発生する",
+      "Wan Nya ..."
+    ],
+    "answer": [3],
+    "explanation": "正解は『Wan Nya ...』。配列の型は Animal でも、a.sound() で実行されるのは、実際に入っているオブジェクト（Dog、Cat、Animal）の sound メソッド。これがポリモフィズム（多態性）。\n\n・『... ... ...』：変数の型が Animal でも、Animal の sound が実行されるわけではない。実行されるのは実際のオブジェクトのメソッド。\n・『コンパイルエラー』：Dog と Cat は Animal を継承しているので、Animal 型の配列に入れられる。\n・『実行時に例外が発生する』：配列の3つの要素にはすべてオブジェクトが入っているので、例外は起きない。\n\n（根拠：Java言語仕様 15.12.4.4。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0172",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "single",
+    "question": "親クラス型の変数から、子クラスだけにあるメソッドを呼んでいる次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Vehicle {\n  void move() {\n    System.out.println(\"move\");\n  }\n}\n\nclass Car extends Vehicle {\n  void move() {\n    System.out.println(\"drive\");\n  }\n\n  void honk() {\n    System.out.println(\"beep\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Vehicle v = new Car();\n    v.move();\n    v.honk();\n  }\n}",
+    "choices": [
+      "コンパイルエラー",
+      "drive と beep が表示される",
+      "move と beep が表示される",
+      "drive が表示されたあと、実行時に例外が発生する"
+    ],
+    "answer": [0],
+    "explanation": "正解は『コンパイルエラー』。どのメソッドを呼べるかは、変数の型（Vehicle）で決まる。Vehicle には honk メソッドがないので、中身が Car のオブジェクトでも v.honk() はコンパイルエラーになる。\n\n・『drive と beep が表示される』：中身が Car でも、Vehicle 型の変数から honk は呼べない。コンパイルの時点でエラーになるので、何も表示されない。\n・『move と beep が表示される』：コンパイルできないうえ、仮に move を呼べても実行されるのは Car の move（drive）。\n・『drive が表示されたあと、実行時に例外が発生する』：呼べないメソッドはコンパイラが見つけるので、実行まで進まない。\n\n（根拠：Java言語仕様 15.12.1。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0173",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "single",
+    "question": "インタフェース型の配列を受け取るメソッドを使った次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "interface Shape {\n  int area();\n}\n\nclass Square implements Shape {\n  public int area() {\n    return 3 * 3;\n  }\n}\n\nclass Rect implements Shape {\n  public int area() {\n    return 2 * 5;\n  }\n}\n\npublic class Main {\n  static int total(Shape[] shapes) {\n    int sum = 0;\n    for (Shape s : shapes) {\n      sum += s.area();\n    }\n    return sum;\n  }\n\n  public static void main(String[] args) {\n    Shape[] shapes = { new Square(), new Rect() };\n    System.out.println(total(shapes));\n  }\n}",
+    "choices": [
+      "9",
+      "19",
+      "コンパイルエラー",
+      "10"
+    ],
+    "answer": [1],
+    "explanation": "正解は『19』。total メソッドは Shape 型で書かれているが、s.area() では実際のオブジェクトの area が呼ばれる。Square の 9 と Rect の 10 を足して 19 になる。\n\n・『9』：Square の面積だけ。for 文で Rect の area も呼ばれて足される。\n・『コンパイルエラー』：Square と Rect は Shape を実装しているので、Shape 型の配列に入れられる。インタフェースは new できないが、配列の型としては使える。\n・『10』：Rect の面積だけ。Square の area も呼ばれて足される。\n\n（根拠：Java言語仕様 15.12.4.4。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0174",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "single",
+    "question": "オブジェクト指向の「ポリモフィズム（多態性）」の説明として正しいものはどれか。",
+    "code": "",
+    "choices": [
+      "変数の型が同じなら、どのオブジェクトを入れても、必ず同じ処理が実行されること",
+      "フィールドを private にして、メソッドを通してだけ値を読み書きさせること",
+      "同じメソッドの呼び出しでも、実際のオブジェクトの種類によって、異なる処理が実行されること",
+      "1つのクラスの定義をもとに、new で同じ種類のオブジェクトを複数作れること"
+    ],
+    "answer": [2],
+    "explanation": "正解は『同じメソッドの呼び出しでも、実際のオブジェクトの種類によって、異なる処理が実行されること』。同じ親クラス（またはインタフェース）の型で同じメソッドを呼んでも、子クラスごとに違う動きをする。\n\n・『変数の型が同じなら、どのオブジェクトを入れても、必ず同じ処理が実行されること』：実行されるのは実際のオブジェクトのメソッドなので、入っているオブジェクトによって処理が変わる。\n・『フィールドを private にして、メソッドを通してだけ値を読み書きさせること』：これはカプセル化（データ隠蔽）の説明。\n・『1つのクラスの定義をもとに、new で同じ種類のオブジェクトを複数作れること』：クラスとインスタンスの関係の説明で、ポリモフィズムではない。\n\n（根拠：The Java Tutorials「Polymorphism」、Java言語仕様 15.12.4.4）",
+    "verified": true
+  },
+  {
+    "id": "q0175",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "single",
+    "question": "親クラスのメソッドの中から、子クラスでオーバーライドされたメソッドを呼んでいる次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "class Staff {\n  String role() {\n    return \"staff\";\n  }\n\n  void introduce() {\n    System.out.println(\"I am \" + role());\n  }\n}\n\nclass Manager extends Staff {\n  String role() {\n    return \"manager\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Staff s = new Manager();\n    s.introduce();\n  }\n}",
+    "choices": [
+      "I am staff",
+      "コンパイルエラー",
+      "実行時に例外が発生する",
+      "I am manager"
+    ],
+    "answer": [3],
+    "explanation": "正解は『I am manager』。introduce は Staff クラスに書かれているが、中の role() で実行されるのは、実際のオブジェクト（Manager）の role。親クラスのメソッドの中から呼んでも、ポリモフィズムがはたらく。\n\n・『I am staff』：introduce が Staff に書かれていても、呼ばれる role は Staff のものとは限らない。オブジェクトが Manager なので Manager の role が実行される。\n・『コンパイルエラー』：Manager は introduce を書いていないが、Staff から受け継いでいるので s.introduce() は呼べる。\n・『実行時に例外が発生する』：s には Manager のオブジェクトが入っていて、例外になる処理はない。\n\n（根拠：Java言語仕様 15.12.4.4。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0176",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "multi",
+    "question": "インタフェース Payment を実装した Card クラスを使う次のコードの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "interface Payment {\n  int pay(int price);\n}\n\nclass Card implements Payment {\n  public int pay(int price) {\n    return price;\n  }\n\n  int point(int price) {\n    return price / 100;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Payment p = new Card();\n    Card c = new Card();\n    /* ここ */\n  }\n}",
+    "choices": [
+      "System.out.println(p.pay(500));",
+      "System.out.println(c.point(500));",
+      "System.out.println(p.point(500));",
+      "Payment q = new Payment();",
+      "Payment q = c; System.out.println(q.point(500));"
+    ],
+    "answer": [0, 1],
+    "explanation": "正解は『System.out.println(p.pay(500));』と『System.out.println(c.point(500));』。呼べるメソッドは変数の型で決まる。pay は Payment にあるので p から呼べ、point は Card にあるので Card 型の c から呼べる。\n\n・『System.out.println(p.point(500));』：p の型は Payment で、Payment には point がない。中身が Card でもコンパイルエラー。\n・『Payment q = new Payment();』：インタフェースは new でオブジェクトを作れないのでコンパイルエラー。\n・『Payment q = c; System.out.println(q.point(500));』：Card のオブジェクトを Payment 型の変数に入れるところまではよいが、q の型は Payment なので point は呼べずコンパイルエラー。\n\n（根拠：Java言語仕様 15.9.1、15.12.1。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0177",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "multi",
+    "question": "親クラス型の変数に子クラスのオブジェクトを入れて、その変数からメソッドを呼ぶときの説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "呼べるメソッドは、変数に入っているオブジェクトの型で決まる",
+      "子クラスでオーバーライドしたメソッドを呼んでも、親クラスのメソッドが実行される",
+      "呼べるメソッドは変数の型（親クラス）で決まり、子クラスにしかないメソッドは呼べない",
+      "子クラスでオーバーライドしたメソッドを呼ぶと、子クラスのメソッドが実行される",
+      "親クラス型の変数には、親クラスのオブジェクトしか入れられない"
+    ],
+    "answer": [2, 3],
+    "explanation": "正解は『呼べるメソッドは変数の型（親クラス）で決まり、子クラスにしかないメソッドは呼べない』と『子クラスでオーバーライドしたメソッドを呼ぶと、子クラスのメソッドが実行される』。「呼べるかどうか」はコンパイルのときに変数の型で決まり、「どれが実行されるか」は実行のときに実際のオブジェクトで決まる。\n\n・『呼べるメソッドは、変数に入っているオブジェクトの型で決まる』：呼べるかどうかを決めるのは変数の型。オブジェクトの型で決まるのは、実行されるメソッドのほう。\n・『子クラスでオーバーライドしたメソッドを呼んでも、親クラスのメソッドが実行される』：実行されるのは実際のオブジェクト（子クラス）のメソッド。\n・『親クラス型の変数には、親クラスのオブジェクトしか入れられない』：子クラスのオブジェクトも、そのまま親クラス型の変数に入れられる。\n\n（根拠：Java言語仕様 5.2、15.12.1、15.12.4.4）",
+    "verified": true
+  },
+  {
+    "id": "q0178",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "multi",
+    "question": "インタフェース Notifier を使った次のコードについて、正しい説明を2つ選べ。",
+    "code": "interface Notifier {\n  void send(String msg);\n}\n\nclass Mail implements Notifier {\n  public void send(String msg) {\n    System.out.println(\"Mail:\" + msg);\n  }\n}\n\nclass Sms implements Notifier {\n  public void send(String msg) {\n    System.out.println(\"SMS:\" + msg);\n  }\n}\n\npublic class Main {\n  static void sendAll(Notifier[] list, String msg) {\n    for (Notifier n : list) {\n      n.send(msg);\n    }\n  }\n\n  public static void main(String[] args) {\n    Notifier[] list = { new Mail(), new Sms(), new Mail() };\n    sendAll(list, \"Hi\");\n  }\n}",
+    "choices": [
+      "実行すると、Mail:Hi、SMS:Hi、Mail:Hi の順に3行表示される",
+      "Notifier はインタフェースなので、Notifier 型の配列は作れず、コンパイルエラーになる",
+      "Notifier の send には { } がないので、n.send(msg) を実行すると例外が発生する",
+      "Mail と Sms は別のクラスなので、同じ配列に入れることはできない",
+      "Notifier を実装した新しいクラスを作れば、sendAll メソッドを書き換えずに、そのクラスのオブジェクトも渡せる"
+    ],
+    "answer": [0, 4],
+    "explanation": "正解は『実行すると、Mail:Hi、SMS:Hi、Mail:Hi の順に3行表示される』と『Notifier を実装した新しいクラスを作れば、sendAll メソッドを書き換えずに、そのクラスのオブジェクトも渡せる』。n.send(msg) では、配列に入っている実際のオブジェクトの send が順に実行される。sendAll は Notifier 型で書かれているので、Notifier を実装したクラスなら何でも受け取れる。これがポリモフィズムの利点。\n\n・『Notifier はインタフェースなので、Notifier 型の配列は作れず、コンパイルエラーになる』：インタフェースは new でオブジェクトを作れないだけで、変数や配列の型には使える。\n・『Notifier の send には { } がないので、n.send(msg) を実行すると例外が発生する』：実行されるのは Mail や Sms で中身を書いた send なので、例外は起きない。\n・『Mail と Sms は別のクラスなので、同じ配列に入れることはできない』：どちらも Notifier を実装しているので、Notifier 型の配列に一緒に入れられる。\n\n（根拠：Java言語仕様 9.1.4、10.6、15.12.4.4。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0179",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "multi",
+    "question": "Animal 型の引数を受け取る call メソッドがある次のコードの「/* ここ */」に入れたとき、実行すると Bark と表示されるものを2つ選べ。",
+    "code": "class Animal {\n  void cry() {\n    System.out.println(\"...\");\n  }\n}\n\nclass Dog extends Animal {\n  void cry() {\n    System.out.println(\"Bark\");\n  }\n}\n\nclass Puppy extends Dog {\n}\n\npublic class Main {\n  static void call(Animal a) {\n    a.cry();\n  }\n\n  public static void main(String[] args) {\n    /* ここ */\n  }\n}",
+    "choices": [
+      "Animal a = new Animal(); call(a);",
+      "Animal a = new Dog(); call(a);",
+      "call(new Puppy());",
+      "Dog d = new Animal(); call(d);",
+      "Animal a = new Dog(); a = new Animal(); call(a);"
+    ],
+    "answer": [1, 2],
+    "explanation": "正解は『Animal a = new Dog(); call(a);』と『call(new Puppy());』。call の中の a.cry() では、実際に渡されたオブジェクトの cry が実行される。Dog は cry をオーバーライドしているので Bark。Puppy は cry を書いていないが Dog の cry を受け継いでいるので、これも Bark。\n\n・『Animal a = new Animal(); call(a);』：渡したオブジェクトが Animal なので、Animal の cry が実行されて ... と表示される。\n・『Dog d = new Animal(); call(d);』：親クラスのオブジェクトは、子クラス型の変数にそのままでは入れられないのでコンパイルエラー。\n・『Animal a = new Dog(); a = new Animal(); call(a);』：call を呼ぶときには a に Animal のオブジェクトが入り直しているので、... と表示される。\n\n（根拠：Java言語仕様 5.2、8.4.8、15.12.4.4。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0180",
+    "category": "オブジェクト指向の概念",
+    "topic": "ポリモフィズム",
+    "type": "multi",
+    "question": "ポリモフィズム（多態性）を使ってプログラムを書く利点として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "どのメソッドが実行されるかが、すべてコンパイルのときに変数の型だけで決まる",
+      "子クラスにしかないメソッドも、親クラス型の変数からそのまま呼べるようになる",
+      "フィールドを private にしなくても、ほかのクラスから値を変えられなくなる",
+      "親クラスやインタフェースの型で処理を書けば、種類の違うオブジェクトを同じ書き方でまとめて扱える",
+      "新しい子クラスを追加しても、親クラスの型で書いた呼び出し側のコードは変えずに使える"
+    ],
+    "answer": [3, 4],
+    "explanation": "正解は『親クラスやインタフェースの型で処理を書けば、種類の違うオブジェクトを同じ書き方でまとめて扱える』と『新しい子クラスを追加しても、親クラスの型で書いた呼び出し側のコードは変えずに使える』。呼び出す側は親クラスやインタフェースの型だけを知っていればよく、実際の動きはそれぞれのオブジェクトが決める。\n\n・『どのメソッドが実行されるかが、すべてコンパイルのときに変数の型だけで決まる』：オーバーライドされたメソッドのどれが実行されるかは、実行のときに実際のオブジェクトで決まる。\n・『子クラスにしかないメソッドも、親クラス型の変数からそのまま呼べるようになる』：呼べるメソッドは変数の型で決まるので、親クラスにないメソッドは呼べない。\n・『フィールドを private にしなくても、ほかのクラスから値を変えられなくなる』：ポリモフィズムとは関係がない。ほかのクラスからの読み書きを防ぐのは private（カプセル化）。\n\n（根拠：The Java Tutorials「Polymorphism」、Java言語仕様 15.12.1、15.12.4.4）",
+    "verified": true
   }
 ]
