@@ -1934,5 +1934,179 @@
     "answer": [3, 4],
     "explanation": "正解は『条件 x < 20 が true になるのは2回』と『count は 3 になる』。x は 1 → 3 → 9 → 27 と変わる。{ }の中を実行するたびに条件を調べ、x が 3 と 9 のときは true、27 のときは false になってループを抜ける。{ }の中は3回実行されるので count は 3。出力は「27 3」。\n\n・『{ }の中は2回実行される』：最初の1回は条件を調べる前に実行されるので、true の2回と合わせて3回実行される。\n・『条件 x < 20 は4回調べられる』：条件を調べるのは{ }の中を実行したあとだけなので、3回。\n・『ループのあとの x は 9 になる』：9 < 20 は true なので、もう1回実行されて 27 になる。\n\n（根拠：Java言語仕様 14.13。javacで実際にコンパイル・実行して確認。）",
     "verified": true
+  },
+  {
+    "id": "q0141",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int count = 0;\n    for (int i = 0; i < 3; i++) {\n      for (int j = i; j < 3; j++) {\n        count++;\n      }\n    }\n    System.out.println(count);\n  }\n}",
+    "choices": [
+      "6",
+      "9",
+      "3",
+      "1"
+    ],
+    "answer": [0],
+    "explanation": "正解は『6』。内側のループは j = i から始まるので、外側の i によって回数が変わる。i が 0 のときは j が 0、1、2 の3回、i が 1 のときは 1、2 の2回、i が 2 のときは 2 の1回で、合計 3 + 2 + 1 = 6 回 count++ が実行される。\n\n・『9』：内側が毎回 j = 0 から始まる場合の回数（3 × 3）。j は i から始まるので、内側の回数はだんだん減る。\n・『3』：外側のループの回数。count++ は内側のループの中にあるので、内側の回数を合計する。\n・『1』：最後の i が 2 のときの内側の回数。count は外側のループの前で一度だけ 0 にしているので、毎回の回数が足されていく。\n\n（根拠：Java言語仕様 14.14.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0142",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    for (int i = 1; i <= 3; i++) {\n      for (int j = 1; j <= 3; j++) {\n        if (j == 2) break;\n        System.out.print(i + \"\" + j + \" \");\n      }\n    }\n  }\n}",
+    "choices": [
+      "11 21 31",
+      "11",
+      "11 13 21 23 31 33",
+      "11 12 21 22 31 32"
+    ],
+    "answer": [0],
+    "explanation": "正解は『11 21 31』。ラベルのない break は、その break を囲んでいる一番内側のループだけを終わらせる。ここでは内側の for（j のループ）だけが終わり、外側の for は続く。そのため、どの i でも j が 1 のときだけ出力され、j が 2 になると内側を抜けて次の i に進む。\n\n・『11』：外側のループまで終わった場合の出力。break で終わるのは内側のループだけ。\n・『11 13 21 23 31 33』：break ではなく continue だった場合の出力。break は内側のループをその場で終わらせるので、j が 3 のときは実行されない。\n・『11 12 21 22 31 32』：j が 2 のときも出力されると考えた場合の出力。if (j == 2) break; は出力より前にあるので、j が 2 のときは出力されずに内側のループを抜ける。\n\n（根拠：Java言語仕様 14.15。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0143",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "single",
+    "question": "次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    outer:\n    for (int i = 0; i < 3; i++) {\n      for (int j = 0; j < 3; j++) {\n        if (j > i) continue outer;\n        System.out.print(\"[\" + i + j + \"]\");\n      }\n    }\n  }\n}",
+    "choices": [
+      "[00]",
+      "[00][10][11][20][21][22]",
+      "[00][11][22]",
+      "[00][01][02][10][11][12][20][21][22]"
+    ],
+    "answer": [1],
+    "explanation": "正解は『[00][10][11][20][21][22]』。continue outer; は、outer というラベルが付いた外側の for の「次の繰り返し」に進む。内側のループの残りは飛ばされるが、外側のループは i++ をして続く。j が i より大きくなった時点で次の i に進むので、i が 0 のときは [00]、1 のときは [10][11]、2 のときは [20][21][22] が出力される。\n\n・『[00]』：break outer; だった場合の出力。continue outer; は外側のループを終わらせず、次の i に進む。\n・『[00][11][22]』：j と i が同じときだけ出力されると考えた場合の出力。continue outer; が実行されるのは j が i より大きいときだけで、j が i より小さいときも出力される。\n・『[00][01][02][10][11][12][20][21][22]』：continue outer; がない場合の出力。j > i が true になったときは、出力より先に continue outer; が実行されるので、[01] などは出力されない。\n\n（根拠：Java言語仕様 14.7、14.16。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0144",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int total = 0;\n    int k = 0;\n    int n = 1;\n    while (n <= 3) {\n      while (k < 3) {\n        total += n;\n        k++;\n      }\n      n++;\n    }\n    System.out.println(total);\n  }\n}",
+    "choices": [
+      "18",
+      "3",
+      "コンパイルエラー",
+      "6"
+    ],
+    "answer": [1],
+    "explanation": "正解は『3』。k は外側の while の前で一度だけ 0 にしているので、外側が次の繰り返しに進んでも k は 0 に戻らない。n が 1 のときに内側で total += 1 が3回実行されて total は 3、k は 3 になる。n が 2、3 のときは k < 3 がはじめから false なので、内側は1回も実行されない。\n\n・『18』：int k = 0; を外側の while の中（内側の while の前）に書いた場合の値。毎回 k が 0 に戻り、3 × 1 + 3 × 2 + 3 × 3 = 18 になる。\n・『コンパイルエラー』：k は外側の while の前で宣言しているので、内側の while でも使える。\n・『6』：内側が、外側の繰り返しごとに1回ずつ実行されると考えた場合の値（1 + 2 + 3）。内側の { } の中は、k < 3 が true の間は続けて実行される。\n\n（根拠：Java言語仕様 14.12。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0145",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int sum = 0;\n    loop:\n    for (int i = 1; i <= 3; i++) {\n      for (int j = 1; j <= 3; j++) {\n        if (i * j == 4) break loop;\n        sum += j;\n      }\n    }\n    System.out.println(sum);\n  }\n}",
+    "choices": [
+      "6",
+      "13",
+      "7",
+      "コンパイルエラー"
+    ],
+    "answer": [2],
+    "explanation": "正解は『7』。break loop; は、loop というラベルが付いた外側の for ごと終わらせる。i が 1 のときは j が 1、2、3 で sum は 6。i が 2 のときは j が 1 で sum は 7 になり、j が 2 で i * j が 4 になって break loop; が実行され、両方のループが終わる。\n\n・『6』：i が 1 のときだけの合計。i が 2、j が 1 のときは i * j が 2 なので、sum += j が実行される。\n・『13』：ラベルのない break だった場合の値。内側だけが終わって i が 3 に進み、3 × 1、3 × 2、3 × 3 はどれも 4 ではないので、1 + 2 + 3 が足されて 13 になる。\n・『コンパイルエラー』：ラベルは「名前:」の形でループの前に書け、break ラベル名; でそのループを抜けられる。loop はJavaのキーワードではないので、ラベルの名前に使える。\n\n（根拠：Java言語仕様 14.7、14.15。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0146",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "single",
+    "question": "次のコードをコンパイル・実行したときの結果として正しいものはどれか。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    outer:\n    for (int i = 0; i < 2; i++) {\n      System.out.print(i);\n    }\n    for (int j = 0; j < 2; j++) {\n      if (j == 1) continue outer;\n      System.out.print(j);\n    }\n  }\n}",
+    "choices": [
+      "010",
+      "01",
+      "0101",
+      "コンパイルエラー"
+    ],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。continue に付けるラベルは、その continue を囲んでいる（外側にある）ループのラベルでなければならない。outer は1つ目の for に付いているが、continue outer; は2つ目の for の中にあり、1つ目の for に囲まれていない（ループが入れ子になっていない）。そのためラベル outer が見つからず、コンパイルエラーになる。\n\n・『010』：continue outer; を continue; にした場合の出力。ラベルが使えないので、実行まで進まない。\n・『01』：1つ目の for だけの出力。コンパイルできないので、何も出力されない。\n・『0101』：continue outer; で1つ目の for に戻れると考えた場合の出力。ラベルの付いたループの外から、そのループに戻ることはできない。\n\n（根拠：Java言語仕様 14.16。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0147",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "multi",
+    "question": "次のコードについての説明として正しいものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int i = 0;\n    int count = 0;\n    while (i < 3) {\n      int j = 0;\n      while (j < i) {\n        count++;\n        j++;\n      }\n      i++;\n    }\n    System.out.println(count);\n  }\n}",
+    "choices": [
+      "出力は 3 になる",
+      "内側の while の { } の中は、合計 6 回実行される",
+      "i が 0 のとき、内側の while の { } の中は1回も実行されない",
+      "int j = 0; を外側の while の前に移しても、出力は変わらない",
+      "内側の条件 j < i は、合計 3 回調べられる"
+    ],
+    "answer": [0, 2],
+    "explanation": "正解は『出力は 3 になる』と『i が 0 のとき、内側の while の { } の中は1回も実行されない』。int j = 0; は外側の while の中にあるので、i が変わるたびに j は 0 からやり直しになる。内側の { } の中は、i が 0 のときは 0 < 0 が false なので0回、i が 1 のときは1回、i が 2 のときは2回実行され、count は 0 + 1 + 2 = 3 になる。\n\n・『内側の while の { } の中は、合計 6 回実行される』：6 は条件 j < i を調べた回数。{ } の中が実行されるのは条件が true のときだけで、合計3回。\n・『int j = 0; を外側の while の前に移しても、出力は変わらない』：前に移すと j が 0 に戻らなくなる。i が 2 のときは j が 1 から始まるので1回しか実行されず、出力は 2 になる。\n・『内側の条件 j < i は、合計 3 回調べられる』：条件は true になるたびに調べ直され、最後に false になるときも1回調べる。i が 0、1、2 のとき、それぞれ1回、2回、3回で合計6回。\n\n（根拠：Java言語仕様 14.12。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0148",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れて実行したとき、* が合計6個出力されるものを2つ選べ。",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    for (int i = 0; i < 3; i++) {\n      for (int j = 0; /* ここ */; j++) {\n        System.out.print(\"*\");\n      }\n      System.out.println();\n    }\n  }\n}",
+    "choices": [
+      "j < 3",
+      "j <= i",
+      "j < i",
+      "j < 3 - i",
+      "j <= 3 - i"
+    ],
+    "answer": [1, 3],
+    "explanation": "正解は『j <= i』と『j < 3 - i』。内側のループの回数は、外側の i が 0、1、2 のときにそれぞれ何回になるかを足して数える。j <= i は 1 + 2 + 3 = 6回、j < 3 - i は 3 + 2 + 1 = 6回なので、どちらも * は合計6個になる。\n\n・『j < 3』：i に関係なく毎回3回なので、3 × 3 = 9個。\n・『j < i』：0 + 1 + 2 = 3個。i が 0 のときは1回も実行されない。\n・『j <= 3 - i』：4 + 3 + 2 = 9個。\n\n（根拠：Java言語仕様 14.14.1。各選択肢をjavacでコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0149",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "multi",
+    "question": "ループのネスティング（入れ子）で使う break と continue、ラベルの説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "ラベルは一番外側のループにしか付けられない",
+      "ラベルのない break を内側のループで実行すると、外側のループもまとめて終わる",
+      "ラベルのない continue を内側のループで実行すると、内側のループの次の繰り返しに進む",
+      "ラベル付きの continue（continue ラベル名;）は、そのラベルが付いたループを終わらせて、そのループの次の文に進む",
+      "ラベル付きの break（break ラベル名;）は、そのラベルが付いたループを終わらせて、そのループの次の文に進む"
+    ],
+    "answer": [2, 4],
+    "explanation": "正解は『ラベルのない continue を内側のループで実行すると、内側のループの次の繰り返しに進む』と『ラベル付きの break（break ラベル名;）は、そのラベルが付いたループを終わらせて、そのループの次の文に進む』。ラベルのない break と continue は、それを囲む一番内側のループに効く。ラベルを付けると、そのラベルが付いた外側のループに効かせることができる。\n\n・『ラベルは一番外側のループにしか付けられない』：ラベルは内側のループにも、ループ以外の文にも付けられる。\n・『ラベルのない break を内側のループで実行すると、外側のループもまとめて終わる』：ラベルのない break が終わらせるのは、一番内側のループだけ。外側のループは続く。\n・『ラベル付きの continue（continue ラベル名;）は、そのラベルが付いたループを終わらせて、そのループの次の文に進む』：continue ラベル名; はそのループを終わらせず、そのループの次の繰り返しに進む。ループを終わらせるのは break ラベル名;。\n\n（根拠：Java言語仕様 14.7、14.15、14.16）",
+    "verified": true
+  },
+  {
+    "id": "q0150",
+    "category": "ループ文",
+    "topic": "ループのネスティング",
+    "type": "multi",
+    "question": "ループのネスティング（入れ子）を使った次のコードのうち、コンパイルエラーになるものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "for (int i = 0; i < 2; i++) { for (int i = 0; i < 2; i++) { } }",
+      "for (int i = 0; i < 2; i++) { for (int j = 0; j < 2; j++) { } System.out.print(j); }",
+      "for (int i = 0; i < 2; i++) { for (int j = 0; j < 2; j++) { } } for (int j = 0; j < 2; j++) { }",
+      "a: for (int i = 0; i < 2; i++) { b: for (int j = 0; j < 2; j++) { continue a; } }",
+      "for (int i = 0; i < 2; i++) { int j = 0; while (j < 2) { j++; } }"
+    ],
+    "answer": [0, 1],
+    "explanation": "正解は『for (int i = 0; i < 2; i++) { for (int i = 0; i < 2; i++) { } }』と『for (int i = 0; i < 2; i++) { for (int j = 0; j < 2; j++) { } System.out.print(j); }』。外側の for で宣言した i は内側のループの中でも有効なので、内側で同じ名前の i をもう一度宣言するとコンパイルエラーになる。また内側の for で宣言した j は内側の for の中でしか使えないので、その外で j を使うとコンパイルエラーになる。\n\n・『for (int i = 0; i < 2; i++) { for (int j = 0; j < 2; j++) { } } for (int j = 0; j < 2; j++) { }』：1つ目の j は、その for が終わると使えなくなるので、あとの for で同じ名前の j を宣言できる。\n・『a: for (int i = 0; i < 2; i++) { b: for (int j = 0; j < 2; j++) { continue a; } }』：continue a; は、自分を囲んでいる外側のループのラベル a を指しているのでコンパイルできる。使っていないラベル b があってもエラーにはならない。\n・『for (int i = 0; i < 2; i++) { int j = 0; while (j < 2) { j++; } }』：外側の for の中で宣言した j を、内側の while で使える。\n\n（根拠：Java言語仕様 6.3、6.4、14.16。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
   }
 ]
