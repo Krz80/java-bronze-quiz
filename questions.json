@@ -4114,5 +4114,182 @@
     "explanation": "正解は『Unit[] units = { new Soldier(), new Knight(), new Soldier() };』と『Unit[] units = new Unit[3]; / units[0] = new Knight(); / units[1] = new Soldier(); / units[2] = new Soldier();』。どちらも Soldier（3）が2つと Knight（5）が1つで、3 + 5 + 3 = 11。sum の中の u.power() は、配列に入っている実際のオブジェクトのメソッドが実行される。\n\n・『Unit[] units = { new Knight(), new Knight() };』：コンパイル・実行はできるが、5 + 5 = 10 と表示される。\n・『Unit[] units = { new Unit(), new Knight(), new Soldier() };』：Unit はインタフェースなので new Unit() はできずコンパイルエラー。\n・『Soldier[] units = { new Soldier(), new Knight(), new Soldier() };』：Knight は Soldier ではないので、Soldier 型の配列には入れられずコンパイルエラー。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 9.1.1.1、10.6、15.9.1、15.12.4.4）",
     "args": [],
     "verified": true
+  },
+  {
+    "id": "q0271",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "single",
+    "question": "親クラス型の変数をダウンキャストする次のコードを実行したときの結果として正しいものはどれか。",
+    "code": "class Animal {\n}\n\nclass Dog extends Animal {\n}\n\nclass Cat extends Animal {\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.print(\"A\");\n    Animal a = new Cat();\n    Dog d = (Dog) a;\n    System.out.print(\"B\");\n  }\n}",
+    "choices": [
+      "AB",
+      "A と表示されたあと、例外 ClassCastException が発生する",
+      "コンパイルエラー",
+      "何も表示されずに、例外 ClassCastException が発生する"
+    ],
+    "answer": [1],
+    "explanation": "正解は『A と表示されたあと、例外 ClassCastException が発生する』。変数 a の型は Animal で、Dog は Animal の子クラスなので、(Dog) a のダウンキャストはコンパイルできる。しかし a が指している実際のオブジェクトは Cat で Dog ではないため、実行時にキャストが失敗して ClassCastException が発生する。キャストの前の print(\"A\") はもう実行されているので A は表示される。\n\n・『AB』：キャストの行で例外が発生してプログラムが止まるので、B は表示されない。\n・『コンパイルエラー』：コンパイラは変数の型（Animal）だけを見る。Animal から Dog へは親子関係があるのでキャストを書けばコンパイルできる。\n・『何も表示されずに、例外 ClassCastException が発生する』：例外はキャストの行で起きるので、その前に実行した A は表示される。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 5.5、15.16）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0272",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "single",
+    "question": "継承関係のないクラスへキャストしている次のコードを実行したときの結果として正しいものはどれか。",
+    "code": "class Pen {\n}\n\nclass Book {\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    System.out.print(\"start \");\n    Pen p = new Pen();\n    Book b = (Book) p;\n    System.out.print(\"done\");\n  }\n}",
+    "choices": [
+      "start done",
+      "start と表示されたあと、例外 ClassCastException が発生する",
+      "done",
+      "コンパイルエラー"
+    ],
+    "answer": [3],
+    "explanation": "正解は『コンパイルエラー』。Pen と Book には親子関係（継承関係）がないので、Pen 型の値を Book にキャストすることは絶対にできない。コンパイラがこれを見つけて、コンパイルエラーにする。\n\n・『start done』：コンパイルできないので、実行もされない。\n・『start と表示されたあと、例外 ClassCastException が発生する』：ClassCastException は、親子関係があってコンパイルは通るが、実際のオブジェクトの型が合わないときに実行時に起きる。今回はコンパイルの時点でエラーになる。\n・『done』：コンパイルできないので、何も表示されない。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 5.5、15.16）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0273",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "single",
+    "question": "子クラスのオブジェクトを親クラス型の変数で扱う次のコードを実行したときの結果として正しいものはどれか。",
+    "code": "class Phone {\n  void call() {\n    System.out.print(\"call \");\n  }\n}\n\nclass SmartPhone extends Phone {\n  void photo() {\n    System.out.print(\"photo \");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Phone p = new SmartPhone();\n    p.call();\n    p.photo();\n  }\n}",
+    "choices": [
+      "コンパイルエラー",
+      "call photo",
+      "call",
+      "call と表示されたあと、例外が発生する"
+    ],
+    "answer": [0],
+    "explanation": "正解は『コンパイルエラー』。Phone p = new SmartPhone(); はアップキャストなのでキャストなしで代入できる。しかし、変数 p の型は Phone なので、p から呼べるのは Phone にあるメソッドだけ。photo() は Phone にないので、p.photo() はコンパイルエラーになる。呼びたいときは ((SmartPhone) p).photo() のようにダウンキャストする。\n\n・『call photo』：実際のオブジェクトが SmartPhone でも、呼べるメソッドは変数の型で決まるので、コンパイルできない。\n・『call』：コンパイルできないので、何も表示されない。\n・『call と表示されたあと、例外が発生する』：実行時ではなく、コンパイルの時点でエラーになる。\n\njavacで実際にコンパイルして確認。（根拠：Java言語仕様 5.2、15.12.1）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0274",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "single",
+    "question": "instanceof で型を確かめてからキャストする次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Shape {\n}\n\nclass Circle extends Shape {\n  int size() {\n    return 10;\n  }\n}\n\nclass Square extends Shape {\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Shape[] shapes = { new Circle(), new Square(), null, new Shape() };\n    int count = 0;\n    for (Shape s : shapes) {\n      if (s instanceof Shape) {\n        count += 1;\n      }\n      if (s instanceof Circle) {\n        count += ((Circle) s).size();\n      }\n    }\n    System.out.println(count);\n  }\n}",
+    "choices": [
+      "12",
+      "例外 NullPointerException が発生する",
+      "13",
+      "14"
+    ],
+    "answer": [2],
+    "explanation": "正解は『13』。instanceof は、実際のオブジェクトがその型か、その型の子クラスなら true になる。Circle は Shape の子クラスなので s instanceof Shape も true になり、Circle で 1 + 10 = 11。Square と Shape はそれぞれ 1 ずつ足されて 11 + 1 + 1 = 13。null に対する instanceof は例外にならず false になるので、null の要素では何も足されない。\n\n・『12』：Circle のオブジェクトも s instanceof Shape が true になることを見落とすと 12 になる。\n・『例外 NullPointerException が発生する』：null instanceof ○○ は例外ではなく false になる。\n・『14』：null の要素は instanceof Shape が false なので、1 は足されない。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 15.16、15.20.2）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0275",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "single",
+    "question": "オーバーライドしたメソッドを、キャストした変数から呼び出す次のコードを実行したときの出力として正しいものはどれか。",
+    "code": "class Base {\n  String who() {\n    return \"Base\";\n  }\n}\n\nclass Derived extends Base {\n  String who() {\n    return \"Derived\";\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Derived d = new Derived();\n    Base b = (Base) d;\n    Object o = b;\n    System.out.println(b.who() + \" \" + ((Base) o).who());\n  }\n}",
+    "choices": [
+      "Derived Derived",
+      "Base Base",
+      "Derived Base",
+      "コンパイルエラー"
+    ],
+    "answer": [0],
+    "explanation": "正解は『Derived Derived』。キャストは変数の型（どう扱うか）を変えるだけで、オブジェクトそのものは Derived のまま変わらない。オーバーライドしたメソッドは実際のオブジェクトのものが実行されるので、b.who() も ((Base) o).who() も Derived の who() が実行される。\n\n・『Base Base』：Base にキャストしても、オブジェクトが Base に作り変えられるわけではない。\n・『Derived Base』：Object 型から Base 型にキャストしても、実行されるのは実際のオブジェクト（Derived）のメソッド。\n・『コンパイルエラー』：(Base) d のアップキャストは書いても書かなくてもよく、Object o = b; もアップキャストなのでキャストなしで代入できる。((Base) o).who() は Base 型として who() を呼ぶのでコンパイルできる。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 5.2、15.16、15.12.4.4）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0276",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "multi",
+    "question": "次のコードの「/* ここ */」に入れたとき、コンパイルでき、実行しても例外が発生せずに OK と表示されるものを2つ選べ。",
+    "code": "class Fruit {\n}\n\nclass Apple extends Fruit {\n}\n\nclass Banana extends Fruit {\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Fruit f = new Apple();\n    /* ここ */\n    System.out.println(\"OK\");\n  }\n}",
+    "choices": [
+      "Apple a = f;",
+      "Banana b = (Banana) f;",
+      "Object o = f;",
+      "Apple a = (Apple) new Fruit();",
+      "Apple a = (Apple) f;"
+    ],
+    "answer": [2, 4],
+    "explanation": "正解は『Object o = f;』と『Apple a = (Apple) f;』。Object はすべてのクラスの親なので、Fruit 型から Object 型へはアップキャストになり、キャストなしで代入できる。(Apple) f は親から子へのダウンキャストで、f が指す実際のオブジェクトは Apple なので、実行しても成功する。\n\n・『Apple a = f;』：親クラス型（Fruit）から子クラス型（Apple）への代入は、キャストを書かないとコンパイルエラー。実際のオブジェクトが Apple でも、コンパイラは変数の型しか見ない。\n・『Banana b = (Banana) f;』：コンパイルはできるが、実際のオブジェクトは Apple なので、実行時に ClassCastException が発生する。\n・『Apple a = (Apple) new Fruit();』：コンパイルはできるが、作ったオブジェクトは Fruit で Apple ではないので、実行時に ClassCastException が発生する。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 4.3.2、5.2、5.5、15.16）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0277",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "multi",
+    "question": "参照型の代入とキャストを行う次のコードで、コンパイルエラーになる行を2つ選べ。",
+    "code": "class Media {\n}\n\nclass Movie extends Media {\n}\n\nclass Music extends Media {\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Movie mv = new Movie();\n    Media m = mv;              // ①\n    Music mu = (Music) m;      // ②\n    Music mu2 = (Music) mv;    // ③\n    Movie mv2 = m;             // ④\n    Object o = (Media) mv;     // ⑤\n  }\n}",
+    "choices": ["①", "②", "③", "④", "⑤"],
+    "answer": [2, 3],
+    "explanation": "正解は『③』と『④』。③は変数 mv の型が Movie で、Movie と Music は兄弟（どちらも Media の子）で親子関係がないので、キャストできずコンパイルエラー。④は親クラス型（Media）から子クラス型（Movie）への代入なので、キャストを書かないとコンパイルエラー。\n\n・『①』：子クラス型（Movie）から親クラス型（Media）への代入はアップキャストなので、キャストなしで書ける。\n・『②』：Media から Music は親子関係があるので、コンパイルはできる（実際に実行すると、オブジェクトが Movie なので ClassCastException になる）。\n・『⑤』：Movie から Media へのアップキャストで、その結果を Object 型に代入するのもアップキャストなので、コンパイルできる。\n\njavacで1行ずつ確かめて確認。（根拠：Java言語仕様 5.2、5.5、15.16）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0278",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "multi",
+    "question": "メソッドの引数で受け取ったオブジェクトを instanceof で確かめてからキャストする次のコードを実行したとき、表示される行を2つ選べ。",
+    "code": "class Ticket {\n  int price() {\n    return 1000;\n  }\n}\n\nclass Discount extends Ticket {\n  int price() {\n    return 800;\n  }\n\n  String note() {\n    return \"割引\";\n  }\n}\n\npublic class Main {\n  static void show(Ticket t) {\n    if (t instanceof Discount) {\n      Discount d = (Discount) t;\n      System.out.println(d.note() + \":\" + d.price());\n    } else {\n      System.out.println(\"通常:\" + t.price());\n    }\n  }\n\n  public static void main(String[] args) {\n    show(new Ticket());\n    show(new Discount());\n  }\n}",
+    "choices": [
+      "通常:1000",
+      "割引:800",
+      "通常:800",
+      "割引:1000",
+      "割引:200"
+    ],
+    "answer": [0, 1],
+    "explanation": "正解は『通常:1000』と『割引:800』。show(new Ticket()) では、t が指すのは Ticket のオブジェクトで Discount ではないので else に進み、Ticket の price() で 1000。show(new Discount()) では t instanceof Discount が true になり、Discount にキャストして note() を呼べる。price() も Discount のものが実行されて 800。\n\n・『通常:800』：Ticket のオブジェクトの price() は 1000。Discount のオブジェクトは if のほうに進むので「通常:」は付かない。\n・『割引:1000』：Discount は price() をオーバーライドしているので、800 になる。\n・『割引:200』：price() は値引きした金額ではなく、Discount の price() が返す 800 をそのまま表示する。\n\njavacで実際にコンパイル・実行して確認。（根拠：Java言語仕様 15.12.4.4、15.16、15.20.2）",
+    "args": [],
+    "verified": true
+  },
+  {
+    "id": "q0279",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "multi",
+    "question": "参照型の型変換（アップキャスト・ダウンキャスト）の説明として、正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "子クラス型の値は、キャストを書かなくても親クラス型の変数に代入できる",
+      "キャストすると、オブジェクトそのものがキャストした型のオブジェクトに作り変えられる",
+      "継承関係のないクラスどうしでも、キャストを書けばコンパイルできる",
+      "親クラス型の値を子クラス型の変数に代入するときは、キャストを書く必要がある",
+      "ダウンキャストは、キャストを書いてコンパイルが通れば、実行時に失敗することはない"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『子クラス型の値は、キャストを書かなくても親クラス型の変数に代入できる』と『親クラス型の値を子クラス型の変数に代入するときは、キャストを書く必要がある』。子クラスのオブジェクトは必ず親クラスとしても扱えるので、子→親（アップキャスト）は自動で変換される。親→子（ダウンキャスト）は失敗するかもしれないので、キャストを書いて明示する必要がある。\n\n・『キャストすると、オブジェクトそのものがキャストした型のオブジェクトに作り変えられる』：キャストで変わるのは扱い方（変数の型）だけで、オブジェクトは作り変えられない。\n・『継承関係のないクラスどうしでも、キャストを書けばコンパイルできる』：親子関係のないクラスどうしのキャストはコンパイルエラーになる。\n・『ダウンキャストは、キャストを書いてコンパイルが通れば、実行時に失敗することはない』：実際のオブジェクトがキャストした型（またはその子クラス）でなければ、実行時に ClassCastException が発生する。\n\n（根拠：Java言語仕様 5.1.5、5.1.6、5.2、5.5、15.16）",
+    "verified": true
+  },
+  {
+    "id": "q0280",
+    "category": "継承とポリモフィズム",
+    "topic": "参照型の型変換",
+    "type": "multi",
+    "question": "Dog が Animal の子クラスで、x が Animal 型の変数のとき、instanceof 演算子を使った x instanceof Dog の説明として正しいものを2つ選べ。",
+    "code": "",
+    "choices": [
+      "変数 x の型が Dog と宣言されているときだけ true になる",
+      "x が指す実際のオブジェクトが Dog か、Dog の子クラスのオブジェクトなら true になる",
+      "x が null のときは、例外 NullPointerException が発生する",
+      "if (x instanceof Dog) の中では、キャストを書かなくても x を Dog 型の変数に代入できる",
+      "x が null のときは false になる"
+    ],
+    "answer": [1, 4],
+    "explanation": "正解は『x が指す実際のオブジェクトが Dog か、Dog の子クラスのオブジェクトなら true になる』と『x が null のときは false になる』。instanceof は変数の型ではなく、実行時に x が指している実際のオブジェクトの型を調べる。x が null のときは例外にならず false になる。\n\n・『変数 x の型が Dog と宣言されているときだけ true になる』：x の型が Animal でも、実際のオブジェクトが Dog なら true になる。\n・『x が null のときは、例外 NullPointerException が発生する』：null に対する instanceof は例外にならず、false になる。\n・『if (x instanceof Dog) の中では、キャストを書かなくても x を Dog 型の変数に代入できる』：instanceof で確かめても x の型は Animal のままなので、Dog d = (Dog) x; のようにキャストを書く必要がある。\n\n（根拠：Java言語仕様 5.2、15.16、15.20.2）",
+    "verified": true
   }
 ]
