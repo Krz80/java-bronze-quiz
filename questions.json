@@ -2955,5 +2955,179 @@
     "answer": [1, 4],
     "explanation": "正解は『call(10.0);』と『call(10L);』。10.0 は double なので double の call が呼ばれて B と表示される。10L は long で、long は int に自動で変換できないが double には自動で変換（拡大変換）できるので、double の call が呼ばれて B と表示される。\n\n・『call(10);』：10 は int なので、int をそのまま受け取る call が選ばれて A と表示される。\n・『call(10, 20);』：int が2つなので、int 2つを受け取る call が呼ばれて C と表示される。\n・『call(10.0, 20);』：引数2つのメソッドは int 2つだけで、double の 10.0 は int に自動で変換できないので、呼び出せるメソッドがなくコンパイルエラーになる。\n\n（根拠：Java言語仕様 5.1.2、5.1.3、15.12.2。各選択肢をjavacでコンパイル・実行して確認。）",
     "verified": true
+  },
+  {
+    "id": "q0201",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "single",
+    "question": "コンストラクタを書いていない Item クラスを使う次のコードを実行したときの出力として、正しいものはどれか。",
+    "code": "class Item {\n  String name;\n  int price;\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Item item = new Item();\n    System.out.println(item.name + \":\" + item.price);\n  }\n}",
+    "choices": [
+      "null:0",
+      ":0",
+      "コンパイルエラー",
+      "実行時に例外が発生する"
+    ],
+    "answer": [0],
+    "explanation": "正解は『null:0』。クラスにコンストラクタを1つも書かないと、コンパイラが引数なしのデフォルトコンストラクタを自動で追加するので、new Item() でオブジェクトを作れる。フィールドは初期値のままで、String の name は null、int の price は 0 になる。\n\n・『:0』：String のフィールドの初期値は空文字 \"\" ではなく null。null を文字列とつなげると「null」という文字になる。\n・『コンパイルエラー』：コンストラクタを書いていないクラスには、デフォルトコンストラクタが追加されるので new Item() と書ける。\n・『実行時に例外が発生する』：null を + で文字列とつなげても例外にはならず、「null」と表示される。\n\n（根拠：Java言語仕様 4.12.5、8.8.9、15.18.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0202",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "single",
+    "question": "引数ありのコンストラクタを持つ Item クラスを使う次のコードについて、正しいものはどれか。",
+    "code": "class Item {\n  String name;\n\n  Item(String name) {\n    this.name = name;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Item a = new Item(\"pen\");\n    Item b = new Item();\n    System.out.println(a.name + b.name);\n  }\n}",
+    "choices": [
+      "pennull と表示される",
+      "コンパイルエラー",
+      "pen と表示される",
+      "実行時に例外が発生する"
+    ],
+    "answer": [1],
+    "explanation": "正解は『コンパイルエラー』。コンストラクタを1つでも書くと、引数なしのデフォルトコンストラクタは自動で追加されなくなる。Item クラスには Item(String name) しかないので、new Item() と書いた行でコンパイルエラーになる。\n\n・『pennull と表示される』：引数なしのコンストラクタがあればこうなるが、自分で書いていないので存在しない。\n・『pen と表示される』：new Item() の行がコンパイルエラーになるので、実行できない。\n・『実行時に例外が発生する』：コンパイルの段階でエラーになるので、実行まで進まない。\n\n（根拠：Java言語仕様 8.8.9、15.9.3。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0203",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "single",
+    "question": "void Counter() を持つ次のコードを実行したときの出力として、正しいものはどれか。",
+    "code": "class Counter {\n  int count = 5;\n\n  void Counter() {\n    count = 10;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Counter c = new Counter();\n    System.out.println(c.count);\n  }\n}",
+    "choices": [
+      "10",
+      "コンパイルエラー",
+      "5",
+      "0"
+    ],
+    "answer": [2],
+    "explanation": "正解は『5』。void Counter() は戻り値の型 void が書いてあるので、コンストラクタではなく、クラスと同じ名前のふつうのメソッドになる。Counter クラスにはコンストラクタが1つもないので、引数なしのデフォルトコンストラクタが追加され、new Counter() ではこのメソッドは呼ばれない。count は宣言のときの 5 のまま。\n\n・『10』：void Counter() はメソッドなので new では呼ばれない。c.Counter() と呼び出したときだけ count が 10 になる。\n・『コンパイルエラー』：クラスと同じ名前のメソッドも定義できる（まぎらわしいので、ふつうは書かない）。\n・『0』：count は宣言のときに 5 で初期化されている。\n\n（根拠：Java言語仕様 8.4、8.8、8.8.9。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0204",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "single",
+    "question": "this(...) で別のコンストラクタを呼ぶ Box クラスを使う次のコードを実行したときの出力として、正しいものはどれか。",
+    "code": "class Box {\n  int w;\n  int h;\n\n  Box() {\n    this(3);\n    System.out.print(\"A\");\n  }\n\n  Box(int w) {\n    this(w, 4);\n    System.out.print(\"B\");\n  }\n\n  Box(int w, int h) {\n    this.w = w;\n    this.h = h;\n    System.out.print(\"C\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Box b = new Box();\n    System.out.println(\" \" + (b.w * b.h));\n  }\n}",
+    "choices": [
+      "ABC 12",
+      "CBA 0",
+      "コンパイルエラー",
+      "CBA 12"
+    ],
+    "answer": [3],
+    "explanation": "正解は『CBA 12』。new Box() で Box() が呼ばれると、最初の this(3) で Box(int w) に移り、その最初の this(w, 4) で Box(int w, int h) に移る。ここで w に 3、h に 4 が入って C が表示され、呼び出し元に戻って B、さらに戻って A が表示される。w * h は 12。\n\n・『ABC 12』：this(...) の呼び出しが終わってから、そのあとの print が実行される。先に表示されるのは一番奥の Box(int w, int h) の C。\n・『CBA 0』：Box(int w, int h) の中で this.w と this.h にフィールドへ値を入れているので、0 にはならない。\n・『コンパイルエラー』：this(...) はどれもコンストラクタの最初の文に書かれているので、正しいコード。\n\n（根拠：Java言語仕様 8.8.7、8.8.7.1。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0205",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "single",
+    "question": "2つのコンストラクタを持つ Point クラスを使う次のコードについて、正しいものはどれか。",
+    "code": "class Point {\n  int x;\n  int y;\n\n  Point() {\n    System.out.print(x);\n    this(1, 2);\n  }\n\n  Point(int x, int y) {\n    this.x = x;\n    this.y = y;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Point p = new Point();\n    System.out.println(p.x + p.y);\n  }\n}",
+    "choices": [
+      "コンパイルエラー",
+      "03 と表示される",
+      "3 と表示される",
+      "実行時に例外が発生する"
+    ],
+    "answer": [0],
+    "explanation": "正解は『コンパイルエラー』。this(...) で同じクラスの別のコンストラクタを呼ぶときは、コンストラクタの最初の文に書かなければならない。Point() では System.out.print(x); のあとに this(1, 2); を書いているので、コンパイルエラーになる。\n\n・『03 と表示される』：print(x) のあとで this(1, 2) が呼ばれる動きを考えた答え。this(...) を最初の文以外に書くこと自体ができない。\n・『3 と表示される』：this(1, 2) が呼ばれて x + y が 3 になる動きを考えた答え。コンパイルできないので表示されない。\n・『実行時に例外が発生する』：コンパイルの段階でエラーになるので、実行まで進まない。\n\n（根拠：Java言語仕様 8.8.7。javacで実際にコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0206",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "single",
+    "question": "コンストラクタの定義について、正しい説明はどれか。",
+    "code": "",
+    "choices": [
+      "コンストラクタの名前は、クラス名と違っていてもよい",
+      "コンストラクタには戻り値の型を書かない",
+      "1つのクラスに定義できるコンストラクタは1つだけである",
+      "コンストラクタは、new を使わずにメソッドと同じように名前で呼び出せる"
+    ],
+    "answer": [1],
+    "explanation": "正解は『コンストラクタには戻り値の型を書かない』。コンストラクタは「クラス名(引数) { … }」の形で書き、void も含めて戻り値の型は書かない。戻り値の型を書くと、コンストラクタではなくメソッドになる。\n\n・『コンストラクタの名前は、クラス名と違っていてもよい』：コンストラクタの名前は、クラス名と同じにしなければならない。\n・『1つのクラスに定義できるコンストラクタは1つだけである』：引数の型や数が違えば、コンストラクタもオーバーロードして複数定義できる。\n・『コンストラクタは、new を使わずにメソッドと同じように名前で呼び出せる』：コンストラクタは new でオブジェクトを作るときに呼ばれるもので、メソッドのように名前で呼び出すことはできない（同じクラスのコンストラクタからは this(...) で呼べる）。\n\n（根拠：Java言語仕様 8.8、8.8.7、8.8.8）",
+    "verified": true
+  },
+  {
+    "id": "q0207",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "multi",
+    "question": "次の Member クラスがあるとき、main メソッドの中に書くとコンパイルエラーになる文を2つ選べ。",
+    "code": "class Member {\n  String name;\n  int age;\n\n  Member(String name) {\n    this.name = name;\n  }\n\n  Member(String name, int age) {\n    this(name);\n    this.age = age;\n  }\n}",
+    "choices": [
+      "Member m = new Member(\"Sato\");",
+      "Member m = new Member(\"Sato\", 20);",
+      "Member m = new Member();",
+      "Member m = new Member(null);",
+      "Member m = new Member(20);"
+    ],
+    "answer": [2, 4],
+    "explanation": "正解は『Member m = new Member();』と『Member m = new Member(20);』。Member クラスにはコンストラクタを書いているので、引数なしのデフォルトコンストラクタは追加されない。また、int を1つだけ受け取るコンストラクタもない。どちらも合うコンストラクタがないのでコンパイルエラーになる。\n\n・『Member m = new Member(\"Sato\");』：Member(String name) が呼ばれる。\n・『Member m = new Member(\"Sato\", 20);』：Member(String name, int age) が呼ばれ、その中の this(name) で Member(String name) も呼ばれる。\n・『Member m = new Member(null);』：null は String の引数に渡せるので、Member(String name) が呼ばれる。\n\n（根拠：Java言語仕様 8.8.8、8.8.9、15.9.3。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0208",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "multi",
+    "question": "引数とフィールドの名前が同じ Car クラスを使う次のコードについて、正しい説明を2つ選べ。",
+    "code": "class Car {\n  String model;\n  int speed;\n\n  Car(String model, int speed) {\n    model = model;\n    this.speed = speed;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Car c = new Car(\"X\", 100);\n    System.out.println(c.model + \" \" + c.speed);\n  }\n}",
+    "choices": [
+      "X 100 と表示される",
+      "model = model; の model はどちらも引数の model を指すので、フィールドの model は変わらない",
+      "null 100 と表示される",
+      "this.speed = speed; の行でコンパイルエラーになる",
+      "引数とフィールドの名前が同じなので、コンパイルエラーになる"
+    ],
+    "answer": [1, 2],
+    "explanation": "正解は『model = model; の model はどちらも引数の model を指すので、フィールドの model は変わらない』と『null 100 と表示される』。引数とフィールドの名前が同じときは、コンストラクタの中で名前だけ書くと引数のほうを指す。フィールドを指すには this.model と書く必要がある。model は初期値の null のままで、speed には this.speed = speed; で 100 が入る。\n\n・『X 100 と表示される』：this.model = model; と書いていればこうなるが、このコードではフィールドの model に値が入らない。\n・『this.speed = speed; の行でコンパイルエラーになる』：this.speed はフィールド、speed は引数を指す正しい書き方。\n・『引数とフィールドの名前が同じなので、コンパイルエラーになる』：引数とフィールドに同じ名前を付けてもよい。その場合、名前だけ書くと引数のほうを指す。\n\n（根拠：Java言語仕様 6.4.1、15.8.3。javacで実際にコンパイル・実行して確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0209",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "multi",
+    "question": "次の Book クラスの「/* ここ */」に入れたとき、コンパイルできるものを2つ選べ。",
+    "code": "class Book {\n  String title;\n  int page;\n\n  Book(String title, int page) {\n    this.title = title;\n    this.page = page;\n  }\n\n  Book() {\n    /* ここ */\n  }\n}",
+    "choices": [
+      "this(\"Java\", 100);",
+      "Book(\"Java\", 100);",
+      "this.Book(\"Java\", 100);",
+      "this(null, 0);",
+      "this(\"Java\");"
+    ],
+    "answer": [0, 3],
+    "explanation": "正解は『this(\"Java\", 100);』と『this(null, 0);』。同じクラスの別のコンストラクタは this(...) で呼ぶ。どちらも String と int を受け取る Book(String title, int page) に合う引数になっている（null は String の引数に渡せる）。\n\n・『Book(\"Java\", 100);』：コンストラクタはメソッドのように名前で呼び出せない。Book という名前のメソッドを探して、見つからずにコンパイルエラーになる。\n・『this.Book(\"Java\", 100);』：これもメソッド呼び出しの書き方なので、Book という名前のメソッドがなくコンパイルエラーになる。\n・『this(\"Java\");』：String を1つだけ受け取るコンストラクタはないので、コンパイルエラーになる。\n\n（根拠：Java言語仕様 8.8、8.8.7.1。各選択肢をjavacでコンパイルして確認。）",
+    "verified": true
+  },
+  {
+    "id": "q0210",
+    "category": "クラスの定義とオブジェクトの使用",
+    "topic": "コンストラクタの定義",
+    "type": "multi",
+    "question": "デフォルトコンストラクタ（コンパイラが自動で追加するコンストラクタ）について、正しい説明を2つ選べ。",
+    "code": "",
+    "choices": [
+      "デフォルトコンストラクタは、どんなクラスにも必ず追加される",
+      "引数ありのコンストラクタを1つ書いても、引数なしのデフォルトコンストラクタは追加される",
+      "デフォルトコンストラクタは、クラスのフィールドの数だけ引数を持つ",
+      "クラスにコンストラクタを1つも書かなかったときだけ、コンパイラが追加する",
+      "デフォルトコンストラクタは引数を持たない"
+    ],
+    "answer": [3, 4],
+    "explanation": "正解は『クラスにコンストラクタを1つも書かなかったときだけ、コンパイラが追加する』と『デフォルトコンストラクタは引数を持たない』。コンストラクタを1つも書いていないクラスには、コンパイラが引数なしのコンストラクタを自動で追加する。これをデフォルトコンストラクタという。\n\n・『デフォルトコンストラクタは、どんなクラスにも必ず追加される』：コンストラクタを1つでも書いたクラスには追加されない。\n・『引数ありのコンストラクタを1つ書いても、引数なしのデフォルトコンストラクタは追加される』：コンストラクタを書いた時点で追加されなくなる。引数なしでも new したいときは、引数なしのコンストラクタを自分で書く。\n・『デフォルトコンストラクタは、クラスのフィールドの数だけ引数を持つ』：フィールドの数に関係なく、引数は持たない。\n\n（根拠：Java言語仕様 8.8.9）",
+    "verified": true
   }
 ]
