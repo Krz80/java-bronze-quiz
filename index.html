@@ -36,6 +36,7 @@
 </script>
 <link rel="stylesheet" href="style.css">
 <script src="records.js" defer></script>
+<script src="stats.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -45,6 +46,7 @@
     <button class="mode" data-mode="review">解き直し <span class="review-count">0</span>問</button>
   </nav>
   <div class="settings">
+    <button class="stats-open">成績</button>
     <button class="shuffle-toggle">選択肢のシャッフル オフ</button>
     <button class="theme-toggle">画面 自動</button>
   </div>
@@ -67,6 +69,14 @@
   <section class="notice" hidden>
     <p class="notice-text"></p>
     <button class="notice-back">全問題に戻る</button>
+  </section>
+  <section class="stats" hidden>
+    <button class="stats-back">← 問題に戻る</button>
+    <h2 class="stats-heading">全体</h2>
+    <div class="stats-total"></div>
+    <h2 class="stats-heading">分野別</h2>
+    <p class="stats-hint">分野をタップすると、小項目ごとの成績が開きます</p>
+    <div class="stats-categories"></div>
   </section>
 </div>
 </body>

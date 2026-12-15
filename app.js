@@ -157,6 +157,28 @@ document.querySelectorAll(".mode").forEach((button) => {
 });
 document.querySelector(".notice-back").addEventListener("click", () => setMode("all"));
 
+// 成績の画面を開く／閉じる
+// 問題の画面は消さずに隠すだけなので、戻ると解いていた問題がそのまま（選んだ選択肢も残る）
+const statsSection = document.querySelector(".stats");
+let scrollBeforeStats = 0; // 成績を開く前のスクロール位置（戻ったときに元の位置に戻すため）
+
+function openStats() {
+  scrollBeforeStats = window.scrollY;
+  renderStats(questions);
+  page.classList.add("is-stats");
+  statsSection.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+function closeStats() {
+  page.classList.remove("is-stats");
+  statsSection.hidden = true;
+  window.scrollTo(0, scrollBeforeStats);
+}
+
+document.querySelector(".stats-open").addEventListener("click", openStats);
+document.querySelector(".stats-back").addEventListener("click", closeStats);
+
 // 1問分のデータを画面に書き込み、状態をリセットする
 function showQuestion(q) {
   page.classList.remove("is-notice");

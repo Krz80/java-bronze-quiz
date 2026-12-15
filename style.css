@@ -135,6 +135,7 @@ header {
   margin-bottom: 10px;
 }
 
+.stats-open,
 .shuffle-toggle,
 .theme-toggle {
   min-height: 32px;
@@ -146,6 +147,12 @@ header {
   font: inherit;
   font-size: 12px;
   touch-action: manipulation;
+}
+
+/* 成績ボタンだけ左端に置き、文字は本文の色にする */
+.stats-open {
+  margin-right: auto;
+  color: var(--text);
 }
 
 .shuffle-toggle.active {
@@ -361,4 +368,160 @@ header {
 
 .action:disabled {
   opacity: 0.35;
+}
+
+/* ===== 成績の画面 ===== */
+
+/* 成績を開いているときは、成績の画面だけを出す（問題の画面は消さずに隠すだけ） */
+.page.is-stats > :not(.stats) {
+  display: none;
+}
+
+.stats-back {
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  touch-action: manipulation;
+}
+
+.stats-heading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+  margin: 22px 0 8px;
+}
+
+.stats-hint {
+  font-size: 12px;
+  color: var(--sub);
+  margin: -4px 0 8px;
+}
+
+/* 枠：全体の1行と、分野ごとの行 */
+.stats-total,
+.stat-category {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.stat-category + .stat-category {
+  margin-top: 6px;
+}
+
+/* 1行：1段目に名前、2段目に「解いた数・棒グラフ・正答率」を並べる */
+.stat-row {
+  display: grid;
+  grid-template-columns: 5.6em 1fr 3.4em;
+  grid-template-areas:
+    "name  name name"
+    "count bar  rate";
+  align-items: center;
+  column-gap: 10px;
+  padding: 10px 14px;
+}
+
+.stat-name {
+  grid-area: name;
+  font-size: 15px;
+}
+
+.stat-count {
+  grid-area: count;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.stat-rate {
+  grid-area: rate;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* 棒グラフ：薄い線（地）の上に、正答率の長さだけアクセント色を重ねる */
+.stat-bar {
+  grid-area: bar;
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* まだ1問も解いていない範囲：「未挑戦」を薄い色で出す */
+.stat-row.is-untried .stat-rate {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub);
+}
+
+/* 全体の行は少し大きく */
+.stat-row.is-overall .stat-count {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.stat-row.is-overall .stat-rate {
+  font-size: 18px;
+}
+
+/* 分野の行（タップで開閉する） */
+.stat-row.is-category {
+  cursor: pointer;
+  list-style: none;              /* ブラウザが付ける三角の印を消す */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stat-row.is-category::-webkit-details-marker {
+  display: none;                 /* Safari用：三角の印を消す */
+}
+
+/* 分野名の前の「›」：開いているときは下向きにする */
+.stat-row.is-category .stat-name::before {
+  content: "›";
+  display: inline-block;
+  width: 1em;
+  color: var(--accent);
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+
+.stat-category[open] .stat-row.is-category .stat-name::before {
+  transform: rotate(90deg);
+}
+
+/* 開いたときの小項目：分野の行と線で区切り、少し内側に寄せる */
+.stat-topics {
+  border-top: 1px solid var(--line);
+  padding: 4px 0;
+}
+
+.stat-row.is-topic {
+  padding: 6px 14px 6px calc(14px + 1em);
+}
+
+.stat-row.is-topic .stat-name {
+  font-size: 13px;
+}
+
+.stat-row.is-topic .stat-count {
+  font-size: 12px;
+}
+
+.stat-row.is-topic .stat-rate {
+  font-size: 13px;
 }

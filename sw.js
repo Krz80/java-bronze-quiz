@@ -16,6 +16,7 @@ const APP_FILES = [
   "style.css",
   "app.js",
   "records.js",
+  "stats.js",
   "questions.json",
   "manifest.webmanifest",
   "icons/icon.svg",
